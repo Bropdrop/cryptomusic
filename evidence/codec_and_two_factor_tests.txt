@@ -1,0 +1,23 @@
+test_beyond_radius_can_miscorrect_but_cannot_release_this_message (test_fec.OuterCodeTests.test_beyond_radius_can_miscorrect_but_cannot_release_this_message)
+Three substitutions select an alternate codeword at distance two. AEAD rejects. ... ok
+test_burst_and_header (test_fec.OuterCodeTests.test_burst_and_header) ... ok
+test_every_bounded_substitution (test_fec.OuterCodeTests.test_every_bounded_substitution)
+225 single errors + 23,625 double errors on a fixed nonzero codeword. ... ok
+test_invalid_input (test_fec.OuterCodeTests.test_invalid_input) ... ok
+test_supported_message_lengths (test_fec.OuterCodeTests.test_supported_message_lengths) ... ok
+test_v2_midi_round_trip (test_fec.OuterCodeTests.test_v2_midi_round_trip) ... ok
+test_01_correct_factors_release_from_midi_and_waveform (test_two_factor.TwoFactorTests.test_01_correct_factors_release_from_midi_and_waveform) ... ok
+test_02_each_wrong_factor_and_both_wrong (test_two_factor.TwoFactorTests.test_02_each_wrong_factor_and_both_wrong) ... ok
+test_03_missing_factors_and_invalid_token (test_two_factor.TwoFactorTests.test_03_missing_factors_and_invalid_token) ... ok
+test_04_no_single_key_downgrade (test_two_factor.TwoFactorTests.test_04_no_single_key_downgrade) ... ok
+test_05_fresh_salt_nonce_and_tamper_rejection (test_two_factor.TwoFactorTests.test_05_fresh_salt_nonce_and_tamper_rejection) ... ok
+test_06_token_storage_and_no_exported_secrets (test_two_factor.TwoFactorTests.test_06_token_storage_and_no_exported_secrets) ... ok
+test_07_confirmation_and_size_checks (test_two_factor.TwoFactorTests.test_07_confirmation_and_size_checks) ... ok
+test_08_ordinary_track_keeps_its_own_key_mode (test_two_factor.TwoFactorTests.test_08_ordinary_track_keeps_its_own_key_mode) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 5.807s
+
+OK
+
+POSIX pseudo-terminal trial passed: full CLI encoding and WAV recovery; terminal echo off during all three passphrase prompt events for encode and decode; a wrong passphrase on MIDI returned code 1 with no message. Test used ephemeral factors.

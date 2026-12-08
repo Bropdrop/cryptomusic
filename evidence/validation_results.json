@@ -1,0 +1,911 @@
+{
+  "suite": "all",
+  "results": [
+    {
+      "suite": "001",
+      "condition": "archived_stereo",
+      "receiver": "fixed",
+      "expectation": "exact",
+      "input_sha256": "0e58aa618ca867386f4b4b08993b62f00bb73f2a4582847cb51e8784ce736aa1",
+      "expected_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "transform": "original signed file",
+      "received_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "metrics": {},
+      "outcome": "exact",
+      "meets_expectation": true
+    },
+    {
+      "suite": "001",
+      "condition": "archived_stereo",
+      "receiver": "adaptive",
+      "expectation": "exact",
+      "input_sha256": "0e58aa618ca867386f4b4b08993b62f00bb73f2a4582847cb51e8784ce736aa1",
+      "expected_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "transform": "original signed file",
+      "received_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "metrics": {
+        "preamble_matches": 12,
+        "envelope_correlation": 0.9904,
+        "start_seconds": 0.3,
+        "initial_slot_seconds": 0.3,
+        "initial_pitch_ratio": 0.999947,
+        "duration_threshold": 0.4683,
+        "data_nibbles": 120,
+        "weak_data_tones": 0,
+        "min_tracked_slot_seconds": 0.29957,
+        "max_tracked_slot_seconds": 0.30064,
+        "final_pitch_ratio": 0.99996
+      },
+      "outcome": "exact",
+      "meets_expectation": true
+    },
+    {
+      "suite": "001",
+      "condition": "original_101_over_100_stretch",
+      "receiver": "fixed",
+      "expectation": "rejected",
+      "input_sha256": "c98a0d161e96d3908c877208e09ac84fef351d8ff474b6bffec32bca3091597d",
+      "expected_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "transform": "original 001 test, 1.01\u00d7 duration, pitch follows rate",
+      "outcome": "rejected",
+      "rejection": "ValueError",
+      "reason": "carrier signal too weak",
+      "meets_expectation": true
+    },
+    {
+      "suite": "001",
+      "condition": "original_101_over_100_stretch",
+      "receiver": "adaptive",
+      "expectation": "exact",
+      "input_sha256": "c98a0d161e96d3908c877208e09ac84fef351d8ff474b6bffec32bca3091597d",
+      "expected_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "transform": "original 001 test, 1.01\u00d7 duration, pitch follows rate",
+      "received_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "metrics": {
+        "preamble_matches": 12,
+        "envelope_correlation": 0.9781,
+        "start_seconds": 0.308,
+        "initial_slot_seconds": 0.302,
+        "initial_pitch_ratio": 0.990049,
+        "duration_threshold": 0.4673,
+        "data_nibbles": 120,
+        "weak_data_tones": 0,
+        "min_tracked_slot_seconds": 0.30187,
+        "max_tracked_slot_seconds": 0.30351,
+        "final_pitch_ratio": 0.990064
+      },
+      "outcome": "exact",
+      "meets_expectation": true
+    },
+    {
+      "suite": "001",
+      "condition": "playback_0.95",
+      "receiver": "fixed",
+      "expectation": "observe",
+      "input_sha256": "a163ba9a877693842c947005c237398bd53ef3a280df5d109f58a545944a83ec",
+      "expected_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "transform": "16 kHz mono, constant playback rate 0.95\u00d7",
+      "outcome": "rejected",
+      "rejection": "ValueError",
+      "reason": "carrier sync not found",
+      "meets_expectation": true
+    },
+    {
+      "suite": "001",
+      "condition": "playback_0.95",
+      "receiver": "adaptive",
+      "expectation": "exact",
+      "input_sha256": "a163ba9a877693842c947005c237398bd53ef3a280df5d109f58a545944a83ec",
+      "expected_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "transform": "16 kHz mono, constant playback rate 0.95\u00d7",
+      "received_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "metrics": {
+        "preamble_matches": 12,
+        "envelope_correlation": 0.9894,
+        "start_seconds": 0.316,
+        "initial_slot_seconds": 0.316,
+        "initial_pitch_ratio": 0.949956,
+        "duration_threshold": 0.4681,
+        "data_nibbles": 120,
+        "weak_data_tones": 0,
+        "min_tracked_slot_seconds": 0.31548,
+        "max_tracked_slot_seconds": 0.31664,
+        "final_pitch_ratio": 0.949966
+      },
+      "outcome": "exact",
+      "meets_expectation": true
+    },
+    {
+      "suite": "001",
+      "condition": "playback_0.99",
+      "receiver": "fixed",
+      "expectation": "observe",
+      "input_sha256": "ce56bd5bce1256d4b67c5e3efa62a623d0f6792f173978e39b0d171b610bdae0",
+      "expected_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "transform": "16 kHz mono, constant playback rate 0.99\u00d7",
+      "outcome": "rejected",
+      "rejection": "ValueError",
+      "reason": "carrier signal too weak",
+      "meets_expectation": true
+    },
+    {
+      "suite": "001",
+      "condition": "playback_0.99",
+      "receiver": "adaptive",
+      "expectation": "exact",
+      "input_sha256": "ce56bd5bce1256d4b67c5e3efa62a623d0f6792f173978e39b0d171b610bdae0",
+      "expected_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "transform": "16 kHz mono, constant playback rate 0.99\u00d7",
+      "received_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "metrics": {
+        "preamble_matches": 12,
+        "envelope_correlation": 0.9776,
+        "start_seconds": 0.296,
+        "initial_slot_seconds": 0.304,
+        "initial_pitch_ratio": 0.989949,
+        "duration_threshold": 0.4683,
+        "data_nibbles": 120,
+        "weak_data_tones": 0,
+        "min_tracked_slot_seconds": 0.30273,
+        "max_tracked_slot_seconds": 0.30476,
+        "final_pitch_ratio": 0.989966
+      },
+      "outcome": "exact",
+      "meets_expectation": true
+    },
+    {
+      "suite": "001",
+      "condition": "playback_1.01",
+      "receiver": "fixed",
+      "expectation": "observe",
+      "input_sha256": "ce6d6c18cdbe71dce84234dbdbc699d07debe58ad7c0f06a94981c3f880ef401",
+      "expected_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "transform": "16 kHz mono, constant playback rate 1.01\u00d7",
+      "outcome": "rejected",
+      "rejection": "ValueError",
+      "reason": "carrier signal too weak",
+      "meets_expectation": true
+    },
+    {
+      "suite": "001",
+      "condition": "playback_1.01",
+      "receiver": "adaptive",
+      "expectation": "exact",
+      "input_sha256": "ce6d6c18cdbe71dce84234dbdbc699d07debe58ad7c0f06a94981c3f880ef401",
+      "expected_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "transform": "16 kHz mono, constant playback rate 1.01\u00d7",
+      "received_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "metrics": {
+        "preamble_matches": 12,
+        "envelope_correlation": 0.9798,
+        "start_seconds": 0.292,
+        "initial_slot_seconds": 0.298,
+        "initial_pitch_ratio": 1.009946,
+        "duration_threshold": 0.4673,
+        "data_nibbles": 120,
+        "weak_data_tones": 0,
+        "min_tracked_slot_seconds": 0.29665,
+        "max_tracked_slot_seconds": 0.29859,
+        "final_pitch_ratio": 1.009962
+      },
+      "outcome": "exact",
+      "meets_expectation": true
+    },
+    {
+      "suite": "001",
+      "condition": "playback_1.05",
+      "receiver": "fixed",
+      "expectation": "observe",
+      "input_sha256": "8faab4255cadf3932dbf5f8dce39fbf1ecc3691b0ecd564f528a33f3aab1190e",
+      "expected_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "transform": "16 kHz mono, constant playback rate 1.05\u00d7",
+      "outcome": "rejected",
+      "rejection": "ValueError",
+      "reason": "carrier sync not found",
+      "meets_expectation": true
+    },
+    {
+      "suite": "001",
+      "condition": "playback_1.05",
+      "receiver": "adaptive",
+      "expectation": "exact",
+      "input_sha256": "8faab4255cadf3932dbf5f8dce39fbf1ecc3691b0ecd564f528a33f3aab1190e",
+      "expected_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "transform": "16 kHz mono, constant playback rate 1.05\u00d7",
+      "received_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "metrics": {
+        "preamble_matches": 12,
+        "envelope_correlation": 0.9891,
+        "start_seconds": 0.284,
+        "initial_slot_seconds": 0.286,
+        "initial_pitch_ratio": 1.049949,
+        "duration_threshold": 0.4682,
+        "data_nibbles": 120,
+        "weak_data_tones": 0,
+        "min_tracked_slot_seconds": 0.28531,
+        "max_tracked_slot_seconds": 0.28685,
+        "final_pitch_ratio": 1.049968
+      },
+      "outcome": "exact",
+      "meets_expectation": true
+    },
+    {
+      "suite": "001",
+      "condition": "tempo_0.97",
+      "receiver": "fixed",
+      "expectation": "observe",
+      "input_sha256": "70e984d1a14d7cd9cdd3ea1d8bcdb88ad0138e3528aabbc0d894c6ed47f7c190",
+      "expected_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "transform": "FFmpeg atempo 0.97\u00d7, mono, 16 kHz",
+      "outcome": "rejected",
+      "rejection": "ValueError",
+      "reason": "audio preamble mismatch",
+      "meets_expectation": true
+    },
+    {
+      "suite": "001",
+      "condition": "tempo_0.97",
+      "receiver": "adaptive",
+      "expectation": "exact",
+      "input_sha256": "70e984d1a14d7cd9cdd3ea1d8bcdb88ad0138e3528aabbc0d894c6ed47f7c190",
+      "expected_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "transform": "FFmpeg atempo 0.97\u00d7, mono, 16 kHz",
+      "received_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "metrics": {
+        "preamble_matches": 12,
+        "envelope_correlation": 0.9766,
+        "start_seconds": 0.296,
+        "initial_slot_seconds": 0.31,
+        "initial_pitch_ratio": 0.999931,
+        "duration_threshold": 0.4669,
+        "data_nibbles": 120,
+        "weak_data_tones": 0,
+        "min_tracked_slot_seconds": 0.30859,
+        "max_tracked_slot_seconds": 0.31065,
+        "final_pitch_ratio": 0.999976
+      },
+      "outcome": "exact",
+      "meets_expectation": true
+    },
+    {
+      "suite": "001",
+      "condition": "tempo_1.03",
+      "receiver": "fixed",
+      "expectation": "observe",
+      "input_sha256": "35157df7a375af9a3d10be2ec1ad5ea2cbbdef0b525ea3bc5a9ff1be44e2f2a6",
+      "expected_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "transform": "FFmpeg atempo 1.03\u00d7, mono, 16 kHz",
+      "outcome": "rejected",
+      "rejection": "ValueError",
+      "reason": "audio preamble mismatch",
+      "meets_expectation": true
+    },
+    {
+      "suite": "001",
+      "condition": "tempo_1.03",
+      "receiver": "adaptive",
+      "expectation": "exact",
+      "input_sha256": "35157df7a375af9a3d10be2ec1ad5ea2cbbdef0b525ea3bc5a9ff1be44e2f2a6",
+      "expected_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "transform": "FFmpeg atempo 1.03\u00d7, mono, 16 kHz",
+      "received_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "metrics": {
+        "preamble_matches": 12,
+        "envelope_correlation": 0.9713,
+        "start_seconds": 0.296,
+        "initial_slot_seconds": 0.292,
+        "initial_pitch_ratio": 0.999999,
+        "duration_threshold": 0.4627,
+        "data_nibbles": 120,
+        "weak_data_tones": 0,
+        "min_tracked_slot_seconds": 0.2903,
+        "max_tracked_slot_seconds": 0.29267,
+        "final_pitch_ratio": 0.999933
+      },
+      "outcome": "exact",
+      "meets_expectation": true
+    },
+    {
+      "suite": "001",
+      "condition": "drift_ramp",
+      "receiver": "fixed",
+      "expectation": "observe",
+      "input_sha256": "52ee8556b27f49b2bfb9058d5527d609842c16e956604696265ef10434e0a4e1",
+      "expected_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "transform": "rate ramp 0.98\u00d7 to 1.02\u00d7",
+      "outcome": "rejected",
+      "rejection": "ValueError",
+      "reason": "carrier signal too weak",
+      "meets_expectation": true
+    },
+    {
+      "suite": "001",
+      "condition": "drift_ramp",
+      "receiver": "adaptive",
+      "expectation": "exact",
+      "input_sha256": "52ee8556b27f49b2bfb9058d5527d609842c16e956604696265ef10434e0a4e1",
+      "expected_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "transform": "rate ramp 0.98\u00d7 to 1.02\u00d7",
+      "received_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "metrics": {
+        "preamble_matches": 12,
+        "envelope_correlation": 0.9875,
+        "start_seconds": 0.304,
+        "initial_slot_seconds": 0.306,
+        "initial_pitch_ratio": 0.981827,
+        "duration_threshold": 0.468,
+        "data_nibbles": 120,
+        "weak_data_tones": 0,
+        "min_tracked_slot_seconds": 0.29543,
+        "max_tracked_slot_seconds": 0.30633,
+        "final_pitch_ratio": 1.017098
+      },
+      "outcome": "exact",
+      "meets_expectation": true
+    },
+    {
+      "suite": "001",
+      "condition": "drift_sine",
+      "receiver": "fixed",
+      "expectation": "observe",
+      "input_sha256": "1156941a966f4911468474cd19937d566eb6c5effee4ca7df2d06c6715fc5845",
+      "expected_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "transform": "rate oscillates at \u00b12%, 9 second period",
+      "received_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "metrics": {},
+      "outcome": "exact",
+      "meets_expectation": true
+    },
+    {
+      "suite": "001",
+      "condition": "drift_sine",
+      "receiver": "adaptive",
+      "expectation": "exact",
+      "input_sha256": "1156941a966f4911468474cd19937d566eb6c5effee4ca7df2d06c6715fc5845",
+      "expected_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "transform": "rate oscillates at \u00b12%, 9 second period",
+      "received_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "metrics": {
+        "preamble_matches": 12,
+        "envelope_correlation": 0.9772,
+        "start_seconds": 0.312,
+        "initial_slot_seconds": 0.294,
+        "initial_pitch_ratio": 1.016292,
+        "duration_threshold": 0.4678,
+        "data_nibbles": 120,
+        "weak_data_tones": 0,
+        "min_tracked_slot_seconds": 0.29322,
+        "max_tracked_slot_seconds": 0.30327,
+        "final_pitch_ratio": 1.013181
+      },
+      "outcome": "exact",
+      "meets_expectation": true
+    },
+    {
+      "suite": "001",
+      "condition": "room_noise_drift",
+      "receiver": "fixed",
+      "expectation": "observe",
+      "input_sha256": "46dc4fcc24fc0ced32099f3cd29b58aebcec5678755d71a02b5ad6cc0c172ffa",
+      "expected_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "transform": "\u00b12% sinusoidal rate, 220\u20133400 Hz, 3 echoes, 12 dB SNR, 1.2 s added silence; seed 20261208",
+      "received_inner_sha256": "2df1b133ce32e60c33ab41322e6c66594ab652b2ad2b3e99e2da1b6f5f1ab01f",
+      "metrics": {},
+      "outcome": "rejected",
+      "rejection": "InvalidTag",
+      "meets_expectation": true
+    },
+    {
+      "suite": "001",
+      "condition": "room_noise_drift",
+      "receiver": "adaptive",
+      "expectation": "exact",
+      "input_sha256": "46dc4fcc24fc0ced32099f3cd29b58aebcec5678755d71a02b5ad6cc0c172ffa",
+      "expected_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "transform": "\u00b12% sinusoidal rate, 220\u20133400 Hz, 3 echoes, 12 dB SNR, 1.2 s added silence; seed 20261208",
+      "received_inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+      "metrics": {
+        "preamble_matches": 12,
+        "envelope_correlation": 0.9405,
+        "start_seconds": 1.512,
+        "initial_slot_seconds": 0.294,
+        "initial_pitch_ratio": 1.016587,
+        "duration_threshold": 0.4993,
+        "data_nibbles": 120,
+        "weak_data_tones": 0,
+        "min_tracked_slot_seconds": 0.29378,
+        "max_tracked_slot_seconds": 0.30414,
+        "final_pitch_ratio": 1.013278
+      },
+      "outcome": "exact",
+      "meets_expectation": true
+    },
+    {
+      "suite": "002",
+      "condition": "clean_midi",
+      "receiver": "adaptive+RS",
+      "expectation": "exact",
+      "input_sha256": "a18331d88af0170f61d4b60b8ae2eef21b25afcc36578a7b068510a23fe23f60",
+      "expected_inner_sha256": "65cdcc4ef888777c24cdaab6fa3df245d5c804537d0a390b15aab95fab6ba8f1",
+      "received_inner_sha256": "65cdcc4ef888777c24cdaab6fa3df245d5c804537d0a390b15aab95fab6ba8f1",
+      "metrics": {
+        "correction": {
+          "body_blocks": 10,
+          "header_corrections": 0,
+          "body_corrections": 0,
+          "corrected_symbols": 0,
+          "body_blocks_corrected": 0
+        }
+      },
+      "outcome": "exact",
+      "meets_expectation": true
+    },
+    {
+      "suite": "002",
+      "condition": "clean_wav",
+      "receiver": "adaptive+RS",
+      "expectation": "exact",
+      "input_sha256": "67f1e0d9f7818a633ddabc12b29c5d0476e5bdf833f38df6da7fcf64f2af4739",
+      "expected_inner_sha256": "65cdcc4ef888777c24cdaab6fa3df245d5c804537d0a390b15aab95fab6ba8f1",
+      "received_inner_sha256": "65cdcc4ef888777c24cdaab6fa3df245d5c804537d0a390b15aab95fab6ba8f1",
+      "metrics": {
+        "timing": {
+          "preamble_matches": 12,
+          "envelope_correlation": 0.9903,
+          "start_seconds": 0.3,
+          "initial_slot_seconds": 0.3,
+          "initial_pitch_ratio": 0.999947,
+          "duration_threshold": 0.4683,
+          "data_nibbles": 166,
+          "weak_data_tones": 0,
+          "min_tracked_slot_seconds": 0.29963,
+          "max_tracked_slot_seconds": 0.30063,
+          "final_pitch_ratio": 0.99989
+        },
+        "correction": {
+          "body_blocks": 10,
+          "header_corrections": 0,
+          "body_corrections": 0,
+          "corrected_symbols": 0,
+          "body_blocks_corrected": 0
+        },
+        "raw_nibble_differences": 0
+      },
+      "outcome": "exact",
+      "meets_expectation": true
+    },
+    {
+      "suite": "002",
+      "condition": "wrong_key",
+      "receiver": "adaptive+RS",
+      "expectation": "tag_rejection",
+      "input_sha256": "67f1e0d9f7818a633ddabc12b29c5d0476e5bdf833f38df6da7fcf64f2af4739",
+      "expected_inner_sha256": "65cdcc4ef888777c24cdaab6fa3df245d5c804537d0a390b15aab95fab6ba8f1",
+      "received_inner_sha256": "65cdcc4ef888777c24cdaab6fa3df245d5c804537d0a390b15aab95fab6ba8f1",
+      "metrics": {
+        "timing": {
+          "preamble_matches": 12,
+          "envelope_correlation": 0.9903,
+          "start_seconds": 0.3,
+          "initial_slot_seconds": 0.3,
+          "initial_pitch_ratio": 0.999947,
+          "duration_threshold": 0.4683,
+          "data_nibbles": 166,
+          "weak_data_tones": 0,
+          "min_tracked_slot_seconds": 0.29963,
+          "max_tracked_slot_seconds": 0.30063,
+          "final_pitch_ratio": 0.99989
+        },
+        "correction": {
+          "body_blocks": 10,
+          "header_corrections": 0,
+          "body_corrections": 0,
+          "corrected_symbols": 0,
+          "body_blocks_corrected": 0
+        },
+        "raw_nibble_differences": 0
+      },
+      "outcome": "rejected",
+      "rejection": "InvalidTag",
+      "meets_expectation": true
+    },
+    {
+      "suite": "002",
+      "condition": "two_symbols_per_body_block",
+      "receiver": "adaptive+RS",
+      "expectation": "exact",
+      "input_sha256": "6fa9b4f605d05cc1ec8e1b4ccd349a6bda807d23e70010733de33c003636db26",
+      "expected_inner_sha256": "65cdcc4ef888777c24cdaab6fa3df245d5c804537d0a390b15aab95fab6ba8f1",
+      "transform": "20 consecutive audio slots replaced with different pitches",
+      "received_inner_sha256": "65cdcc4ef888777c24cdaab6fa3df245d5c804537d0a390b15aab95fab6ba8f1",
+      "metrics": {
+        "timing": {
+          "preamble_matches": 12,
+          "envelope_correlation": 0.9903,
+          "start_seconds": 0.3,
+          "initial_slot_seconds": 0.3,
+          "initial_pitch_ratio": 0.999947,
+          "duration_threshold": 0.4683,
+          "data_nibbles": 166,
+          "weak_data_tones": 0,
+          "min_tracked_slot_seconds": 0.29949,
+          "max_tracked_slot_seconds": 0.30063,
+          "final_pitch_ratio": 0.99989
+        },
+        "correction": {
+          "body_blocks": 10,
+          "header_corrections": 0,
+          "body_corrections": 20,
+          "corrected_symbols": 20,
+          "body_blocks_corrected": 10
+        },
+        "raw_nibble_differences": 20
+      },
+      "outcome": "exact",
+      "meets_expectation": true
+    },
+    {
+      "suite": "002",
+      "condition": "body_dropout",
+      "receiver": "adaptive+RS",
+      "expectation": "exact",
+      "input_sha256": "1b5f199d49e2f9a54423db01106b837a8cdcb94d26d54801c98c8488f07eb772",
+      "expected_inner_sha256": "65cdcc4ef888777c24cdaab6fa3df245d5c804537d0a390b15aab95fab6ba8f1",
+      "transform": "10 entire consecutive audio slots silenced, including accompaniment",
+      "received_inner_sha256": "65cdcc4ef888777c24cdaab6fa3df245d5c804537d0a390b15aab95fab6ba8f1",
+      "metrics": {
+        "timing": {
+          "preamble_matches": 12,
+          "envelope_correlation": 0.9903,
+          "start_seconds": 0.3,
+          "initial_slot_seconds": 0.3,
+          "initial_pitch_ratio": 0.999947,
+          "duration_threshold": 0.4683,
+          "data_nibbles": 166,
+          "weak_data_tones": 10,
+          "min_tracked_slot_seconds": 0.2996,
+          "max_tracked_slot_seconds": 0.30063,
+          "final_pitch_ratio": 0.99989
+        },
+        "correction": {
+          "body_blocks": 10,
+          "header_corrections": 0,
+          "body_corrections": 9,
+          "corrected_symbols": 9,
+          "body_blocks_corrected": 9
+        },
+        "raw_nibble_differences": 9
+      },
+      "outcome": "exact",
+      "meets_expectation": true
+    },
+    {
+      "suite": "002",
+      "condition": "three_errors_one_block",
+      "receiver": "adaptive+RS",
+      "expectation": "rejected",
+      "input_sha256": "0cd82af2fd1cd80da53781041371ff79f277ce8eaca157c6cb566f28f7c82975",
+      "expected_inner_sha256": "65cdcc4ef888777c24cdaab6fa3df245d5c804537d0a390b15aab95fab6ba8f1",
+      "transform": "three acoustically substituted pitches in one body block at post-preamble indexes [16, 26, 36]",
+      "received_inner_sha256": "a6f3d17ec3eb5ed45e0b9d3d80971d343d5b6be91df439dfb589b308898c9258",
+      "metrics": {
+        "timing": {
+          "preamble_matches": 12,
+          "envelope_correlation": 0.9903,
+          "start_seconds": 0.3,
+          "initial_slot_seconds": 0.3,
+          "initial_pitch_ratio": 0.999947,
+          "duration_threshold": 0.4683,
+          "data_nibbles": 166,
+          "weak_data_tones": 0,
+          "min_tracked_slot_seconds": 0.29967,
+          "max_tracked_slot_seconds": 0.30063,
+          "final_pitch_ratio": 0.99989
+        },
+        "correction": {
+          "body_blocks": 10,
+          "header_corrections": 0,
+          "body_corrections": 2,
+          "corrected_symbols": 2,
+          "body_blocks_corrected": 1
+        },
+        "raw_nibble_differences": 3
+      },
+      "outcome": "rejected",
+      "rejection": "InvalidTag",
+      "meets_expectation": true
+    },
+    {
+      "suite": "002",
+      "condition": "two_header_errors",
+      "receiver": "adaptive+RS",
+      "expectation": "exact",
+      "input_sha256": "a64ce20c37897b6a2f27a00cf21d4b807affab33b0c0d6bb96019519fdb6b474",
+      "expected_inner_sha256": "65cdcc4ef888777c24cdaab6fa3df245d5c804537d0a390b15aab95fab6ba8f1",
+      "transform": "two acoustically substituted header pitches",
+      "received_inner_sha256": "65cdcc4ef888777c24cdaab6fa3df245d5c804537d0a390b15aab95fab6ba8f1",
+      "metrics": {
+        "timing": {
+          "preamble_matches": 12,
+          "envelope_correlation": 0.9903,
+          "start_seconds": 0.3,
+          "initial_slot_seconds": 0.3,
+          "initial_pitch_ratio": 0.999947,
+          "duration_threshold": 0.4683,
+          "data_nibbles": 166,
+          "weak_data_tones": 0,
+          "min_tracked_slot_seconds": 0.29963,
+          "max_tracked_slot_seconds": 0.30065,
+          "final_pitch_ratio": 0.99989
+        },
+        "correction": {
+          "body_blocks": 10,
+          "header_corrections": 2,
+          "body_corrections": 0,
+          "corrected_symbols": 2,
+          "body_blocks_corrected": 0
+        },
+        "raw_nibble_differences": 2
+      },
+      "outcome": "exact",
+      "meets_expectation": true
+    },
+    {
+      "suite": "002",
+      "condition": "room_noise_drift",
+      "receiver": "adaptive+RS",
+      "expectation": "exact",
+      "input_sha256": "1848e484f36282703194b1a5f15403d21c1422f2f9763754f596424d4bdd049b",
+      "expected_inner_sha256": "65cdcc4ef888777c24cdaab6fa3df245d5c804537d0a390b15aab95fab6ba8f1",
+      "transform": "\u00b12% sinusoidal rate, 220\u20133400 Hz, 3 echoes, 12 dB SNR, 1.2 s added silence; seed 20261209",
+      "received_inner_sha256": "65cdcc4ef888777c24cdaab6fa3df245d5c804537d0a390b15aab95fab6ba8f1",
+      "metrics": {
+        "timing": {
+          "preamble_matches": 12,
+          "envelope_correlation": 0.9415,
+          "start_seconds": 1.512,
+          "initial_slot_seconds": 0.294,
+          "initial_pitch_ratio": 1.016628,
+          "duration_threshold": 0.495,
+          "data_nibbles": 166,
+          "weak_data_tones": 0,
+          "min_tracked_slot_seconds": 0.29378,
+          "max_tracked_slot_seconds": 0.30412,
+          "final_pitch_ratio": 0.98954
+        },
+        "correction": {
+          "body_blocks": 10,
+          "header_corrections": 0,
+          "body_corrections": 0,
+          "corrected_symbols": 0,
+          "body_blocks_corrected": 0
+        },
+        "raw_nibble_differences": 0
+      },
+      "outcome": "exact",
+      "meets_expectation": true
+    },
+    {
+      "suite": "002",
+      "condition": "truncated_audio",
+      "receiver": "adaptive+RS",
+      "expectation": "rejected",
+      "input_sha256": "328a8bdbb5d789b2d4aca3d3ffee3ef46559288ffd488752c7b56d527dcadfdd",
+      "expected_inner_sha256": "65cdcc4ef888777c24cdaab6fa3df245d5c804537d0a390b15aab95fab6ba8f1",
+      "transform": "second half removed",
+      "outcome": "rejected",
+      "rejection": "ValueError",
+      "reason": "Decoded length exceeds the available recording",
+      "meets_expectation": true
+    },
+    {
+      "suite": "002",
+      "condition": "silence",
+      "receiver": "adaptive+RS",
+      "expectation": "rejected",
+      "input_sha256": "6e49db6ecc812f32cb043fb3c02e4aea55329fa8df27724c5b4e2a76ed57c360",
+      "expected_inner_sha256": "65cdcc4ef888777c24cdaab6fa3df245d5c804537d0a390b15aab95fab6ba8f1",
+      "outcome": "rejected",
+      "rejection": "ValueError",
+      "reason": "WOLFSONIC preamble could not be synchronized",
+      "meets_expectation": true
+    },
+    {
+      "suite": "002",
+      "condition": "valid_fec_bad_tag_wav",
+      "receiver": "adaptive+RS",
+      "expectation": "tag_rejection",
+      "input_sha256": "3e628d5fbe07adca6a805d5aa73c7ec710f88d82d643d499389596640ccea580",
+      "expected_inner_sha256": "65cdcc4ef888777c24cdaab6fa3df245d5c804537d0a390b15aab95fab6ba8f1",
+      "transform": "one ciphertext bit flipped before correct outer error-correction symbols were regenerated",
+      "received_inner_sha256": "98712baeedb58a6f32455c4e9c5c4a2c2a85ffd9ab3e86d5a1e5f172d39cd08c",
+      "metrics": {
+        "timing": {
+          "preamble_matches": 12,
+          "envelope_correlation": 0.9903,
+          "start_seconds": 0.3,
+          "initial_slot_seconds": 0.3,
+          "initial_pitch_ratio": 0.999947,
+          "duration_threshold": 0.4683,
+          "data_nibbles": 166,
+          "weak_data_tones": 0,
+          "min_tracked_slot_seconds": 0.29963,
+          "max_tracked_slot_seconds": 0.30063,
+          "final_pitch_ratio": 0.999891
+        },
+        "correction": {
+          "body_blocks": 10,
+          "header_corrections": 0,
+          "body_corrections": 0,
+          "corrected_symbols": 0,
+          "body_blocks_corrected": 0
+        }
+      },
+      "outcome": "rejected",
+      "rejection": "InvalidTag",
+      "meets_expectation": true
+    },
+    {
+      "suite": "002",
+      "condition": "valid_fec_bad_tag_midi",
+      "receiver": "adaptive+RS",
+      "expectation": "tag_rejection",
+      "input_sha256": "b70e5310734f84ad4a4c300ad393befdf6940d5890334d4b0516e132a07075c5",
+      "expected_inner_sha256": "65cdcc4ef888777c24cdaab6fa3df245d5c804537d0a390b15aab95fab6ba8f1",
+      "transform": "same freshly encoded altered ciphertext in MIDI",
+      "received_inner_sha256": "98712baeedb58a6f32455c4e9c5c4a2c2a85ffd9ab3e86d5a1e5f172d39cd08c",
+      "metrics": {
+        "correction": {
+          "body_blocks": 10,
+          "header_corrections": 0,
+          "body_corrections": 0,
+          "corrected_symbols": 0,
+          "body_blocks_corrected": 0
+        }
+      },
+      "outcome": "rejected",
+      "rejection": "InvalidTag",
+      "meets_expectation": true
+    },
+    {
+      "suite": "vectors",
+      "condition": "vector_0_midi",
+      "receiver": "adaptive+RS",
+      "expectation": "exact",
+      "input_sha256": "9be834624751bfcaeae447d9c2e8eb90c023c1c14670c24c576997dfccfd5817",
+      "expected_inner_sha256": "1e1d9636bad91de8610607dcab1b397ee2e5e8ce5148063e653ca1e08f838243",
+      "transform": "deterministic public AEAD test vector",
+      "received_inner_sha256": "1e1d9636bad91de8610607dcab1b397ee2e5e8ce5148063e653ca1e08f838243",
+      "metrics": {
+        "correction": {
+          "body_blocks": 6,
+          "header_corrections": 0,
+          "body_corrections": 0,
+          "corrected_symbols": 0,
+          "body_blocks_corrected": 0
+        }
+      },
+      "outcome": "exact",
+      "meets_expectation": true
+    },
+    {
+      "suite": "vectors",
+      "condition": "vector_0_wav",
+      "receiver": "adaptive+RS",
+      "expectation": "exact",
+      "input_sha256": "5cdc26c1393065f0d6237a95923ce52ea33c410f4223c22c87960b69fa0c791b",
+      "expected_inner_sha256": "1e1d9636bad91de8610607dcab1b397ee2e5e8ce5148063e653ca1e08f838243",
+      "transform": "0 payload bytes, playback rate 0.95\u00d7, simulated room, 12 dB SNR; seed 90",
+      "received_inner_sha256": "1e1d9636bad91de8610607dcab1b397ee2e5e8ce5148063e653ca1e08f838243",
+      "metrics": {
+        "timing": {
+          "preamble_matches": 12,
+          "envelope_correlation": 0.9649,
+          "start_seconds": 1.516,
+          "initial_slot_seconds": 0.316,
+          "initial_pitch_ratio": 0.949784,
+          "duration_threshold": 0.4919,
+          "data_nibbles": 106,
+          "weak_data_tones": 0,
+          "min_tracked_slot_seconds": 0.3152,
+          "max_tracked_slot_seconds": 0.31715,
+          "final_pitch_ratio": 0.949445
+        },
+        "correction": {
+          "body_blocks": 6,
+          "header_corrections": 0,
+          "body_corrections": 0,
+          "corrected_symbols": 0,
+          "body_blocks_corrected": 0
+        }
+      },
+      "outcome": "exact",
+      "meets_expectation": true
+    },
+    {
+      "suite": "vectors",
+      "condition": "vector_1_midi",
+      "receiver": "adaptive+RS",
+      "expectation": "exact",
+      "input_sha256": "60bfac82b408d2c913f65ed4674a7f806954104eaeb7027a2a3cdbd125100261",
+      "expected_inner_sha256": "e5d1b24614ee6457254f5ffb59d7d7202de44742512f97cc345682b7f5fd9dc8",
+      "transform": "deterministic public AEAD test vector",
+      "received_inner_sha256": "e5d1b24614ee6457254f5ffb59d7d7202de44742512f97cc345682b7f5fd9dc8",
+      "metrics": {
+        "correction": {
+          "body_blocks": 10,
+          "header_corrections": 0,
+          "body_corrections": 0,
+          "corrected_symbols": 0,
+          "body_blocks_corrected": 0
+        }
+      },
+      "outcome": "exact",
+      "meets_expectation": true
+    },
+    {
+      "suite": "vectors",
+      "condition": "vector_1_wav",
+      "receiver": "adaptive+RS",
+      "expectation": "exact",
+      "input_sha256": "c705ef426c26853696b0524a1c1aa85d15e4d13985ece9bfd5ef4b4b0987cc32",
+      "expected_inner_sha256": "e5d1b24614ee6457254f5ffb59d7d7202de44742512f97cc345682b7f5fd9dc8",
+      "transform": "17 payload bytes, playback rate 1.05\u00d7, simulated room, 12 dB SNR; seed 91",
+      "received_inner_sha256": "e5d1b24614ee6457254f5ffb59d7d7202de44742512f97cc345682b7f5fd9dc8",
+      "metrics": {
+        "timing": {
+          "preamble_matches": 12,
+          "envelope_correlation": 0.9523,
+          "start_seconds": 1.484,
+          "initial_slot_seconds": 0.286,
+          "initial_pitch_ratio": 1.049979,
+          "duration_threshold": 0.5704,
+          "data_nibbles": 166,
+          "weak_data_tones": 0,
+          "min_tracked_slot_seconds": 0.28503,
+          "max_tracked_slot_seconds": 0.28715,
+          "final_pitch_ratio": 1.050152
+        },
+        "correction": {
+          "body_blocks": 10,
+          "header_corrections": 0,
+          "body_corrections": 0,
+          "corrected_symbols": 0,
+          "body_blocks_corrected": 0
+        }
+      },
+      "outcome": "exact",
+      "meets_expectation": true
+    }
+  ],
+  "environment": {
+    "python": "3.12.16",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "mido": "1.3.3",
+      "cryptography": "50.0.0"
+    },
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "001_reference": {
+    "signed_files_verified": [
+      "cipher_no_1.mid",
+      "cipher_no_1.mp3",
+      "cipher_no_1.wav"
+    ],
+    "signer_fingerprint_sha256": "5da0a24466c7b2b8577d33bd8e590adb89ff324a13128ba5e0cbac46e977dbd2",
+    "source_code_sha256": "fd59aa48bdbf03a61341a5b0aef7af8c8faa1c41633c63b5de1458ab17145ae6",
+    "inner_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0"
+  },
+  "002_reference": {
+    "inner_sha256": "65cdcc4ef888777c24cdaab6fa3df245d5c804537d0a390b15aab95fab6ba8f1",
+    "carrier_body_codewords": 10,
+    "post_preamble_symbols": 166
+  },
+  "summary": {
+    "trials": 38,
+    "met_expectation": 38,
+    "unexpected_authenticated_outputs": 0
+  }
+}

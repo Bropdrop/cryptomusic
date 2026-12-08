@@ -1,0 +1,9 @@
+{
+  "files": {
+    "cipher_no_2.mid": "a18331d88af0170f61d4b60b8ae2eef21b25afcc36578a7b068510a23fe23f60",
+    "cipher_no_2.mp3": "cba63b187c37b06a9bd158fb94b0a3c864139db22835954cabc3eab7f178e4a6",
+    "cipher_no_2.wav": "67f1e0d9f7818a633ddabc12b29c5d0476e5bdf833f38df6da7fcf64f2af4739"
+  },
+  "frame_sha256": "65cdcc4ef888777c24cdaab6fa3df245d5c804537d0a390b15aab95fab6ba8f1",
+  "protocol": "WOLFSONIC-002"
+}
