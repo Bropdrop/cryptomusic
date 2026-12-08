@@ -1,0 +1,61 @@
+{
+  "midi": {
+    "file_sha256": "5a2731daf04e3f8489a58b5985e1ec266a6786c097832edd6d23818ab1112858",
+    "recovered_glyphs": 203,
+    "recovered_utf8_sha256": "91cae127d43158966da3a72773e4d7d0159f888d25cfdcf99889d809a5f8c9cb",
+    "receiver": {}
+  },
+  "wav": {
+    "file_sha256": "183ced1de779086b521e309bcc887d2cfa0466766ed8d9c895c48df7e0839be3",
+    "recovered_glyphs": 203,
+    "recovered_utf8_sha256": "91cae127d43158966da3a72773e4d7d0159f888d25cfdcf99889d809a5f8c9cb",
+    "receiver": {
+      "preamble_matches": 12,
+      "envelope_correlation": 0.9904,
+      "start_seconds": 0.3,
+      "initial_slot_seconds": 0.3,
+      "initial_pitch_ratio": 0.999947,
+      "duration_threshold": 0.4683,
+      "data_nibbles": 406,
+      "weak_data_tones": 0,
+      "min_tracked_slot_seconds": 0.29951,
+      "max_tracked_slot_seconds": 0.30054,
+      "final_pitch_ratio": 0.999971
+    }
+  },
+  "mp3": {
+    "file_sha256": "64769a01ae56e5a47913717554854e6b1a96928efa05ad6a7eaaede030df077d",
+    "recovered_glyphs": 203,
+    "recovered_utf8_sha256": "91cae127d43158966da3a72773e4d7d0159f888d25cfdcf99889d809a5f8c9cb",
+    "receiver": {
+      "preamble_matches": 12,
+      "envelope_correlation": 0.9904,
+      "start_seconds": 0.3,
+      "initial_slot_seconds": 0.3,
+      "initial_pitch_ratio": 0.999946,
+      "duration_threshold": 0.4684,
+      "data_nibbles": 406,
+      "weak_data_tones": 0,
+      "min_tracked_slot_seconds": 0.29948,
+      "max_tracked_slot_seconds": 0.30054,
+      "final_pitch_ratio": 0.999974
+    }
+  },
+  "altered_motif_mp3": {
+    "glyph_position_one_based": 51,
+    "original": "8",
+    "replacement": "3",
+    "heard_replacement": "3",
+    "known_edition_check": "rejected"
+  },
+  "source": {
+    "glyphs": 203,
+    "distinct_glyphs": 20,
+    "utf8_bytes": 255,
+    "preamble_notes": 12,
+    "motif_notes": 406,
+    "duration_seconds": 128.7,
+    "solution_letters": 203,
+    "normalized_solution_sha256": "93130d5fa01618c330c7ac15c24eb6e1255fd92b91c2454a9b85d685fe53e65b"
+  }
+}

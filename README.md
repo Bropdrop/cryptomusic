@@ -1,5 +1,9 @@
 # Cryptomusic
 
+**Listen to Edgar Allan Poe’s 1843 cipher.** The complete cryptogram from *The Gold-Bug* becomes a two-minute piece for lead, bass, plucked notes and low chords. Each printed sign gets its own two-note figure. At 5.1 and 5.7 seconds, the two consecutive double daggers sound alike. Decoding the MP3 recovered all 203 signs, and applying Poe’s substitution reproduced the edition’s solution. [Play The Gold-Bug (MP3)](https://raw.githubusercontent.com/Bropdrop/cryptomusic/main/historic/the-gold-bug.mp3) · [Score, source and decoder](historic/README.md)
+
+## CRYPTOMUSIC-002
+
 **The Returning Howl** is a 56.7-second electronic piece that carries the sentence “We howl in harmony.” The high lead plays the ciphertext over a repeating eight-bar chord progression. The same decoder can read a MIDI score or listen to the notes in a recording. [Listen to the MP3](https://raw.githubusercontent.com/Bropdrop/cryptomusic/main/demo/cipher_no_2.mp3) · [Download MIDI](demo/cipher_no_2.mid)
 
 ## What changed in CRYPTOMUSIC-002
