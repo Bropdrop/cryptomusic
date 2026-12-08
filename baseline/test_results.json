@@ -1,0 +1,151 @@
+{
+  "protocol": "WOLFSONIC-001/v1",
+  "payload_bytes": 27,
+  "frame_bytes": 60,
+  "carrier_notes": 132,
+  "duration_seconds": 42.3,
+  "signing_public_key_sha256": "5da0a24466c7b2b8577d33bd8e590adb89ff324a13128ba5e0cbac46e977dbd2",
+  "results": [
+    {
+      "test": "MIDI exact recovery",
+      "result": "PASS",
+      "detail": "exact 60-byte frame and 27-byte message"
+    },
+    {
+      "test": "WAV exact recovery",
+      "result": "PASS",
+      "detail": {
+        "sync_seconds": 0.29962,
+        "sync_score": 0.9907,
+        "carrier_notes": 132
+      }
+    },
+    {
+      "test": "wrong key (MIDI)",
+      "result": "PASS (rejected)",
+      "detail": "InvalidTag"
+    },
+    {
+      "test": "wrong key (WAV)",
+      "result": "PASS (rejected)",
+      "detail": "InvalidTag"
+    },
+    {
+      "test": "signed manifest",
+      "result": "PASS",
+      "detail": "3 file hashes and signature verified"
+    },
+    {
+      "test": "fresh encryption",
+      "result": "PASS",
+      "detail": "distinct random nonces and ciphertext; same authenticated plaintext"
+    },
+    {
+      "test": "additional payloads (crypto layer)",
+      "result": "PASS",
+      "detail": "empty and UTF-8 payloads"
+    },
+    {
+      "test": "one ciphertext-note change (MIDI)",
+      "result": "PASS (rejected)",
+      "detail": "InvalidTag"
+    },
+    {
+      "test": "one ciphertext-note change (WAV)",
+      "result": "PASS (rejected)",
+      "detail": "InvalidTag"
+    },
+    {
+      "test": "signed file alteration",
+      "result": "PASS (rejected)",
+      "detail": "ValueError: file hash mismatch: cipher_no_1.wav"
+    },
+    {
+      "test": "white noise, nominal 20 dB SNR",
+      "result": "PASS",
+      "detail": {
+        "sync_seconds": 0.29962,
+        "sync_score": 0.9908,
+        "carrier_notes": 132
+      }
+    },
+    {
+      "test": "white noise, nominal 10 dB SNR",
+      "result": "PASS",
+      "detail": {
+        "sync_seconds": 0.29962,
+        "sync_score": 0.9909,
+        "carrier_notes": 132
+      }
+    },
+    {
+      "test": "white noise, nominal 0 dB SNR",
+      "result": "OBSERVED RECOVERY",
+      "detail": {
+        "sync_seconds": 0.29962,
+        "sync_score": 0.9888,
+        "carrier_notes": 132
+      }
+    },
+    {
+      "test": "470 ms additional leading silence",
+      "result": "PASS",
+      "detail": {
+        "sync_seconds": 0.76963,
+        "sync_score": 0.9907,
+        "carrier_notes": 132
+      }
+    },
+    {
+      "test": "16 kHz mono resampling",
+      "result": "PASS",
+      "detail": {
+        "sync_seconds": 0.29962,
+        "sync_score": 0.9907,
+        "carrier_notes": 132
+      }
+    },
+    {
+      "test": "simulated room + speaker bandpass",
+      "result": "PASS",
+      "detail": {
+        "sync_seconds": 0.29988,
+        "sync_score": 0.943,
+        "carrier_notes": 132
+      }
+    },
+    {
+      "test": "128 kbps MP3 transcode",
+      "result": "PASS",
+      "detail": {
+        "sync_seconds": 0.29962,
+        "sync_score": 0.9907,
+        "carrier_notes": 132
+      }
+    },
+    {
+      "test": "64 kbps MP3 transcode",
+      "result": "PASS",
+      "detail": {
+        "sync_seconds": 0.29962,
+        "sync_score": 0.9907,
+        "carrier_notes": 132
+      }
+    },
+    {
+      "test": "1% playback stretch",
+      "result": "OBSERVED FAILURE",
+      "detail": "ValueError: carrier signal too weak"
+    },
+    {
+      "test": "truncated WAV",
+      "result": "PASS (rejected)",
+      "detail": "ValueError: truncated audio"
+    },
+    {
+      "test": "silence",
+      "result": "PASS (rejected)",
+      "detail": "ValueError: carrier sync not found"
+    }
+  ]
+}

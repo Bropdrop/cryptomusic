@@ -1,0 +1,10 @@
+{
+  "files": {
+    "cipher_no_1.mid": "e5f448333000ea937aa0b4cc6f7a14460093272be23ff4701674f27c5ebac005",
+    "cipher_no_1.mp3": "bd57aa240e68a6c488c2852268a3049256088cfc101e9a32cfa66a28ae48ed32",
+    "cipher_no_1.wav": "0e58aa618ca867386f4b4b08993b62f00bb73f2a4582847cb51e8784ce736aa1"
+  },
+  "frame_sha256": "8db3a1b82df6095504243cb59c8a63a753b7ce50ac2f62ef1b1d5651db8422a0",
+  "protocol": "WOLFSONIC-001/v1",
+  "signing_public_key_hex": "6a113570390d84bf7e73348dfe133def3655e72836515f41b1021c60d420fb4f"
+}
