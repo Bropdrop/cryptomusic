@@ -4,6 +4,14 @@
 
 A separate [audio two-factor login experiment](#audio-two-factor-login-experiment) plays a one-time signed challenge response. You can also [lock a private song](#two-factor-decryption-for-private-songs) with a token file and passphrase.
 
+## Track 13: Crazy train riff by Ozzy Osbourne
+
+An original fan tribute. The show is over, but the guitarist plays [one last riff](track13/riff.mp3). Its notes unlock *After the Last Car*, an eight-bar encore. With FFmpeg and the [Python dependencies](requirements.txt) installed, run this from the repo root, then play `track13.mp3`.
+
+```sh
+python encore.py unlock
+```
+
 ## CRYPTOMUSIC-002
 
 **The Returning Howl** is a 56.7-second electronic piece that carries the sentence “We howl in harmony.” The high lead plays the ciphertext over a repeating eight-bar chord progression. The same decoder can read a MIDI score or listen to the notes in a recording. [Listen to the MP3](https://raw.githubusercontent.com/Bropdrop/cryptomusic/main/demo/cipher_no_2.mp3) · [Download MIDI](demo/cipher_no_2.mid)
