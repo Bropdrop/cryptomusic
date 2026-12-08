@@ -1,0 +1,14 @@
+test_audio_roundtrip_and_replay (__main__.AudioLoginTrial.test_audio_roundtrip_and_replay) ... Rendered audio login response: 92.7 seconds
+ok
+test_challenge_output_collision_rolls_back (__main__.AudioLoginTrial.test_challenge_output_collision_rolls_back) ... ok
+test_concurrent_consumption (__main__.AudioLoginTrial.test_concurrent_consumption) ... ok
+test_device_private_only_and_existing_output (__main__.AudioLoginTrial.test_device_private_only_and_existing_output) ... ok
+test_different_pending_challenge_and_substituted_fields (__main__.AudioLoginTrial.test_different_pending_challenge_and_substituted_fields) ... ok
+test_expiry_before_and_during_verification (__main__.AudioLoginTrial.test_expiry_before_and_during_verification) ... ok
+test_wrong_device_public_transport_and_pinning (__main__.AudioLoginTrial.test_wrong_device_public_transport_and_pinning) ... ok
+test_wrong_password_does_not_consume (__main__.AudioLoginTrial.test_wrong_password_does_not_consume) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 5.313s
+
+OK

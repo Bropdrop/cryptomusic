@@ -2,6 +2,8 @@
 
 **Listen to Edgar Allan Poe’s 1843 cipher.** The complete cryptogram from *The Gold-Bug* becomes a two-minute piece for lead, bass, plucked notes and low chords. Each printed sign gets its own two-note figure. At 5.1 and 5.7 seconds, the two consecutive double daggers sound alike. Decoding the MP3 recovered all 203 signs, and applying Poe’s substitution reproduced the edition’s solution. [Play The Gold-Bug (MP3)](https://raw.githubusercontent.com/Bropdrop/cryptomusic/main/historic/the-gold-bug.mp3) · [Score, source and decoder](historic/README.md)
 
+A separate [audio two-factor login experiment](#audio-two-factor-login-experiment) plays a one-time signed challenge response. You can also [lock a private song](#two-factor-decryption-for-private-songs) with a token file and passphrase.
+
 ## CRYPTOMUSIC-002
 
 **The Returning Howl** is a 56.7-second electronic piece that carries the sentence “We howl in harmony.” The high lead plays the ciphertext over a repeating eight-bar chord progression. The same decoder can read a MIDI score or listen to the notes in a recording. [Listen to the MP3](https://raw.githubusercontent.com/Bropdrop/cryptomusic/main/demo/cipher_no_2.mp3) · [Download MIDI](demo/cipher_no_2.mid)
@@ -72,6 +74,25 @@ python test_two_factor.py
 ```
 
 The versioned envelope carries a fresh 16-byte salt and a 12-byte encryption nonce. The per-song key uses scrypt with N = 131072, r = 8 and p = 1. The authenticated data binds the mode and salt. The token is a copyable 32-byte file. Someone with both the song and a copy of the token can test passphrase guesses offline. Choose a strong passphrase and keep a separate backup of the token. [scrypt specification](https://www.rfc-editor.org/rfc/rfc7914)
+
+## Audio two-factor login experiment
+
+A local verifier issues a fresh challenge. A signing device turns its signed reply into a 92.7-second piece of music. The verifier requires the correct passphrase, recovers the signature from the reply, verifies it against the enrolled device’s public key, and consumes the challenge in SQLite. The audio transport key is public. The device’s signing key stays in its credential file.
+
+For a local trial, run these commands from the repository root. The passphrase is entered at the terminal. For a two-device setup, keep the database with the verifier, move the private device credential to the signing device, and pass the public challenge to that device. The shorter MIDI file carries the same proof as the WAV.
+
+```sh
+mkdir -p -m 700 .private
+python audio_login.py enroll --db .private/verifier.sqlite --account listener --device .private/device.json
+python audio_login.py challenge --db .private/verifier.sqlite --account listener --out .private/challenge.json
+python audio_login.py respond --device .private/device.json --challenge .private/challenge.json --out .private/reply.wav
+python audio_login.py verify --db .private/verifier.sqlite --challenge .private/challenge.json --response .private/reply.wav
+python test_audio_login.py
+```
+
+Repeating the verification command after a successful login must fail. Each new challenge and response needs a fresh output filename. The default response window is ten minutes. Tests cover a wrong password, a signature from another device, altered challenge fields, expiry during verification and two simultaneous submissions. Exactly one concurrent submission succeeded. [Login test results](evidence/audio_login_tests.txt)
+
+This is a local authentication experiment. The credential file is copyable, and a valid unused response can be relayed to the verifier by someone who also has the passphrase. Acceptance establishes neither physical proximity nor a web login session. No external account is connected.
 
 ## Score and framing
 
