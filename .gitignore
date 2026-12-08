@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+.venv/
+baseline/cipher_no_1.wav
+demo/cipher_no_2.wav
