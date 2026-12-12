@@ -1,0 +1,152 @@
+{
+  "class": "Software only, temporary deploy-mode SQLite, two Gunicorn workers, generated local CA",
+  "limitations": "IPv4 loopback and Python HTTPS client. No proxy, mobile browser, field audio or real sales.",
+  "command": ".venv/bin/python -m pilot.verification.https_smoke",
+  "timestamp": "2026-12-12T15:04:56.815883+00:00",
+  "python": "3.12.14",
+  "ssl": "OpenSSL 3.5.8 25 Aug 2026",
+  "commit": "fd2310368c8186101ddc69a62ae769c8b06a204c",
+  "sha256": {
+    "pilot/app.py": "84eb3fbe61309b4f0e5c73f05d77c07c7ab3c82582528837905b66b65d2c27dd",
+    "pilot/manage.py": "de80cbabc428a63268efd8061f509caca26bf615e1ff0c35ae0033d4243e1a8f",
+    "pilot/ledger.py": "e13340bb719818c0fce112fcaae07a35c4dac06b8c3a73259d6422bf35c0dfb0",
+    "pilot/reporting.py": "ad4f849c888d8337e6551040ad08187684eddd849f4ab1784fcdb2feeaae5701",
+    "pilot/dev_https.py": "409d7f19befedf758f85482f938a1d590987c149129334233794877fc681218d",
+    "pilot/migrations/001.sql": "00cbbd153c5d5a7e4667d2f78d893b611de022d50f29604a5d7f230655f0b35c",
+    "pilot/verification/https_smoke.py": "65b381a6e2568dc30393c99603351bb63c19a7d410832b6792b0dfb35c101bcd",
+    "pilot/requirements.lock": "7029251d001363c5a97b0622e5895aa83b7d315f512fa7e04e0283bcf5951026"
+  },
+  "calls": [
+    {
+      "route": "session",
+      "http": 200,
+      "outcome": "success",
+      "reason": null
+    },
+    {
+      "route": "login",
+      "http": 401,
+      "outcome": "not_eligible",
+      "reason": "unauthorized"
+    },
+    {
+      "route": "claim",
+      "http": 200,
+      "outcome": "unavailable",
+      "reason": "paused"
+    },
+    {
+      "route": "login",
+      "http": 200,
+      "outcome": "success",
+      "reason": null
+    },
+    {
+      "route": "login",
+      "http": 401,
+      "outcome": "not_eligible",
+      "reason": "unauthorized"
+    },
+    {
+      "route": "config",
+      "http": 200,
+      "outcome": "success",
+      "reason": null
+    },
+    {
+      "route": "logout",
+      "http": 200,
+      "outcome": "success",
+      "reason": null
+    },
+    {
+      "route": "dashboard",
+      "http": 401,
+      "outcome": "not_eligible",
+      "reason": "unauthorized"
+    },
+    {
+      "route": "field/53B10C0FFEE1",
+      "http": 200,
+      "outcome": "success",
+      "reason": null
+    },
+    {
+      "route": "resolve",
+      "http": 200,
+      "outcome": "success",
+      "reason": null
+    },
+    {
+      "route": "session",
+      "http": 200,
+      "outcome": "success",
+      "reason": null
+    },
+    {
+      "route": "claim",
+      "http": 409,
+      "outcome": "not_eligible",
+      "reason": "session_changed"
+    },
+    {
+      "route": "claim",
+      "http": 200,
+      "outcome": "success",
+      "reason": null
+    },
+    {
+      "route": "login",
+      "http": 200,
+      "outcome": "success",
+      "reason": null
+    },
+    {
+      "route": "login",
+      "http": 401,
+      "outcome": "not_eligible",
+      "reason": "unauthorized"
+    },
+    {
+      "route": "redeem",
+      "http": 200,
+      "outcome": "success",
+      "reason": null
+    },
+    {
+      "route": "redeem",
+      "http": 200,
+      "outcome": "success",
+      "reason": null
+    },
+    {
+      "route": "logout",
+      "http": 200,
+      "outcome": "success",
+      "reason": null
+    },
+    {
+      "route": "login",
+      "http": 200,
+      "outcome": "success",
+      "reason": null
+    },
+    {
+      "route": "login",
+      "http": 401,
+      "outcome": "not_eligible",
+      "reason": "unauthorized"
+    },
+    {
+      "route": "export.json",
+      "http": 200,
+      "outcome": null,
+      "reason": null
+    }
+  ],
+  "passed": true,
+  "tls": "TLSv1.3",
+  "elapsed_s": 0.77,
+  "redeemed": 1,
+  "settled_cents": 350
+}
