@@ -71,6 +71,7 @@ const report = {
     rate, leadingSilenceSeconds:1, trailingSilenceSeconds:2, virtualMicSHA256:sha256(mic),
     silenceSHA256:sha256(silence), virtualCameraSHA256:sha256(video)},
   limitations:'Chromium file-backed media devices, forced AudioContext rates and simulated permission failures. No acoustic or optical path, hardware or chain settlement measured.',
+  schedule:'Each browser is run separately to avoid concurrent media processing.',
   tests:[]
 }
 const assets = new Map([
@@ -97,7 +98,7 @@ async function verify(name,fn) {
   const test={name}
   report.tests.push(test)
   try { await fn(test); test.passed=true }
-  catch (err) { test.passed=false; test.error=err.message; process.exitCode=1 }
+  catch (err) { test.passed=false; test.assertion=err.message; process.exitCode=1 }
 }
 
 async function inBrowser(contextRate,wave,checks) {
@@ -109,6 +110,15 @@ async function inBrowser(contextRate,wave,checks) {
     const page=await browser.newPage({permissions:['microphone','camera']})
     await page.addInitScript(rate=>{
       window.AudioContext=class extends AudioContext { constructor(){ super({sampleRate:rate}) } }
+      // Retain the last virtual-device snapshot in page memory for timing
+      // diagnostics only. No expected content enters the decoder.
+      window.Worker=class extends Worker {
+        postMessage(message,transfer) {
+          window.snapshot=message.samples.slice()
+          window.sent=(window.sent||0)+1
+          super.postMessage(message,transfer)
+        }
+      }
       const real=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices)
       window.tracks=[]
       navigator.mediaDevices.getUserMedia=async constraints=>{
@@ -140,6 +150,21 @@ async function stream(page,test,expectedRate,silent=false) {
     } catch(e) { result.error=e.code }
     result.wallMs=Math.round(performance.now()-start)
     result.track=tracks.at(-1)?.readyState
+    result.snapshots=window.sent||0
+    if (window.snapshot) {
+      let first=-1, last=-1, gap=0
+      for (let i=0; i<snapshot.length; i++) if (Math.abs(snapshot[i])>.001) {
+        if (first<0) first=i
+        else gap=Math.max(gap,i-last-1)
+        last=i
+      }
+      if (first>=0) result.signalMs={
+        onset:Math.round(first*1000/result.start.rate),
+        span:Math.round((last-first)*1000/result.start.rate),
+        longestInteriorGap:Math.round(gap*1000/result.start.rate)
+      }
+      window.snapshot=null
+    }
     return result
   })
   Object.assign(test,meta)
@@ -212,24 +237,22 @@ try {
   writeFileSync(join(temp,'silence.wav'),silence)
   writeFileSync(join(temp,'qr.y4m'),video)
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
-  await Promise.all([
-    inBrowser(44100,'mic.wav',async page=>{
-      await verify('Virtual microphone at 44100 Hz',test=>stream(page,test,44100))
-      await controls(page)
-    }),
-    inBrowser(48000,'mic.wav',async page=>{
-      await verify('Virtual microphone at 48000 Hz',test=>stream(page,test,48000))
-      await verify('Playback through completion',async test=>{
-        Object.assign(test,await page.evaluate(async raw=>{
-          const result={}
-          await media.play(Uint8Array.from(raw),{onStart:info=>{result.start=info},onProgress:t=>{result.lastTick=t}})
-          return result
-        },Array.from(signed)))
-        assert.ok(test.lastTick>17)
-      })
-    }),
-    inBrowser(48000,'silence.wav',page=>verify('Silence through capture limit',test=>stream(page,test,48000,true)))
-  ])
+  await inBrowser(44100,'mic.wav',async page=>{
+    await verify('Virtual microphone at 44100 Hz',test=>stream(page,test,44100))
+    await controls(page)
+  })
+  await inBrowser(48000,'mic.wav',async page=>{
+    await verify('Virtual microphone at 48000 Hz',test=>stream(page,test,48000))
+    await verify('Playback through completion',async test=>{
+      Object.assign(test,await page.evaluate(async raw=>{
+        const result={}
+        await media.play(Uint8Array.from(raw),{onStart:info=>{result.start=info},onProgress:t=>{result.lastTick=t}})
+        return result
+      },Array.from(signed)))
+      assert.ok(test.lastTick>17)
+    })
+  })
+  await inBrowser(48000,'silence.wav',page=>verify('Silence through capture limit',test=>stream(page,test,48000,true)))
   await verify('Static resources only',async test=>{
     test.paths=[...new Set(requests.map(([,url])=>url))].sort()
     assert.ok(requests.every(([method,url])=>method==='GET'&&(assets.has(url)||url==='/favicon.ico')))
