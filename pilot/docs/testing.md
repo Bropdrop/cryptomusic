@@ -7,9 +7,10 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r pilot/requirements.lock
 .venv/bin/python -m pilot.tests.test_service
 .venv/bin/python -m pilot.tests.load
+.venv/bin/python -m pilot.tests.load_demo
 ```
 
-## Recorded run on 12 December 2026
+## Acceptance and fresh transactions on 12 December 2026
 
 At commit `545181efe37319f14b17f44cf2185261caadbe56`, all 19 acceptance tests passed. Twenty-four simultaneous attempts across four workers committed one redemption. The post-commit timeout recovered that order without a second charge to allocation. The separate load test completed 500 claims and 500 redemptions with zero errors. All CAD 1,750 of test liability settled. No active reservations remained.
 
@@ -20,6 +21,18 @@ At commit `545181efe37319f14b17f44cf2185261caadbe56`, all 19 acceptance tests pa
 | Combined | 1,000 | 3.1 ms | 55.2 ms | 239.8 ms | 500.5 ms |
 
 The slowest service call took 653.0 ms. The provisional 750 ms service p95 target was met on this host. SQLite serializes writes, and the client times include waiting for a worker. This run used a shared Linux x86-64 environment with Intel Xeon Platinum 8573C, a four-CPU quota and 16 GiB memory limit. Python 3.12.14, SQLite 3.53.1, Flask 3.1.2 and Gunicorn 23.0.0 were installed. Recheck the target on the pilot host with representative store connectivity before opening enrollment.
+
+## Default campaign with retries
+
+A [second run](../results/load-demo.json) at commit `7cb35f3231988f87f450628880fd0ec3e93079d1` kept the demo defaults of 100 oatcakes, CAD 350 maximum exposure, 10 claim requests per session and 120 per network per minute. One wave of 100 fresh sessions started together. Each client submitted a claim and a redemption then repeated the pair four times with the same keys and bodies. A temporary Gunicorn access log recorded only path and process ID to check that all four workers served requests. No additional quota was configured.
+
+| Request sample | Count | Service p50 | Service p95 | Local HTTP p50 | Local HTTP p95 |
+|---|---:|---:|---:|---:|---:|
+| First requests | 200 | 3.8 ms | 55.6 ms | 258.7 ms | 313.4 ms |
+| Same-key retries | 800 | 1.2 ms | 8.0 ms | 85.3 ms | 258.0 ms |
+| Combined | 1,000 | 1.8 ms | 10.0 ms | 89.7 ms | 283.4 ms |
+
+All 1,000 requests succeeded. Every replay returned its original result. The campaign recorded 100 claim requests, 100 issues and 100 redemptions. The ledger closed with zero reservations and CAD 350 settled. The combined percentile reflects the large retry share. Use the fresh-transaction results above for a busier counter.
 
 ## What the tests measure
 
@@ -32,7 +45,7 @@ The [acceptance record](../results/service.json) includes named tests, observed 
 
 The [development snapshot](../results/service-development.json) preserves an early failed worker-spread assertion. The first harness launched its burst as soon as one worker accepted a request. It failed to demonstrate multiworker coverage for that case. The corrected runner checks all four workers during warmup. The development snapshot is grouped by input digests because it predates the source commits.
 
-## Bounded load
+## Fresh-transaction workload and timing definitions
 
 The [load record](../results/load.json) includes the host, tool versions, input hashes, commands, per-request timings and every HTTP or transport error. The workload uses five waves of 100 fresh sessions. A barrier starts each wave. Each client makes a claim followed immediately by a redemption through the merchant API, one request in flight per client, no automatic retries. Session establishment is outside the timer. Success requires 500 distinct reserved-then-settled coupons, 1,000 successful calls over four workers, no residual reservation and a service p95 of at most 750 ms.
 
