@@ -158,8 +158,12 @@ def dispatch(route, data, book):
         return success(campaign=book.offer())
     if route in ("login", "logout"):
         return login(book, data, route == "logout")
-    if route == "session":
-        return success(demo=MODE != "deploy", role=operator(book), coupon=book.latest())
+    if route in ("session", "claim", "cancel"):
+        marker = digest("wallet/" + book.sid)[:24]
+        if route == "session":
+            return success(demo=MODE != "deploy", role=operator(book), coupon=book.latest(), marker=marker)
+        if data.get("marker", marker) != marker:
+            return fail("session_changed", 409)
     if route == "wallet":
         return success(coupon=book.latest())
     if route in ("validate", "redeem", "dashboard", "config", "export.csv", "export.json"):
