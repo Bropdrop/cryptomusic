@@ -1,0 +1,259 @@
+{
+  "category": "scripted software and real-time digital MP3 injection, no physical trials",
+  "command": "node pilot/browser-tests.mjs",
+  "commit": "ddc1e7e0cb703bb065aafe94230ffa8a5d90fba9",
+  "started": "2026-12-12T15:12:49.225Z",
+  "sha256": {
+    "pilot/browser-tests.mjs": "f814879a0256a4bcc45cad8b7b9d958ce9e131b8f7250f47078e03cfd74c401f",
+    "pilot/package-lock.json": "50dc697fa4016d3a6c8eead075c3bf4d61e82103dc5360641afd3ef2e185d455",
+    "pilot/audio/side-b-15.mp3": "36d530d96b70d5d910ef488cf9d1f788e230750f88a4b790a84b4631d1280c45",
+    "pilot/app.py": "84eb3fbe61309b4f0e5c73f05d77c07c7ab3c82582528837905b66b65d2c27dd",
+    "pilot/dev_https.py": "409d7f19befedf758f85482f938a1d590987c149129334233794877fc681218d",
+    "pilot/ledger.py": "e13340bb719818c0fce112fcaae07a35c4dac06b8c3a73259d6422bf35c0dfb0",
+    "pilot/manage.py": "de80cbabc428a63268efd8061f509caca26bf615e1ff0c35ae0033d4243e1a8f",
+    "pilot/migrations/001.sql": "00cbbd153c5d5a7e4667d2f78d893b611de022d50f29604a5d7f230655f0b35c",
+    "pilot/reporting.py": "ad4f849c888d8337e6551040ad08187684eddd849f4ab1784fcdb2feeaae5701",
+    "pilot/static/app.js": "cb2c9cdd2552b1cc271942b6c70e0d825c93b997f9c291f8aee0f1b30bb03dc1",
+    "pilot/static/decoder-worklet.js": "f4c2859b610182e2ac75b025ccbd3d7d68767c70d7890b9491005587e12f318a",
+    "pilot/static/decoder.mjs": "77f94cdc5b1c1234dd4bd413b1754bc50bec60564009bd81aa80c1a0962d845c",
+    "pilot/static/field.css": "568423cc8d2923aa390b895dd7d1f87798b32d0a3bb620b0ac2b70c433b282c4",
+    "pilot/static/field.html": "b625d53016040a0b27051bf77acfcab266f1b27aabb26fe04e11395838af737a",
+    "pilot/static/field.js": "adfc66a1b2a8d6ac2ab6081d9cdbd4eab9e628423d5063a7b89e51378550e3ae",
+    "pilot/static/index.html": "7ae8a29d3c1ff8712c56fee500f99d3ab1eab0b6108274e74ed26798810493a2",
+    "pilot/static/mark.svg": "01157f95dd3d10acb3af95c75d7e2576742d9ee9e4fa19c4d5b1d843102b2608",
+    "pilot/static/receiver.js": "7c6ece01f91a7f08c402d55beb70284eb1dd6a2e76ed033811f3a92a312b5a44",
+    "pilot/static/sleeve.svg": "5fe96547d71ddba3afed3ce3ef83755e3aa8442700dffa63c0693afc01a2eb17",
+    "pilot/static/staff.js": "9647ddcc9efd71aaa170512c7e6b4d2f2de58e6cf3aeea9e678821bdb84dc3d8",
+    "pilot/static/style.css": "1c3c674eaa34feb76eeb0c0bb872ab8ebb01d60971d81317a66a92857e23056a",
+    "pilot/static/sw.js": "6beccd60f9e8b7b2bd30f7633c8769e545d7c9bfb9d8757601d10d46a64b8d7a",
+    "pilot/static/ui.js": "559a4843ac758c1f251128b9b9e985206d1d8c95a419ed64cf8743cc90ca09e5",
+    "pilot/static/vendor/bricolage-grotesque-LICENSE.txt": "923f4ddf0fd39f9b7794ab0df7332f3d95dc43e8ad7ec2289d6d9e8491177f51",
+    "pilot/static/vendor/bricolage-grotesque.woff2": "183c5d98c55eca732194a0ed8ffa9c41621d573e6ffc95a0117953c9f981ced4",
+    "pilot/static/vendor/dm-sans-LICENSE.txt": "6fbd040a29c2037a765dfb9f2561e9965b5c95c6dcb5dce516089d63d5f17af7",
+    "pilot/static/vendor/dm-sans.woff2": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543",
+    "pilot/static/vendor/qr.js": "ea91d7118a5395289170da848b7c6758b996163bfbccf312591ab65a4911b7c0"
+  },
+  "environment": {
+    "node": "v24.22.3",
+    "axe": "4.14.1",
+    "mode": "demo",
+    "workers": 4,
+    "chromium": "156.0.8078.79"
+  },
+  "layouts": [
+    {
+      "screen": "Listener",
+      "width": 320,
+      "scroll": 320
+    },
+    {
+      "screen": "Listener",
+      "width": 360,
+      "scroll": 360
+    },
+    {
+      "screen": "Listener",
+      "width": 394,
+      "scroll": 394
+    },
+    {
+      "screen": "Listener",
+      "width": 768,
+      "scroll": 768
+    },
+    {
+      "screen": "Listener",
+      "width": 1280,
+      "scroll": 1280
+    },
+    {
+      "screen": "Detected offer",
+      "width": 320,
+      "scroll": 320
+    },
+    {
+      "screen": "Detected offer",
+      "width": 360,
+      "scroll": 360
+    },
+    {
+      "screen": "Detected offer",
+      "width": 394,
+      "scroll": 394
+    },
+    {
+      "screen": "Detected offer",
+      "width": 768,
+      "scroll": 768
+    },
+    {
+      "screen": "Detected offer",
+      "width": 1280,
+      "scroll": 1280
+    },
+    {
+      "screen": "Reserved wallet",
+      "width": 320,
+      "scroll": 320
+    },
+    {
+      "screen": "Reserved wallet",
+      "width": 360,
+      "scroll": 360
+    },
+    {
+      "screen": "Reserved wallet",
+      "width": 394,
+      "scroll": 394
+    },
+    {
+      "screen": "Reserved wallet",
+      "width": 768,
+      "scroll": 768
+    },
+    {
+      "screen": "Reserved wallet",
+      "width": 1280,
+      "scroll": 1280
+    },
+    {
+      "screen": "Speaker and entry codes",
+      "width": 320,
+      "scroll": 320
+    },
+    {
+      "screen": "Speaker and entry codes",
+      "width": 360,
+      "scroll": 360
+    },
+    {
+      "screen": "Speaker and entry codes",
+      "width": 394,
+      "scroll": 394
+    },
+    {
+      "screen": "Speaker and entry codes",
+      "width": 768,
+      "scroll": 768
+    },
+    {
+      "screen": "Speaker and entry codes",
+      "width": 1280,
+      "scroll": 1280
+    },
+    {
+      "screen": "Merchant validation",
+      "width": 320,
+      "scroll": 320
+    },
+    {
+      "screen": "Merchant validation",
+      "width": 360,
+      "scroll": 360
+    },
+    {
+      "screen": "Merchant validation",
+      "width": 394,
+      "scroll": 394
+    },
+    {
+      "screen": "Merchant validation",
+      "width": 768,
+      "scroll": 768
+    },
+    {
+      "screen": "Merchant validation",
+      "width": 1280,
+      "scroll": 1280
+    },
+    {
+      "screen": "Purchase attestation",
+      "width": 320,
+      "scroll": 320
+    },
+    {
+      "screen": "Purchase attestation",
+      "width": 360,
+      "scroll": 360
+    },
+    {
+      "screen": "Purchase attestation",
+      "width": 394,
+      "scroll": 394
+    },
+    {
+      "screen": "Purchase attestation",
+      "width": 768,
+      "scroll": 768
+    },
+    {
+      "screen": "Purchase attestation",
+      "width": 1280,
+      "scroll": 1280
+    },
+    {
+      "screen": "Redemption receipt",
+      "width": 320,
+      "scroll": 320
+    },
+    {
+      "screen": "Redemption receipt",
+      "width": 360,
+      "scroll": 360
+    },
+    {
+      "screen": "Redemption receipt",
+      "width": 394,
+      "scroll": 394
+    },
+    {
+      "screen": "Redemption receipt",
+      "width": 768,
+      "scroll": 768
+    },
+    {
+      "screen": "Redemption receipt",
+      "width": 1280,
+      "scroll": 1280
+    },
+    {
+      "screen": "Reporting",
+      "width": 320,
+      "scroll": 320
+    },
+    {
+      "screen": "Reporting",
+      "width": 360,
+      "scroll": 360
+    },
+    {
+      "screen": "Reporting",
+      "width": 394,
+      "scroll": 394
+    },
+    {
+      "screen": "Reporting",
+      "width": 768,
+      "scroll": 768
+    },
+    {
+      "screen": "Reporting",
+      "width": 1280,
+      "scroll": 1280
+    }
+  ],
+  "passes": [
+    "Microphone denied or unavailable, recover with the digital alternative",
+    "Play exported MP3 through the streaming listener, display terms before any reservation",
+    "Drop a committed claim reply, retry unchanged, scan the wallet QR and compare manual code",
+    "Reload offline from the cached shell and wallet, then reconnect to the service",
+    "Both entry QRs, unregistered ID rejection, repeat capture, distinct sessions, cancellation and explicit reclaim",
+    "Attested purchase, pending merchant response recovered across reload, second spend refused and wallet updated",
+    "Manager setup, pause/resume, JSON and CSV accounting, explicit revocation and customer status",
+    "No horizontal overflow in eight screens at five widths and no automated axe A/AA rule violations in sampled states"
+  ],
+  "violations": [],
+  "errors": [],
+  "digitalClickToOfferMs": 14964,
+  "passed": true
+}

@@ -1,0 +1,30 @@
+{
+  "commit": "e89dc30d78b262825debff477597b19cbee96b02",
+  "command": "python3 pilot/brand/check_model.py && node pilot/brand/check_print.mjs",
+  "model": [
+    "economics.xlsx passed",
+    "base.xlsx passed",
+    "no_uses.xlsx passed",
+    "stock.xlsx passed",
+    "budget.xlsx passed",
+    "empty.xlsx passed"
+  ],
+  "openpyxl": "3.1.5",
+  "print": {
+    "kind": "digital PDF inspection only",
+    "brief_pages": 1,
+    "card_page_links": [
+      "https://counter.example.invalid/listen",
+      "https://counter.example.invalid/c?id=53B10C0FFEE1"
+    ]
+  },
+  "limitations": "Hypothetical inputs and formula checks. PDF and QR reads are digital. No camera or purchase test.",
+  "sha256": {
+    "pilot/brand/brief.pdf": "aabf4748c33c96a47c7d5de82b1c5f7b0a5448bf0a7d8dfd5ca3b4867b6461b1",
+    "pilot/brand/economics.xlsx": "2ee89e62602e83531919a18e8314871203dad65ac25f70992c90e963873f2a28",
+    "pilot/brand/cards.html": "58400c44f8ec69173b69f85fb3143c379d42c8597dd55bc2be07a5e3496c4a87",
+    "pilot/brand/check_print.mjs": "f3adae812efe223fae29d1642633e5bb40baf338415dfa1adcdbffd980a481e6",
+    "pilot/brand/check_model.py": "d5c4d038625900c052a7612c4a1f17f8bdcbf1918f5163213fb0b9e30b746b33",
+    "pilot/brand/print.mjs": "b9ce285ed5029e507690c7639fa172c1be6b878be89997e2baa1253416f09153"
+  }
+}
