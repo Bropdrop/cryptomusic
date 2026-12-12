@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cryptomusic Studio • Luna Cinema evaluation brief</title>
+<style>
+@page{size:letter;margin:0}
+@font-face{font-family:Display;src:url(../static/vendor/bricolage-grotesque.woff2);font-weight:200 800}
+@font-face{font-family:Text;src:url(../static/vendor/dm-sans.woff2);font-weight:100 1000}
+:root{--paper:#faf7ee;--ink:#191a16;--gold:#ffd478;--green:#065649;--purple:#241e48}
+*{box-sizing:border-box;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body{margin:0;font:15.5px/1.37 Text,sans-serif;background:#dddcd3;color:var(--ink)}
+main{width:8.5in;min-height:11in;background:var(--paper);padding:35px 44px 31px;margin:auto;display:flex;flex-direction:column;justify-content:space-between;gap:17px}
+header,.wordmark,figcaption,footer,.caption{display:flex;align-items:center;justify-content:space-between}
+header{padding-bottom:16px;border-bottom:1.5px solid}
+.wordmark{font:800 28px/1 Display,sans-serif;letter-spacing:-1.3px;gap:8px}
+.wordmark span{color:var(--green);margin-left:-2px}
+.label{font:800 11px/1.4 Text,sans-serif;text-transform:uppercase;letter-spacing:1.5px}
+.badge{border:1px solid;padding:8px 14px;border-radius:22px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:Display,Text,sans-serif;font-weight:800;line-height:1.02}
+.hero{display:grid;grid-template-columns:1fr 318px;gap:20px;align-items:center}
+h1{font-size:59px;line-height:.96;letter-spacing:-3.2px;margin:14px 0}
+.hero .label{color:var(--green)}
+.lead{font-size:17px;line-height:1.38}
+figure{border:2px solid var(--purple);border-radius:17px;background:var(--gold);box-shadow:4px 5px var(--purple);transform:rotate(2deg);margin-right:8px;overflow:hidden}
+figure>img{width:100%;display:block}
+figcaption{justify-content:flex-start;gap:13px;color:var(--purple);padding:13px 15px}
+figcaption img{width:46px;border-radius:8px}
+figcaption b{display:block;font:800 21px/1.15 Display,sans-serif;letter-spacing:-.5px}
+figcaption small{display:block;font-size:13px;margin-top:2px;font-weight:650}
+h2{font-size:26px;letter-spacing:-1px}
+h3{font-size:21px;letter-spacing:-.65px;display:flex;gap:10px;align-items:center;margin-bottom:10px}
+h3 span{display:grid;place-items:center;width:27px;height:27px;border-radius:100%;background:#ff6037;font:800 15px Text,sans-serif}
+.path{display:grid;grid-template-columns:repeat(3,1fr);gap:23px}
+.receipt{background:var(--purple);color:white;border-radius:17px;padding:19px 23px;display:grid;gap:14px}
+.receipt .label{color:var(--gold)}
+.receipt .caption{border-bottom:1px dashed #bcb5d0;padding-bottom:13px}
+.metrics{display:grid;grid-template-columns:1.03fr 1.18fr 1fr 1.3fr;gap:12px;font-size:14px}
+.metrics div+div{border-left:1px solid #847ea4;padding-left:20px}
+.metrics b{display:block;font:800 33px/1.14 Display,sans-serif;letter-spacing:-1.4px;color:var(--gold)}
+.review{display:grid;grid-template-columns:1fr 1fr;gap:33px}
+.review h2{font-size:23px;margin-bottom:9px;letter-spacing:-.8px}
+.ask{background:#dbefe3;color:#103e39;padding:13px 17px;border-radius:11px;font-size:15px}
+footer{font-size:12px;font-weight:700}
+@media screen and (max-width:790px){
+ main{width:auto;height:auto;padding:23px}
+ header,.hero,.review,.caption,.path,footer{display:grid;grid-template-columns:1fr;gap:16px}
+ .metrics{grid-template-columns:1fr 1fr}
+ .metrics div+div{border:none;padding:0}
+ .wordmark{font-size:23px;justify-content:flex-start}
+ h1{font-size:clamp(40px,10vw,59px)}
+ figure{max-width:365px;margin:10px auto}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="wordmark"><img src="../static/mark.svg" width="36" height="36" alt="">Cryptomusic <span>Studio</span></div>
+  <div class="badge label">Evaluation brief &nbsp; / &nbsp; Fictional offer</div>
+</header>
+<section class="hero">
+  <div>
+    <p class="label">Luna Cinema &nbsp; · &nbsp; Riverside + Uptown</p>
+    <h1>Hear the ad.<br>Claim your<br>popcorn.</h1>
+    <p class="lead">A cinema manager can turn a short ad into an offer without writing code. Guests get free small popcorn with an adult ticket.</p>
+  </div>
+  <figure>
+    <img src="../studio-film/sample/popcorn.png" alt="Striped popcorn tub under a yellow crescent moon">
+    <figcaption><img src="../studio-film/sample/luna.png" alt="Luna Cinema"><div><b>Free small popcorn</b><small>23.4-second ad &nbsp; / &nbsp; CAD&nbsp;5 each</small></div></figcaption>
+  </figure>
+</section>
+<section class="path">
+  <div>
+    <h3><span>1</span> Set the offer</h3>
+    <p>Set the purchase, sites and dates. Luna capped 40 coupons at CAD&nbsp;200 total face value. Managers can pause claims.</p>
+  </div>
+  <div>
+    <h3><span>2</span> Add your sound</h3>
+    <p>Upload the ad, logo and art. Studio added a 15-second tune carrying the offer ID after Luna’s 8.4-second ad. Test and approve the files.</p>
+  </div>
+  <div>
+    <h3><span>3</span> Try it at the till</h3>
+    <p>Guests scan a QR sign, tap Listen, allow the mic and claim. Staff check the ticket and redeem the coupon once online.</p>
+  </div>
+</section>
+<section class="receipt">
+  <div class="caption"><h2>What the demo recorded</h2><span class="label">One scripted digital run</span></div>
+  <div class="metrics">
+    <div><b>1</b>coupon issued</div>
+    <div><b>1</b>coupon redeemed</div>
+    <div><b>39</b>coupons left</div>
+    <div><b>CAD 195</b>face value left</div>
+  </div>
+</section>
+<section class="review">
+  <div>
+    <h2>What happens at claim?</h2>
+    <p>Luna reserves one item and CAD 5 per browser session for up to 30 minutes or until the offer ends. Expired holds free both stock and budget. Fulfillment costs are separate.</p>
+  </div>
+  <div>
+    <h2>What did the test prove?</h2>
+    <p>The decoder read both WAV and MP3 exports. The browser used the released MP3 directly. The demo till took staff confirmation of a fictional order. No live sale, POS integration or human trial took place.</p>
+  </div>
+</section>
+<p class="ask"><b>Next step</b> &nbsp; Test two phones by the lobby speaker, check the actual ad channel and observe an unaided setup. Compare listening with direct QR access before expanding.</p>
+<footer><span>David Boyd &nbsp; / &nbsp; Stackbleed</span><span>Cryptomusic Studio &nbsp; · &nbsp; December 2026</span></footer>
+</main>
+</body>
+</html>
