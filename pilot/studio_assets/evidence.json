@@ -1,0 +1,667 @@
+{
+  "category": "Offline synthetic inputs and fictional ad only. No physical playback.",
+  "command": "OPENBLAS_NUM_THREADS=1 python -m pilot.studio_assets.check",
+  "commit": "80f670136436b1d05bf97a73f2497733e3dcf23d",
+  "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "node": "v24.22.3",
+  "sha256": {
+    "studio_audio.py": "2e3c828f2cb66abb2d9d3963d46cf4b6b15c224fe6d094d3f316eb96ef30674e",
+    "studio_assets/check.py": "de363998b450d8a518d97d9f54b3cf4fa86c7a1be82dbaa09d21e496bb77788a",
+    "audio/measure.mjs": "0b8dfd5489abe8b71f0663dec243246f1930725b0e4086a93094594bf1b61a47",
+    "static/decoder.mjs": "77f94cdc5b1c1234dd4bd413b1754bc50bec60564009bd81aa80c1a0962d845c",
+    "audio/transport.py": "d244b5143615512ad0df0dbdc51c74ec629a0646afdb07db4cbef0a4580541b5",
+    "studio-film/sample/luna.wav": "b33fcef6062c29687f4e688c374403d65ea3007f5beaf77b5b95a25d19259367",
+    "studio_assets/voices/invite.wav": "aad2eb0f9ac083ff842ca55c6288cdba23e66755684dfdb4da02093c4b3964ad",
+    "studio_assets/voices/terms.wav": "8ff8683b7b9b283739ba01c79701aa2787df13a280f2cbf6a453ec4b65476234"
+  },
+  "exports": [
+    {
+      "label": "template",
+      "wall_ms": 1843,
+      "python_ids": {
+        "wav": "ABCDEF123456",
+        "mp3": "ABCDEF123456"
+      },
+      "passed": true,
+      "profile": "CM-ID-1",
+      "template": "First Light",
+      "campaign_id": "ABCDEF123456",
+      "mode": "template",
+      "input": null,
+      "invitation_start_s": 0.0,
+      "invitation_starts_s": [
+        0.0,
+        15.0
+      ],
+      "frame_starts_s": [
+        2.1,
+        17.1
+      ],
+      "seconds": 30.0,
+      "samples": 1323000,
+      "sample_rate": 44100,
+      "wav": {
+        "codec": "wav",
+        "sha256": "8ce4153e48bd9fdc05e5cecfd0d771d61d1f45cb0bd99e053ad3de6862dafcf7",
+        "bytes": 2646044,
+        "sample_rate": 44100,
+        "samples": 1323000,
+        "seconds": 30.0,
+        "source_rate": 44100,
+        "source_channels": 1,
+        "passed": true,
+        "candidates": 2,
+        "frames": [
+          {
+            "startSec": 2.09,
+            "endSec": 14.69,
+            "speed": 1,
+            "id": "ABCDEF123456",
+            "corrected": 0,
+            "reason": null,
+            "detectedAt": 14.86077097505669
+          },
+          {
+            "startSec": 17.09,
+            "endSec": 29.69,
+            "speed": 1,
+            "id": "ABCDEF123456",
+            "corrected": 0,
+            "reason": null,
+            "detectedAt": 29.860861678004536
+          }
+        ],
+        "recovered_id": "ABCDEF123456",
+        "acquisition_s": 14.86077097505669,
+        "reason": null
+      },
+      "mp3": {
+        "codec": "mp3",
+        "sha256": "06a53fad51a1fddb6ac31ead66b0faa1b7aebe709e33eb57e031eb39f2857c24",
+        "bytes": 721649,
+        "sample_rate": 44100,
+        "samples": 1323000,
+        "seconds": 30.0,
+        "source_rate": 44100,
+        "source_channels": 1,
+        "passed": true,
+        "candidates": 2,
+        "frames": [
+          {
+            "startSec": 2.09,
+            "endSec": 14.69,
+            "speed": 1,
+            "id": "ABCDEF123456",
+            "corrected": 0,
+            "reason": null,
+            "detectedAt": 14.86077097505669
+          },
+          {
+            "startSec": 17.09,
+            "endSec": 29.70261261261261,
+            "speed": 0.999,
+            "id": "ABCDEF123456",
+            "corrected": 0,
+            "reason": null,
+            "detectedAt": 30
+          }
+        ],
+        "recovered_id": "ABCDEF123456",
+        "acquisition_s": 14.86077097505669,
+        "reason": null
+      }
+    },
+    {
+      "label": "template-low",
+      "wall_ms": 1981,
+      "python_ids": {
+        "wav": "000000000000",
+        "mp3": "000000000000"
+      },
+      "passed": true,
+      "profile": "CM-ID-1",
+      "template": "First Light",
+      "campaign_id": "000000000000",
+      "mode": "template",
+      "input": null,
+      "invitation_start_s": 0.0,
+      "invitation_starts_s": [
+        0.0,
+        15.0
+      ],
+      "frame_starts_s": [
+        2.1,
+        17.1
+      ],
+      "seconds": 30.0,
+      "samples": 1323000,
+      "sample_rate": 44100,
+      "wav": {
+        "codec": "wav",
+        "sha256": "9b1e656765302dc22ed56797cb19f1caf19b7611f35815ec88ce8aef2f0cec5c",
+        "bytes": 2646044,
+        "sample_rate": 44100,
+        "samples": 1323000,
+        "seconds": 30.0,
+        "source_rate": 44100,
+        "source_channels": 1,
+        "passed": true,
+        "candidates": 2,
+        "frames": [
+          {
+            "startSec": 2.09,
+            "endSec": 14.69,
+            "speed": 1,
+            "id": "000000000000",
+            "corrected": 0,
+            "reason": null,
+            "detectedAt": 14.86077097505669
+          },
+          {
+            "startSec": 17.09,
+            "endSec": 29.69,
+            "speed": 1,
+            "id": "000000000000",
+            "corrected": 0,
+            "reason": null,
+            "detectedAt": 29.860861678004536
+          }
+        ],
+        "recovered_id": "000000000000",
+        "acquisition_s": 14.86077097505669,
+        "reason": null
+      },
+      "mp3": {
+        "codec": "mp3",
+        "sha256": "e26651a74c31c323f9b05f3d096291cd3705bd88f423fcf9d93300f234817f12",
+        "bytes": 721649,
+        "sample_rate": 44100,
+        "samples": 1323000,
+        "seconds": 30.0,
+        "source_rate": 44100,
+        "source_channels": 1,
+        "passed": true,
+        "candidates": 2,
+        "frames": [
+          {
+            "startSec": 2.09,
+            "endSec": 14.702612612612613,
+            "speed": 0.999,
+            "id": "000000000000",
+            "corrected": 0,
+            "reason": null,
+            "detectedAt": 15.000090702947846
+          },
+          {
+            "startSec": 17.09,
+            "endSec": 29.69,
+            "speed": 1,
+            "id": "000000000000",
+            "corrected": 0,
+            "reason": null,
+            "detectedAt": 29.860861678004536
+          }
+        ],
+        "recovered_id": "000000000000",
+        "acquisition_s": 15.000090702947846,
+        "reason": null
+      }
+    },
+    {
+      "label": "template-high",
+      "wall_ms": 1706,
+      "python_ids": {
+        "wav": "FFFFFFFFFFFF",
+        "mp3": "FFFFFFFFFFFF"
+      },
+      "passed": true,
+      "profile": "CM-ID-1",
+      "template": "First Light",
+      "campaign_id": "FFFFFFFFFFFF",
+      "mode": "template",
+      "input": null,
+      "invitation_start_s": 0.0,
+      "invitation_starts_s": [
+        0.0,
+        15.0
+      ],
+      "frame_starts_s": [
+        2.1,
+        17.1
+      ],
+      "seconds": 30.0,
+      "samples": 1323000,
+      "sample_rate": 44100,
+      "wav": {
+        "codec": "wav",
+        "sha256": "06f6b5b30d1aadb8460486590884e0fecf5d75284d428a3d3bf9047a5867aa55",
+        "bytes": 2646044,
+        "sample_rate": 44100,
+        "samples": 1323000,
+        "seconds": 30.0,
+        "source_rate": 44100,
+        "source_channels": 1,
+        "passed": true,
+        "candidates": 2,
+        "frames": [
+          {
+            "startSec": 2.09,
+            "endSec": 14.69,
+            "speed": 1,
+            "id": "FFFFFFFFFFFF",
+            "corrected": 0,
+            "reason": null,
+            "detectedAt": 14.86077097505669
+          },
+          {
+            "startSec": 17.09,
+            "endSec": 29.69,
+            "speed": 1,
+            "id": "FFFFFFFFFFFF",
+            "corrected": 0,
+            "reason": null,
+            "detectedAt": 29.860861678004536
+          }
+        ],
+        "recovered_id": "FFFFFFFFFFFF",
+        "acquisition_s": 14.86077097505669,
+        "reason": null
+      },
+      "mp3": {
+        "codec": "mp3",
+        "sha256": "2de3f3cb92a98e19bbd07dca386ea4fadad053fe33bbd9c61fd8b9194f263d70",
+        "bytes": 721649,
+        "sample_rate": 44100,
+        "samples": 1323000,
+        "seconds": 30.0,
+        "source_rate": 44100,
+        "source_channels": 1,
+        "passed": true,
+        "candidates": 2,
+        "frames": [
+          {
+            "startSec": 2.09,
+            "endSec": 14.702612612612613,
+            "speed": 0.999,
+            "id": "FFFFFFFFFFFF",
+            "corrected": 0,
+            "reason": null,
+            "detectedAt": 15.000090702947846
+          },
+          {
+            "startSec": 17.09,
+            "endSec": 29.69,
+            "speed": 1,
+            "id": "FFFFFFFFFFFF",
+            "corrected": 0,
+            "reason": null,
+            "detectedAt": 29.860861678004536
+          }
+        ],
+        "recovered_id": "FFFFFFFFFFFF",
+        "acquisition_s": 15.000090702947846,
+        "reason": null
+      }
+    },
+    {
+      "label": "Luna PCM",
+      "wall_ms": 1516,
+      "python_ids": {
+        "wav": "7416B9E050D2",
+        "mp3": "7416B9E050D2"
+      },
+      "passed": true,
+      "profile": "CM-ID-1",
+      "template": "First Light",
+      "campaign_id": "7416B9E050D2",
+      "mode": "append",
+      "input": {
+        "codec": "wav",
+        "sha256": "b33fcef6062c29687f4e688c374403d65ea3007f5beaf77b5b95a25d19259367",
+        "bytes": 740924,
+        "sample_rate": 44100,
+        "samples": 370440,
+        "seconds": 8.4,
+        "source_rate": 44100,
+        "source_channels": 1
+      },
+      "invitation_start_s": 8.4,
+      "invitation_starts_s": [
+        8.4
+      ],
+      "frame_starts_s": [
+        10.5
+      ],
+      "seconds": 23.4,
+      "samples": 1031940,
+      "sample_rate": 44100,
+      "wav": {
+        "codec": "wav",
+        "sha256": "c40febe4e7cb16f2fe624b332d116cb7d68f4fdb32d0ea0c994fd187541c0a9d",
+        "bytes": 2063924,
+        "sample_rate": 44100,
+        "samples": 1031940,
+        "seconds": 23.4,
+        "source_rate": 44100,
+        "source_channels": 1,
+        "passed": true,
+        "candidates": 1,
+        "frames": [
+          {
+            "startSec": 10.49,
+            "endSec": 23.09,
+            "speed": 1,
+            "id": "7416B9E050D2",
+            "corrected": 0,
+            "reason": null,
+            "detectedAt": 23.26639455782313
+          }
+        ],
+        "recovered_id": "7416B9E050D2",
+        "acquisition_s": 23.26639455782313,
+        "reason": null
+      },
+      "mp3": {
+        "codec": "mp3",
+        "sha256": "90e2ca2083adc490f7846f0815663b3111f134f8969bd46fd5a83300ed65d5f1",
+        "bytes": 563034,
+        "sample_rate": 44100,
+        "samples": 1031940,
+        "seconds": 23.4,
+        "source_rate": 44100,
+        "source_channels": 1,
+        "passed": true,
+        "candidates": 1,
+        "frames": [
+          {
+            "startSec": 10.49,
+            "endSec": 23.10261261261261,
+            "speed": 0.999,
+            "id": "7416B9E050D2",
+            "corrected": 0,
+            "reason": null,
+            "detectedAt": 23.4
+          }
+        ],
+        "recovered_id": "7416B9E050D2",
+        "acquisition_s": 23.4,
+        "reason": null
+      }
+    },
+    {
+      "label": "Luna MP3",
+      "wall_ms": 1885,
+      "python_ids": {
+        "wav": "38F7FE73EF05",
+        "mp3": "38F7FE73EF05"
+      },
+      "passed": true,
+      "profile": "CM-ID-1",
+      "template": "First Light",
+      "campaign_id": "38F7FE73EF05",
+      "mode": "append",
+      "input": {
+        "codec": "mp3",
+        "sha256": "ce83226581e57c1dc842a3e312ae66f9ec64a46b20bb494becfaf71ec91f4bf3",
+        "bytes": 135461,
+        "sample_rate": 44100,
+        "samples": 370440,
+        "seconds": 8.4,
+        "source_rate": 44100,
+        "source_channels": 1
+      },
+      "invitation_start_s": 8.4,
+      "invitation_starts_s": [
+        8.4
+      ],
+      "frame_starts_s": [
+        10.5
+      ],
+      "seconds": 23.4,
+      "samples": 1031940,
+      "sample_rate": 44100,
+      "wav": {
+        "codec": "wav",
+        "sha256": "69f6d22315b6c962eb804c4cdc9b6667f4f4df4f56f2414d781b0ef58494be7c",
+        "bytes": 2063924,
+        "sample_rate": 44100,
+        "samples": 1031940,
+        "seconds": 23.4,
+        "source_rate": 44100,
+        "source_channels": 1,
+        "passed": true,
+        "candidates": 1,
+        "frames": [
+          {
+            "startSec": 10.49,
+            "endSec": 23.09,
+            "speed": 1,
+            "id": "38F7FE73EF05",
+            "corrected": 0,
+            "reason": null,
+            "detectedAt": 23.26639455782313
+          }
+        ],
+        "recovered_id": "38F7FE73EF05",
+        "acquisition_s": 23.26639455782313,
+        "reason": null
+      },
+      "mp3": {
+        "codec": "mp3",
+        "sha256": "cd551b9fd7081801443bb6e789fe11b63d7b95f82895cb0ff1ee4f1ebc6fab01",
+        "bytes": 563034,
+        "sample_rate": 44100,
+        "samples": 1031940,
+        "seconds": 23.4,
+        "source_rate": 44100,
+        "source_channels": 1,
+        "passed": true,
+        "candidates": 1,
+        "frames": [
+          {
+            "startSec": 10.49,
+            "endSec": 23.09,
+            "speed": 1,
+            "id": "38F7FE73EF05",
+            "corrected": 0,
+            "reason": null,
+            "detectedAt": 23.26639455782313
+          }
+        ],
+        "recovered_id": "38F7FE73EF05",
+        "acquisition_s": 23.26639455782313,
+        "reason": null
+      }
+    },
+    {
+      "label": "48k stereo PCM limit",
+      "wall_ms": 2305,
+      "python_ids": {
+        "wav": "C5694ABE7001",
+        "mp3": "C5694ABE7001"
+      },
+      "passed": true,
+      "profile": "CM-ID-1",
+      "template": "First Light",
+      "campaign_id": "C5694ABE7001",
+      "mode": "append",
+      "input": {
+        "codec": "wav",
+        "sha256": "0775dafc05f5fd9658b29fee6980f8ece4b5849845833b35387f3b9aea9f3c17",
+        "bytes": 3456044,
+        "sample_rate": 44100,
+        "samples": 793800,
+        "seconds": 18.0,
+        "source_rate": 48000,
+        "source_channels": 2
+      },
+      "invitation_start_s": 18.0,
+      "invitation_starts_s": [
+        18.0
+      ],
+      "frame_starts_s": [
+        20.1
+      ],
+      "seconds": 33.0,
+      "samples": 1455300,
+      "sample_rate": 44100,
+      "wav": {
+        "codec": "wav",
+        "sha256": "d69be47a9a8038edcb963dc44b367a7e84ef2a67a1ad9689ea874de116038cce",
+        "bytes": 2910644,
+        "sample_rate": 44100,
+        "samples": 1455300,
+        "seconds": 33.0,
+        "source_rate": 44100,
+        "source_channels": 1,
+        "passed": true,
+        "candidates": 1,
+        "frames": [
+          {
+            "startSec": 20.09,
+            "endSec": 32.69,
+            "speed": 1,
+            "id": "C5694ABE7001",
+            "corrected": 0,
+            "reason": null,
+            "detectedAt": 32.879455782312924
+          }
+        ],
+        "recovered_id": "C5694ABE7001",
+        "acquisition_s": 32.879455782312924,
+        "reason": null
+      },
+      "mp3": {
+        "codec": "mp3",
+        "sha256": "c64b529260736d49152fe0f8c34d075168654bfe9f7c1c88ae140b3b534612bb",
+        "bytes": 793747,
+        "sample_rate": 44100,
+        "samples": 1455300,
+        "seconds": 33.0,
+        "source_rate": 44100,
+        "source_channels": 1,
+        "passed": true,
+        "candidates": 1,
+        "frames": [
+          {
+            "startSec": 20.09,
+            "endSec": 32.70261261261261,
+            "speed": 0.999,
+            "id": "C5694ABE7001",
+            "corrected": 0,
+            "reason": null,
+            "detectedAt": 32.97233560090703
+          }
+        ],
+        "recovered_id": "C5694ABE7001",
+        "acquisition_s": 32.97233560090703,
+        "reason": null
+      }
+    }
+  ],
+  "controls": [
+    {
+      "name": "invalid campaign ID",
+      "rejected": true,
+      "message": "This campaign needs a valid offer code."
+    },
+    {
+      "name": "empty",
+      "rejected": true,
+      "message": "Use a playable PCM WAV or MP3 file with one or two channels."
+    },
+    {
+      "name": "URL text",
+      "rejected": true,
+      "message": "Use a playable PCM WAV or MP3 file with one or two channels."
+    },
+    {
+      "name": "plain text",
+      "rejected": true,
+      "message": "Use a playable PCM WAV or MP3 file with one or two channels."
+    },
+    {
+      "name": "invalid mp3",
+      "rejected": true,
+      "message": "Use a playable PCM WAV or MP3 file with one or two channels."
+    },
+    {
+      "name": "truncated wav",
+      "rejected": true,
+      "message": "The WAV appears incomplete. Export it again and retry."
+    },
+    {
+      "name": "byte limit",
+      "rejected": true,
+      "message": "Choose an audio file no larger than 12 MiB."
+    },
+    {
+      "name": "duration over 18s",
+      "rejected": true,
+      "message": "Choose a recording no longer than 18 seconds."
+    },
+    {
+      "name": "two different invitations",
+      "rejected": true,
+      "message": "The recording needs one clear offer. Remove other coupon music and try again."
+    },
+    {
+      "name": "ordinary audio has no offer",
+      "rejected": true
+    },
+    {
+      "name": "conflict in distribution file",
+      "rejected": true,
+      "check": {
+        "codec": "wav",
+        "sha256": "3a0fb9478e6fb90a6aa776b7244404df15317ff5edf986fc27df07b8a72bef8d",
+        "bytes": 2646044,
+        "sample_rate": 44100,
+        "samples": 1323000,
+        "seconds": 30.0,
+        "source_rate": 44100,
+        "source_channels": 1,
+        "passed": false,
+        "candidates": 2,
+        "frames": [
+          {
+            "startSec": 2.09,
+            "endSec": 14.69,
+            "speed": 1,
+            "id": "ABCDEF123456",
+            "corrected": 0,
+            "reason": null,
+            "detectedAt": 14.86077097505669
+          },
+          {
+            "startSec": 17.09,
+            "endSec": 29.69,
+            "speed": 1,
+            "id": "FFFFFFFFFFFF",
+            "corrected": 0,
+            "reason": null,
+            "detectedAt": 29.860861678004536
+          }
+        ],
+        "recovered_id": null,
+        "acquisition_s": null,
+        "reason": "conflicting_ids"
+      }
+    },
+    {
+      "name": "wrong WAV",
+      "rejected": true,
+      "message": "The recording needs one clear offer. Remove other coupon music and try again."
+    },
+    {
+      "name": "wrong MP3",
+      "rejected": true,
+      "message": "The recording needs one clear offer. Remove other coupon music and try again."
+    },
+    {
+      "name": "missing MP3",
+      "rejected": true,
+      "message": "Use a playable PCM WAV or MP3 file with one or two channels."
+    }
+  ]
+}
