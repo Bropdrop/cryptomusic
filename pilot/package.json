@@ -1,0 +1,17 @@
+{
+  "name": "cryptomusic-pilot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "vendor": "sh vendor.sh",
+    "test": "node browser-tests.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "5.3.2",
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "qrcode-generator": "2.0.4"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}
