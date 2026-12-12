@@ -408,6 +408,16 @@ with closing(m.connect()) as db:
             finally:
                 conn.close()
 
+    def test_pending_claim_cannot_move_to_replacement_session(self):
+        a, b = self.customer, self.server.visitor()
+        claim = {"id": PID, "key": key(), "marker": a.request("session")["marker"]}
+        result = a.request("claim", claim)
+        self.assertEqual(result["outcome"], "success")
+        self.assertEqual(b.request("claim", claim, status=409)["reason"], "session_changed")
+        self.assertIsNone(b.request("wallet")["coupon"])
+        self.assertEqual(a.request("claim", claim), result)
+        self.ledger(1, 0, 99)
+
     def test_deploy_mode_isolation(self):
         env = dict(self.server.env, CM_MODE="deploy", CM_ORIGIN="https://example.org")
         wrong = subprocess.run([sys.executable, "-c", "from pilot.app import app"], cwd=ROOT, env=env,
@@ -444,12 +454,13 @@ def check_deploy():
 
 
 if __name__ == "__main__":
+    inputs = metadata(COMMAND)
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(Pilot)
     names = [t.id().split(".")[-1] for t in suite]
     res = unittest.TextTestRunner(verbosity=2).run(suite)
     errors = {case.id().split(".")[-1] for case, _ in res.errors + res.failures}
     save("service.json", {
-        **metadata(COMMAND), "total": res.testsRun, "failures": len(res.failures), "errors": len(res.errors),
+        **inputs, "total": res.testsRun, "failures": len(res.failures), "errors": len(res.errors),
         "tests": {name: "failed" if name in errors else "passed" for name in names},
         "observations": observations,
         "limits": "Test mode, HTTP loopback with generated authority. Only the deployment check uses "

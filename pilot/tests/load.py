@@ -34,6 +34,7 @@ def summary(rows):
 
 
 def run(service):
+    inputs = metadata(COMMAND)
     manager = Client(service, "manager")
     n = WAVES * CONCURRENCY
     campaign = manager.request("config", {"quantity": n, "budget_cents": n * 350, "key": key()})
@@ -78,7 +79,7 @@ def run(service):
                       and final["reserved"] == 0 and final["settled_cents"] == n * 350
                       and final["remaining"] == 0)
     result = {
-        **metadata(COMMAND), "concurrent_sessions_per_wave": CONCURRENCY, "waves": WAVES,
+        **inputs, "concurrent_sessions_per_wave": CONCURRENCY, "waves": WAVES,
         "wave_durations_ms": durations, "total_sessions": n, "planned_requests": n * 2,
         "workload": "Fresh cookie per session, claim then redeem, no think time. Session setup excluded.",
         "allocation": {k: final[k] for k in fields},
