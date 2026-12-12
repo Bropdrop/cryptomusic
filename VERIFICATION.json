@@ -1,0 +1,207 @@
+{
+  "checked_utc": "2026-12-12T16:30:09.078241+00:00",
+  "repo": "https://github.com/Bropdrop/cryptomusic",
+  "main": "331455e9cadf857878bb133e9b4102e5bbb58b7c",
+  "visibility": "public",
+  "push": "all three up to date",
+  "branches": {
+    "pilot/cryptomusic-001": {
+      "tip": "69359172f5fc4e47b62661a0e9f0e79bff8d0418",
+      "commits": 48,
+      "reachable_from_pay": true,
+      "matches_remote_commit_set": true
+    },
+    "pilot/cryptomusic-002-studio": {
+      "tip": "1c3754c6a2ae978d655ac4f9eb8a30ff46b8709c",
+      "commits": 71,
+      "reachable_from_pay": true,
+      "matches_remote_commit_set": true
+    },
+    "pay/cryptomusic-001": {
+      "tip": "bf92e54c92292e757eccc65cc8919f38548bfac7",
+      "commits": 104,
+      "reachable_from_pay": true,
+      "matches_remote_commit_set": true
+    }
+  },
+  "restoration": {
+    "self_contained": true,
+    "empty_repo_fetch": true,
+    "strict_fsck": true,
+    "reachable_objects_match_remote": true,
+    "unique_commits": 104,
+    "objects": 828,
+    "sorted_object_ids_sha256": "64897aba7fff134abd815edd065746f253d90e232adfa145827547f522dd1835",
+    "catalogs_passed": [
+      "pilot/verification/catalog.py at PILOT-001",
+      "pilot/verification/studio_catalog.py at PILOT-002",
+      "pay/catalog.py at PAY-001"
+    ]
+  },
+  "source_zip_test": {
+    "commands": [
+      "python3 pay/catalog.py",
+      "npm ci --prefix pay --no-audit --no-fund",
+      "npm test --prefix pay"
+    ],
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0
+  },
+  "startup": {
+    "started_utc": "2026-12-12T16:23:55+00:00",
+    "source": "https://github.com/Bropdrop/cryptomusic.git",
+    "branch": "pay/cryptomusic-001",
+    "commit": "bf92e54c92292e757eccc65cc8919f38548bfac7",
+    "checkout": "Fresh single-branch shallow clone from origin",
+    "platform": "Linux x86_64",
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "python": "3.12.14",
+    "install": {
+      "command": "npm ci --prefix pay",
+      "exit": 0,
+      "added": 27,
+      "lock_sha256": "42208647ab551eb527fdfdaf3e488b453cedec1745b6aec5d53fad2d276fddf6",
+      "warning": "npm flagged the esbuild 0.28.2 postinstall script for allowScripts review. All launch modes built the bundle successfully."
+    },
+    "scope": "Loopback startup and restart only. No browser wallet, funding, signing, broadcasts, public RPC, phone or acoustic checks.",
+    "runs": [
+      {
+        "command": "npm start --prefix pay",
+        "protocol": "http",
+        "starts": 2,
+        "same_port_restarted": true,
+        "stops_via_SIGINT_and_rebind": 2,
+        "GET /pay": 200,
+        "GET /pay/lab": 404,
+        "POST /rpc": 405,
+        "assets_200_and_stable": 8
+      },
+      {
+        "command": "npm run lab --prefix pay",
+        "protocol": "http",
+        "starts": 2,
+        "same_port_restarted": true,
+        "stops_via_SIGINT_and_rebind": 2,
+        "GET /pay": 200,
+        "GET /pay/lab": 200,
+        "POST /rpc": 200,
+        "assets_200_and_stable": 8,
+        "chain_id": 31337,
+        "fresh_lab_scope_on_restart": true
+      },
+      {
+        "command": "node pay/server.mjs",
+        "protocol": "https",
+        "starts": 2,
+        "same_port_restarted": true,
+        "stops_via_SIGINT_and_rebind": 2,
+        "GET /pay": 200,
+        "GET /pay/lab": 404,
+        "POST /rpc": 405,
+        "assets_200_and_stable": 8,
+        "trusted_chain_and_IP_valid": true,
+        "without_local_CA_rejected": true
+      }
+    ],
+    "tls_setup": "pay/docs/field.md using pilot.dev_https in the existing Python virtualenv. Loopback IPv4 and a temporary CA trusted only by the local test client.",
+    "assets_checked": [
+      "/pay/main.js",
+      "/pay/cache.js",
+      "/pay/listen-worker.js",
+      "/pay/input-worklet.js",
+      "/pay/look.css",
+      "/pay/brand.svg",
+      "/pay/dm.woff2",
+      "/pay/display.woff2"
+    ],
+    "clean_checkout_after": true,
+    "completed_utc": "2026-12-12T16:24:01+00:00",
+    "passed": true
+  },
+  "publication_review": {
+    "at": "2026-12-12T16:26:22.407688+00:00",
+    "purpose": "Read-only publication hygiene. No private directories or external data used.",
+    "refs": {
+      "pilot/cryptomusic-001": {
+        "commit": "69359172f5fc4e47b62661a0e9f0e79bff8d0418",
+        "commits": 48,
+        "files": 170
+      },
+      "pilot/cryptomusic-002-studio": {
+        "commit": "1c3754c6a2ae978d655ac4f9eb8a30ff46b8709c",
+        "commits": 71,
+        "files": 228
+      },
+      "pay/cryptomusic-001": {
+        "commit": "bf92e54c92292e757eccc65cc8919f38548bfac7",
+        "commits": 104,
+        "files": 292
+      }
+    },
+    "bundle": {
+      "sha256": "f06ae1f7def0d6dc2a33f9a2facb7dbe493b0e126c5c7f787b71ba09d7d8e961",
+      "refs_match": true,
+      "objects": 828,
+      "types": {
+        "commit": 104,
+        "tree": 344,
+        "blob": 380
+      },
+      "exact_reachable_objects": true,
+      "extra_objects": 0,
+      "integrity": "git bundle verify plus independent in-memory pack checksum, delta expansion and object-ID comparison"
+    },
+    "zip": {
+      "sha256": "65ed56b96430d8ea3964328f93a66ccc2386cd5e520940d1e15484c1aa6e3c8a",
+      "entries": 328,
+      "files": 292,
+      "matched_pay_tip_bytes": 292,
+      "extra_or_missing": 0,
+      "crc": "ok",
+      "duplicate_files": 0,
+      "symlinks": 0
+    },
+    "history_distinct_paths": 292,
+    "excluded_filename_hits": 0,
+    "original_public_fixtures": [
+      "baseline/demo_key.hex",
+      "baseline/signing_public_key.hex",
+      "demo/demo_key.hex",
+      "demo/signing_public_key.hex"
+    ],
+    "text_patterns": {
+      "pem_private_keys": 0,
+      "auth_literals": 0,
+      "common_cloud_tokens": 0,
+      "credentialled_urls": 0,
+      "signed_type2_hex": 0,
+      "sqlite_header": 0,
+      "cookie_state": 0,
+      "credential_assignments": 0
+    },
+    "structured_data": {
+      "json_blobs": 68,
+      "xlsx_blobs": 1,
+      "vault_records": 0,
+      "browser_state_exports": 0,
+      "flagged_fields": {}
+    },
+    "verdict": "No live credential, private signer, exported wallet state or private runtime file identified.",
+    "classification": [
+      "The two demo_key.hex files and two signing_public_key.hex files match the original main branch bytes. Research/demo keys are publicly disclosed test material and must never confer real authority.",
+      "Credential-like string assignment hits were public token contracts, labels, source code placeholders or HTML input attributes. The two mnemonic-like strings in test text were ordinary words, not 12 English BIP-39 dictionary entries.",
+      "Pay evidence retains disposable local wallet public addresses and public hashes, public token addresses and testnet observations. Generated browser signer state and passphrases were not found.",
+      "The local wallet source, test scripts and config.example.env are implementation and examples. No actual .env or private wallet backup, SQLite store or TLS private key was identified."
+    ],
+    "method": "Read-only bundle object ID and archive byte checks, all-revision filename and content screening, structured JSON field inspection and unpacked XLSX XML review. No secrets reproduced or used.",
+    "limits": "Pattern review cannot certify absence of arbitrary encoded or unlabeled secrets. Binary assets were checked as files and raw byte streams, without frame-by-frame, OCR, acoustic or steganographic inspection. Private runtime storage, discarded history outside the bundle and other refs were excluded."
+  },
+  "phone_payment": {
+    "network": "Base Sepolia",
+    "physical_capture": "pending",
+    "new_transfer": "pending",
+    "acoustic_replay": "pending"
+  }
+}
