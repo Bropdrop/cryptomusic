@@ -1,0 +1,29 @@
+{
+  "movie_sha256": "4752f76fb2110ac0defb578e252b2bd6e168d9104b6923a15f9ed5e8440dff53",
+  "report_sha256": "49aa0a005e8ca66410059bfc47eb59dadc398ab5628aeba7206af2eb72946bf9",
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "duration": "84.000000",
+      "nb_frames": "1680"
+    },
+    {
+      "codec_name": "aac",
+      "duration": "84.000000",
+      "nb_frames": "3619"
+    }
+  ],
+  "signal_at_seconds": 27,
+  "extracted_signal": {
+    "samples": 785862,
+    "seconds": 17.82,
+    "sample_rate": 44100,
+    "raw_bytes": 180,
+    "sha256": "6168c5a2cce1999761034695e91b2988cac97b11afba91cd5fef3a7bca18fdc1",
+    "hash": "0x1ffcef5afa03235c8dc179639888d786ab4369f91596dd71bc4be1a3ea3ac159"
+  },
+  "request_qr_at_seconds": 10,
+  "request_qr_matches": true
+}
