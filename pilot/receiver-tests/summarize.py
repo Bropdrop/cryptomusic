@@ -3,7 +3,7 @@ import argparse
 from collections import Counter, defaultdict
 from itertools import product
 import json
-from math import sqrt
+from math import ceil, sqrt
 from pathlib import Path
 
 MODELS = ('SM-A115W', 'moto g 5G (2023)')
@@ -22,6 +22,13 @@ def wilson(hits, n):
     centre = (p + z*z / (2*n)) / (1 + z*z/n)
     width = z * sqrt((p*(1-p) + z*z/(4*n))/n) / (1 + z*z/n)
     return [round(max(0, centre-width), 4), round(min(1, centre+width), 4)]
+
+
+def timing(rows, name):
+    observations = sorted(r[name] for r in rows if name in r)
+    if not observations:
+        return None
+    return {f'p{p}': observations[ceil(len(observations)*p/100)-1] for p in (50, 95)}
 
 
 def summary(rows, negative=False):
@@ -43,7 +50,10 @@ def summary(rows, negative=False):
         report['full_windows'] = sum(r['audioSeconds'] >= 34.99 for r in rows)
     else:
         hits = sum(r['shown'] == EXPECTED for r in rows)
-        report.update(correct_offers=hits, correct_wilson95=wilson(hits, n))
+        correct = [r for r in rows if r['shown'] == EXPECTED]
+        report.update(correct_offers=hits, correct_wilson95=wilson(hits, n),
+                      acquisition_ms=timing(correct, 'elapsedMs'), lookup_ms=timing(correct, 'lookupMs'),
+                      to_display_ms=timing(correct, 'toDisplayMs'))
     return report
 
 

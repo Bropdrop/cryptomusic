@@ -112,6 +112,27 @@ try {
   });
   assert.deepEqual(info.cancellation, {errors: ['stopped', 'background', 'denied', 'unsupported'],
     tracks: ['ended', 'ended', 'ended']});
+  // Bound the live silence path with an oscillator at zero gain. This is
+  // still signal injection, even though it exercises the worklet clock.
+  info.virtualSilence = await page.evaluate(async () => {
+    const {listen} = await import('/static/receiver.js');
+    const ctx = new AudioContext();
+    await ctx.resume();
+    const silent = ctx.createMediaStreamDestination();
+    const tone = ctx.createOscillator(), mute = ctx.createGain();
+    mute.gain.value = 0;
+    tone.connect(mute).connect(silent);
+    tone.start();
+    navigator.mediaDevices.getUserMedia = async () => silent.stream;
+    try { await listen(); }
+    catch ({code, elapsedMs, audioSeconds, candidates}) {
+      return {code, elapsedMs, audioSeconds, candidates, ended:silent.stream.getTracks()[0].readyState};
+    } finally { await ctx.close(); }
+  });
+  assert.equal(info.virtualSilence.code, 'no_offer');
+  assert.equal(info.virtualSilence.audioSeconds, 35);
+  assert.equal(info.virtualSilence.candidates, 0);
+  assert.equal(info.virtualSilence.ended, 'ended');
   assert.deepEqual(errors, []);
   console.log(JSON.stringify(info, null, 2));
 } finally {
