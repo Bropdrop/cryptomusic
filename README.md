@@ -1,5 +1,9 @@
 # Cryptomusic
 
+**Hear the offer. Claim your coupon.** [Run the Side B Coffee evaluation](pilot/README.md) · [Watch the walkthrough](pilot/film/Cryptomusic.mp4) · [Read the evidence](pilot/docs/evidence.md) · [Brand brief](pilot/brand/brief.pdf)
+
+## Research archive
+
 **Listen to Edgar Allan Poe’s 1843 cipher.** The complete cryptogram from *The Gold-Bug* becomes a two-minute piece for lead, bass, plucked notes and low chords. Each printed sign gets its own two-note figure. At 5.1 and 5.7 seconds, the two consecutive double daggers sound alike. Decoding the MP3 recovered all 203 signs, and applying Poe’s substitution reproduced the edition’s solution. [Play The Gold-Bug (MP3)](https://raw.githubusercontent.com/Bropdrop/cryptomusic/main/historic/the-gold-bug.mp3) · [Score, source and decoder](historic/README.md)
 
 A separate [audio two-factor login experiment](#audio-two-factor-login-experiment) plays a one-time signed challenge response. You can also [lock a private song](#two-factor-decryption-for-private-songs) with a token file and passphrase.
