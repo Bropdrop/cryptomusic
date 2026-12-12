@@ -1,0 +1,20 @@
+{
+  "start_s": 1.8,
+  "corrected": 0,
+  "terms": {
+    "merchant_index": 7,
+    "offer_index": 2,
+    "cents": 300,
+    "expires_utc_midnight": "2027-01-01",
+    "shared_serial": 1001
+  },
+  "altered_terms_rejected": true,
+  "profile": "CM-HMAC-R1",
+  "kind": "public synthetic research fixture only",
+  "command": "python pilot/audio/bearer_research.py",
+  "bytes": 27,
+  "revision": "07ce038c9670574ea678ecb96c32d8281c86ba94",
+  "reserved_s": 26.25,
+  "packet_hex": "310702012c5153000003e9e2433e07768c765a8ddd4c255bd74071",
+  "wav_sha256": "46f42051d9c42b6374625a8b48e7ed488aec2003901a4c52a2a3bceb6bc766c9"
+}

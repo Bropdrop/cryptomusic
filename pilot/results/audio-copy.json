@@ -1,0 +1,32 @@
+{
+  "method": "offline machine transcription without supplied copy or prompts",
+  "command": "python pilot/audio/check_copy.py base.en.bin",
+  "revision": "77ac9a0592dfe2bdbc029c2f4ba418f5c2611871",
+  "model": "whisper.cpp base.en",
+  "sha256_model": "a03779c86df3323075f5e796cb2ce5029f00ec8869eee3fdfb897afe36c6d002",
+  "pywhispercpp": "1.4.1",
+  "files": [
+    {
+      "file": "side-b-15.mp3",
+      "sha256": "2bcb605129695d2f800025e9c903c1650db22fa680cd638c9b0664ff9edb8de1",
+      "segments": [
+        "Open crypto music, tap listen.",
+        "At SideBe Coffee, buy a coffee and get a free oat cake.",
+        "Claim your coupon while supplies last."
+      ]
+    },
+    {
+      "file": "side-b-30.mp3",
+      "sha256": "947ea058358d29acd17be5bb08c0b6968e66d43865ed47f9627ee1722de81531",
+      "segments": [
+        "Open crypto music, tap listen.",
+        "At SideBeakoffee, buy a coffee and get a free oat cake.",
+        "Claim your coupon while supplies last.",
+        "Miss the tune, tap listen now.",
+        "Check the terms then tap claim.",
+        "Show your coupon at checkout.",
+        "SideBeakoffee"
+      ]
+    }
+  ]
+}
