@@ -1,0 +1,2402 @@
+{
+  "protocol": "CM-PAY-1",
+  "method": "Synthetic audio only. No devices, network requests or transfers.",
+  "command": "cd pay && node tests/measure-sound.mjs",
+  "commit": "d78c27c5f481eac7e26961a7d32c39d568f4b9cd",
+  "environment": {
+    "node": "v24.22.3",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "arch": "x64",
+    "platform": "linux"
+  },
+  "sha256": {
+    "src/sound.js": "c787cd7627253e1b6b3b635873f8574d3a69aacc749d26cae5691308e5067c2d",
+    "tests/measure-sound.mjs": "a048f2ef851f1f6d96eedac2a022b9c8f4825292b07c9362a774aa11a91c4eaa",
+    "package-lock.json": "42208647ab551eb527fdfdaf3e488b453cedec1745b6aec5d53fad2d276fddf6"
+  },
+  "seed": 11073,
+  "inputs": [
+    {
+      "i": 0,
+      "kind": "signed local type 2",
+      "size": 180,
+      "sha256": "91ebcb99588bbbae4279de73567ab9da00db0c33a868c89de911f0df854b6ae6",
+      "transaction_hash": "0xbd2f66e434ad1c886faabc01f3c752c5f14ddfb277cce72918aa5e2452303c47",
+      "source_sha256": "b513fb09e86c5de2f0f5a3c018eb0ce4107b747f39cdff13b58e7d094e993c29"
+    },
+    {
+      "i": 1,
+      "kind": "signed local type 2",
+      "size": 180,
+      "sha256": "de115b0cadb75874b3988a8713434f8a0b7e9b2db071a5af46654a80dfb7e05b",
+      "transaction_hash": "0x2cc7e7e5d98643ab97152f0923e2811a438671cb9a6faec22393d9ede9639d85",
+      "source_sha256": "3aa37c8d35758559c9640e6cdb3ef698f05255cfdfa41d076e2313179425af81"
+    },
+    {
+      "i": 2,
+      "kind": "signed local type 2",
+      "size": 180,
+      "sha256": "2d1e22d75e275971db8227fa420f1918726289f756156bf32f9148b0533caa61",
+      "transaction_hash": "0x6f1b8dae8713f1b2fde45c2d87aede394180da78007b9965313e76c798439951",
+      "source_sha256": "44f39c3302d78db59d25d1f70f27ef665ae0b160108929e73633965e4ffaef38"
+    },
+    {
+      "i": 3,
+      "kind": "signed local type 2",
+      "size": 180,
+      "sha256": "2aeb9be283210ddcfa2d7d30f1922e7981cc3e76fd081792f2702ed37f70dee8",
+      "transaction_hash": "0xa6e28e25016b7b99a17686340de778047dc6e4fc5a79e34d36ef1ef01ce391a0",
+      "source_sha256": "67388669ad73fbaf2e2651eabe9358ea18a650c878b2f5b1c09c58fd2fbaaa0f"
+    },
+    {
+      "i": 4,
+      "kind": "synthetic bytes",
+      "size": 190,
+      "sha256": "db293a2dd2d9ee31a4f909ace096b31d985eab6c9f005318222639316ab4f64b",
+      "transaction_hash": null,
+      "source_sha256": "f4da08ec1c3c3b429d330d65df5e68d2b6429d2174070135ec7bb39e673dd26d"
+    },
+    {
+      "i": 5,
+      "kind": "synthetic bytes",
+      "size": 210,
+      "sha256": "21da17378d02fd4760a723d64de14c2cba2488f42883965aa889207cc890b7c0",
+      "transaction_hash": null,
+      "source_sha256": "f8e6b34a561f9522e7cbeaf22373372dac28b828e11bac07861b87c6c4da320d"
+    }
+  ],
+  "group": {
+    "positive": {
+      "windows": 96,
+      "exact": 90,
+      "miss": 6,
+      "reject": 0,
+      "wrong": 0
+    },
+    "stress": {
+      "windows": 24,
+      "exact": 0,
+      "miss": 24,
+      "reject": 0,
+      "wrong": 0
+    },
+    "negative": {
+      "windows": 16,
+      "exact": 0,
+      "miss": 0,
+      "reject": 16,
+      "wrong": 0
+    }
+  },
+  "conditions": {
+    "original": {
+      "windows": 6,
+      "exact": 6,
+      "miss": 0,
+      "reject": 0,
+      "wrong": 0
+    },
+    "rate48": {
+      "windows": 6,
+      "exact": 6,
+      "miss": 0,
+      "reject": 0,
+      "wrong": 0
+    },
+    "rate16": {
+      "windows": 6,
+      "exact": 6,
+      "miss": 0,
+      "reject": 0,
+      "wrong": 0
+    },
+    "quiet": {
+      "windows": 6,
+      "exact": 6,
+      "miss": 0,
+      "reject": 0,
+      "wrong": 0
+    },
+    "loud_clipped": {
+      "windows": 6,
+      "exact": 6,
+      "miss": 0,
+      "reject": 0,
+      "wrong": 0
+    },
+    "headroom": {
+      "windows": 6,
+      "exact": 6,
+      "miss": 0,
+      "reject": 0,
+      "wrong": 0
+    },
+    "slow": {
+      "windows": 6,
+      "exact": 6,
+      "miss": 0,
+      "reject": 0,
+      "wrong": 0
+    },
+    "fast": {
+      "windows": 6,
+      "exact": 6,
+      "miss": 0,
+      "reject": 0,
+      "wrong": 0
+    },
+    "clock_sweep": {
+      "windows": 6,
+      "exact": 6,
+      "miss": 0,
+      "reject": 0,
+      "wrong": 0
+    },
+    "noise12": {
+      "windows": 6,
+      "exact": 6,
+      "miss": 0,
+      "reject": 0,
+      "wrong": 0
+    },
+    "noise0": {
+      "windows": 6,
+      "exact": 6,
+      "miss": 0,
+      "reject": 0,
+      "wrong": 0
+    },
+    "noise_minus6": {
+      "windows": 6,
+      "exact": 6,
+      "miss": 0,
+      "reject": 0,
+      "wrong": 0
+    },
+    "music12": {
+      "windows": 6,
+      "exact": 6,
+      "miss": 0,
+      "reject": 0,
+      "wrong": 0
+    },
+    "music0": {
+      "windows": 6,
+      "exact": 0,
+      "miss": 6,
+      "reject": 0,
+      "wrong": 0
+    },
+    "erased_1s": {
+      "windows": 6,
+      "exact": 6,
+      "miss": 0,
+      "reject": 0,
+      "wrong": 0
+    },
+    "echoes": {
+      "windows": 6,
+      "exact": 6,
+      "miss": 0,
+      "reject": 0,
+      "wrong": 0
+    },
+    "stress_erase": {
+      "windows": 6,
+      "exact": 0,
+      "miss": 6,
+      "reject": 0,
+      "wrong": 0
+    },
+    "stress_music": {
+      "windows": 6,
+      "exact": 0,
+      "miss": 6,
+      "reject": 0,
+      "wrong": 0
+    },
+    "stress_clock": {
+      "windows": 6,
+      "exact": 0,
+      "miss": 6,
+      "reject": 0,
+      "wrong": 0
+    },
+    "stress_late": {
+      "windows": 6,
+      "exact": 0,
+      "miss": 6,
+      "reject": 0,
+      "wrong": 0
+    },
+    "silence": {
+      "windows": 4,
+      "exact": 0,
+      "miss": 0,
+      "reject": 4,
+      "wrong": 0
+    },
+    "noise": {
+      "windows": 4,
+      "exact": 0,
+      "miss": 0,
+      "reject": 4,
+      "wrong": 0
+    },
+    "music": {
+      "windows": 4,
+      "exact": 0,
+      "miss": 0,
+      "reject": 4,
+      "wrong": 0
+    },
+    "constant": {
+      "windows": 4,
+      "exact": 0,
+      "miss": 0,
+      "reject": 4,
+      "wrong": 0
+    }
+  },
+  "negative_seconds": 400,
+  "rows": [
+    {
+      "group": "positive",
+      "condition": "original",
+      "fixture": 0,
+      "settings": null,
+      "rate": 44100,
+      "samples": 785862,
+      "sha256_float_pcm": "b513fb09e86c5de2f0f5a3c018eb0ce4107b747f39cdff13b58e7d094e993c29",
+      "outcome": "exact",
+      "decoded_sha256": "91ebcb99588bbbae4279de73567ab9da00db0c33a868c89de911f0df854b6ae6",
+      "ms": 152.9
+    },
+    {
+      "group": "positive",
+      "condition": "rate48",
+      "fixture": 0,
+      "settings": {
+        "rate": 48000,
+        "offset": 3.50639
+      },
+      "rate": 48000,
+      "samples": 1029427,
+      "sha256_float_pcm": "060c866ed4dc4fdff0589bb80b7e7944cc150bd310f8ed9d9f202fedfdb29fb2",
+      "outcome": "exact",
+      "decoded_sha256": "91ebcb99588bbbae4279de73567ab9da00db0c33a868c89de911f0df854b6ae6",
+      "ms": 38
+    },
+    {
+      "group": "positive",
+      "condition": "rate16",
+      "fixture": 0,
+      "settings": {
+        "rate": 16000,
+        "offset": 4.15574
+      },
+      "rate": 16000,
+      "samples": 353532,
+      "sha256_float_pcm": "6f9f0699c8dbd8ee6ec18749572b69820a04074471c65c6e561f949b5205e42c",
+      "outcome": "exact",
+      "decoded_sha256": "91ebcb99588bbbae4279de73567ab9da00db0c33a868c89de911f0df854b6ae6",
+      "ms": 34.2
+    },
+    {
+      "group": "positive",
+      "condition": "quiet",
+      "fixture": 0,
+      "settings": {
+        "gain": 0.02,
+        "offset": 3.88713
+      },
+      "rate": 44100,
+      "samples": 962576,
+      "sha256_float_pcm": "8733e1d42de47e694cb299ce21fdc0924227f5d61d3b95c59042af0eed129d94",
+      "outcome": "exact",
+      "decoded_sha256": "91ebcb99588bbbae4279de73567ab9da00db0c33a868c89de911f0df854b6ae6",
+      "ms": 30.3
+    },
+    {
+      "group": "positive",
+      "condition": "loud_clipped",
+      "fixture": 0,
+      "settings": {
+        "gain": 4,
+        "offset": 3.63549
+      },
+      "rate": 44100,
+      "samples": 951479,
+      "sha256_float_pcm": "887cebaa477f7103e12e278b34faaa59f813d90c0af17d2b5dbb8c1683ad3d91",
+      "outcome": "exact",
+      "decoded_sha256": "91ebcb99588bbbae4279de73567ab9da00db0c33a868c89de911f0df854b6ae6",
+      "ms": 30.1
+    },
+    {
+      "group": "positive",
+      "condition": "headroom",
+      "fixture": 0,
+      "settings": {
+        "ceiling": 0.08,
+        "offset": 1.44021
+      },
+      "rate": 44100,
+      "samples": 854667,
+      "sha256_float_pcm": "c078ed3eb5bfe3f2c3323d5f8d4ee08a0dbe63066a039446b9fc7118d436e2d1",
+      "outcome": "exact",
+      "decoded_sha256": "91ebcb99588bbbae4279de73567ab9da00db0c33a868c89de911f0df854b6ae6",
+      "ms": 24.5
+    },
+    {
+      "group": "positive",
+      "condition": "slow",
+      "fixture": 0,
+      "settings": {
+        "speed": 0.98,
+        "offset": 0.63816
+      },
+      "rate": 44100,
+      "samples": 835335,
+      "sha256_float_pcm": "79344ac50fb1d3c3ec79c5bdc87ba3b7ae32bf3a83ec7237e87272908dd1e023",
+      "outcome": "exact",
+      "decoded_sha256": "91ebcb99588bbbae4279de73567ab9da00db0c33a868c89de911f0df854b6ae6",
+      "ms": 22
+    },
+    {
+      "group": "positive",
+      "condition": "fast",
+      "fixture": 0,
+      "settings": {
+        "speed": 1.02,
+        "offset": 1.73567
+      },
+      "rate": 44100,
+      "samples": 852288,
+      "sha256_float_pcm": "0343ea43871b81f9029e39095cea6f53fd5a0a361dddd12ffca1011d6632e02d",
+      "outcome": "exact",
+      "decoded_sha256": "91ebcb99588bbbae4279de73567ab9da00db0c33a868c89de911f0df854b6ae6",
+      "ms": 24.1
+    },
+    {
+      "group": "positive",
+      "condition": "clock_sweep",
+      "fixture": 0,
+      "settings": {
+        "drift": 0.005,
+        "offset": 1.65015
+      },
+      "rate": 44100,
+      "samples": 863926,
+      "sha256_float_pcm": "bc2820e07309b104e97ae2b166038749e7bd8ff11bdf1876a47b3cdd8a24619c",
+      "outcome": "exact",
+      "decoded_sha256": "91ebcb99588bbbae4279de73567ab9da00db0c33a868c89de911f0df854b6ae6",
+      "ms": 46.8
+    },
+    {
+      "group": "positive",
+      "condition": "noise12",
+      "fixture": 0,
+      "settings": {
+        "snr": 12,
+        "offset": 3.40957
+      },
+      "rate": 44100,
+      "samples": 941516,
+      "sha256_float_pcm": "eba3f428834c5e96459e3f2aacd49f8ea8d443bb0e66a0fb59affe25f258ac16",
+      "outcome": "exact",
+      "decoded_sha256": "91ebcb99588bbbae4279de73567ab9da00db0c33a868c89de911f0df854b6ae6",
+      "ms": 37
+    },
+    {
+      "group": "positive",
+      "condition": "noise0",
+      "fixture": 0,
+      "settings": {
+        "snr": 0,
+        "offset": 1.93235
+      },
+      "rate": 44100,
+      "samples": 876371,
+      "sha256_float_pcm": "262a5e54279bc85701f8774452713c2bfc73bef047463a22cd7336469f06bd05",
+      "outcome": "exact",
+      "decoded_sha256": "91ebcb99588bbbae4279de73567ab9da00db0c33a868c89de911f0df854b6ae6",
+      "ms": 33.9
+    },
+    {
+      "group": "positive",
+      "condition": "noise_minus6",
+      "fixture": 0,
+      "settings": {
+        "snr": -6,
+        "offset": 3.54668
+      },
+      "rate": 44100,
+      "samples": 947563,
+      "sha256_float_pcm": "a9e7e32f092bffd14efe9b5ea811b6d0325a29435e2b764ec049d44fe9c09df3",
+      "outcome": "exact",
+      "decoded_sha256": "91ebcb99588bbbae4279de73567ab9da00db0c33a868c89de911f0df854b6ae6",
+      "ms": 57.2
+    },
+    {
+      "group": "positive",
+      "condition": "music12",
+      "fixture": 0,
+      "settings": {
+        "snr": 12,
+        "cover": true,
+        "offset": 3.48396
+      },
+      "rate": 44100,
+      "samples": 944797,
+      "sha256_float_pcm": "72e5a6c4ea843987b891363b69ac53d58892826e30d42f81ac46e5b413cf0254",
+      "outcome": "exact",
+      "decoded_sha256": "91ebcb99588bbbae4279de73567ab9da00db0c33a868c89de911f0df854b6ae6",
+      "ms": 44.8
+    },
+    {
+      "group": "positive",
+      "condition": "music0",
+      "fixture": 0,
+      "settings": {
+        "snr": 0,
+        "cover": true,
+        "offset": 4.25203
+      },
+      "rate": 44100,
+      "samples": 978669,
+      "sha256_float_pcm": "0bb58df486c54b9f8430ef48e14d1ac54487a8e26fb3394082da1fd34e0680c8",
+      "outcome": "miss",
+      "decoded_sha256": null,
+      "ms": 59.4
+    },
+    {
+      "group": "positive",
+      "condition": "erased_1s",
+      "fixture": 0,
+      "settings": {
+        "loss": 1,
+        "offset": 5.14284
+      },
+      "rate": 44100,
+      "samples": 1017953,
+      "sha256_float_pcm": "62ae7be212ebadfd9d63db1340d1b06729ad52805ac39067cd98ffa1937c5160",
+      "outcome": "exact",
+      "decoded_sha256": "91ebcb99588bbbae4279de73567ab9da00db0c33a868c89de911f0df854b6ae6",
+      "ms": 47.6
+    },
+    {
+      "group": "positive",
+      "condition": "echoes",
+      "fixture": 0,
+      "settings": {
+        "echo": [
+          [
+            0.024,
+            0.56
+          ],
+          [
+            0.052,
+            0.45
+          ],
+          [
+            0.081,
+            0.33
+          ],
+          [
+            0.102,
+            0.24
+          ],
+          [
+            0.145,
+            0.2
+          ],
+          [
+            0.196,
+            0.15
+          ]
+        ],
+        "lowpass": 4400,
+        "highpass": 350,
+        "snr": 15,
+        "offset": 0.66146
+      },
+      "rate": 44100,
+      "samples": 820324,
+      "sha256_float_pcm": "6ceb9b9be7d1dd74478f58713959fea98bf70527cc0c3aac005e61c0d5c4c82d",
+      "outcome": "exact",
+      "decoded_sha256": "91ebcb99588bbbae4279de73567ab9da00db0c33a868c89de911f0df854b6ae6",
+      "ms": 22.6
+    },
+    {
+      "group": "stress",
+      "condition": "stress_erase",
+      "fixture": 0,
+      "settings": {
+        "loss": 3,
+        "offset": 4.80441
+      },
+      "rate": 44100,
+      "samples": 1003028,
+      "sha256_float_pcm": "ccb492ad81228dc93e5496a9e3e499c427555d047607c5ba2f9aaab3536089ba",
+      "outcome": "miss",
+      "decoded_sha256": null,
+      "ms": 67.1
+    },
+    {
+      "group": "stress",
+      "condition": "stress_music",
+      "fixture": 0,
+      "settings": {
+        "snr": -6,
+        "cover": true,
+        "offset": 1.45919
+      },
+      "rate": 44100,
+      "samples": 855504,
+      "sha256_float_pcm": "20bc27156658638c840e985b088cbf78cdb17b2da4302deae6a516002b47b3e3",
+      "outcome": "miss",
+      "decoded_sha256": null,
+      "ms": 23.5
+    },
+    {
+      "group": "stress",
+      "condition": "stress_clock",
+      "fixture": 0,
+      "settings": {
+        "speed": 1.05,
+        "offset": 2.1393
+      },
+      "rate": 44100,
+      "samples": 848075,
+      "sha256_float_pcm": "bc0e894d537772b096911542521df286c391ce86a41ab635ca9533d87b84b856",
+      "outcome": "miss",
+      "decoded_sha256": null,
+      "ms": 11.8
+    },
+    {
+      "group": "stress",
+      "condition": "stress_late",
+      "fixture": 0,
+      "settings": {
+        "late": 1.1
+      },
+      "rate": 44100,
+      "samples": 737352,
+      "sha256_float_pcm": "5197e0305f7903b4b960d29c186ad7e81c6964a82d5338bc359faf745c618e94",
+      "outcome": "miss",
+      "decoded_sha256": null,
+      "ms": 0
+    },
+    {
+      "group": "positive",
+      "condition": "original",
+      "fixture": 1,
+      "settings": null,
+      "rate": 44100,
+      "samples": 785862,
+      "sha256_float_pcm": "3aa37c8d35758559c9640e6cdb3ef698f05255cfdfa41d076e2313179425af81",
+      "outcome": "exact",
+      "decoded_sha256": "de115b0cadb75874b3988a8713434f8a0b7e9b2db071a5af46654a80dfb7e05b",
+      "ms": 20.5
+    },
+    {
+      "group": "positive",
+      "condition": "rate48",
+      "fixture": 1,
+      "settings": {
+        "rate": 48000,
+        "offset": 3.63798
+      },
+      "rate": 48000,
+      "samples": 1035743,
+      "sha256_float_pcm": "0db824939304139b3377812594e2849746dc770321718ee4f2c95f5f777ca449",
+      "outcome": "exact",
+      "decoded_sha256": "de115b0cadb75874b3988a8713434f8a0b7e9b2db071a5af46654a80dfb7e05b",
+      "ms": 39.2
+    },
+    {
+      "group": "positive",
+      "condition": "rate16",
+      "fixture": 1,
+      "settings": {
+        "rate": 16000,
+        "offset": 1.70764
+      },
+      "rate": 16000,
+      "samples": 314362,
+      "sha256_float_pcm": "08b6be1db679c8c07be9a4504b8e2378a59fdd0f310a2009125dd30b69f82e15",
+      "outcome": "exact",
+      "decoded_sha256": "de115b0cadb75874b3988a8713434f8a0b7e9b2db071a5af46654a80dfb7e05b",
+      "ms": 27.4
+    },
+    {
+      "group": "positive",
+      "condition": "quiet",
+      "fixture": 1,
+      "settings": {
+        "gain": 0.02,
+        "offset": 5.68219
+      },
+      "rate": 44100,
+      "samples": 1041739,
+      "sha256_float_pcm": "4b0819d0b1c90f0d006ffd0e0a9871eabaf521719183b989c90853857a629c6f",
+      "outcome": "exact",
+      "decoded_sha256": "de115b0cadb75874b3988a8713434f8a0b7e9b2db071a5af46654a80dfb7e05b",
+      "ms": 36.3
+    },
+    {
+      "group": "positive",
+      "condition": "loud_clipped",
+      "fixture": 1,
+      "settings": {
+        "gain": 4,
+        "offset": 4.20225
+      },
+      "rate": 44100,
+      "samples": 976473,
+      "sha256_float_pcm": "a7188ca405cf8c3eb7fe8273f89fbb73c0ceb45d9bce238709b470c5d3384345",
+      "outcome": "exact",
+      "decoded_sha256": "de115b0cadb75874b3988a8713434f8a0b7e9b2db071a5af46654a80dfb7e05b",
+      "ms": 50.2
+    },
+    {
+      "group": "positive",
+      "condition": "headroom",
+      "fixture": 1,
+      "settings": {
+        "ceiling": 0.08,
+        "offset": 1.94745
+      },
+      "rate": 44100,
+      "samples": 877037,
+      "sha256_float_pcm": "88802873fe440fadb97f0fc90c41c796aaeea2826d817ba093e1e23117ffdd83",
+      "outcome": "exact",
+      "decoded_sha256": "de115b0cadb75874b3988a8713434f8a0b7e9b2db071a5af46654a80dfb7e05b",
+      "ms": 47.4
+    },
+    {
+      "group": "positive",
+      "condition": "slow",
+      "fixture": 1,
+      "settings": {
+        "speed": 0.98,
+        "offset": 0.84891
+      },
+      "rate": 44100,
+      "samples": 844629,
+      "sha256_float_pcm": "50cbebde0b378947243cfc0f816295b2fe87373a9e924626ee923b7203bd31f2",
+      "outcome": "exact",
+      "decoded_sha256": "de115b0cadb75874b3988a8713434f8a0b7e9b2db071a5af46654a80dfb7e05b",
+      "ms": 31.8
+    },
+    {
+      "group": "positive",
+      "condition": "fast",
+      "fixture": 1,
+      "settings": {
+        "speed": 1.02,
+        "offset": 1.70122
+      },
+      "rate": 44100,
+      "samples": 850769,
+      "sha256_float_pcm": "0ddf530c23103931cd0f63785c4b8c91a1e3d7db60dee9bff28ba7b50107abee",
+      "outcome": "exact",
+      "decoded_sha256": "de115b0cadb75874b3988a8713434f8a0b7e9b2db071a5af46654a80dfb7e05b",
+      "ms": 45.2
+    },
+    {
+      "group": "positive",
+      "condition": "clock_sweep",
+      "fixture": 1,
+      "settings": {
+        "drift": 0.005,
+        "offset": 3.77005
+      },
+      "rate": 44100,
+      "samples": 957413,
+      "sha256_float_pcm": "f7b35db8e749decb7336368d511ced7d0887c078739127cbca150f47b4530a22",
+      "outcome": "exact",
+      "decoded_sha256": "de115b0cadb75874b3988a8713434f8a0b7e9b2db071a5af46654a80dfb7e05b",
+      "ms": 43.8
+    },
+    {
+      "group": "positive",
+      "condition": "noise12",
+      "fixture": 1,
+      "settings": {
+        "snr": 12,
+        "offset": 2.09473
+      },
+      "rate": 44100,
+      "samples": 883532,
+      "sha256_float_pcm": "b101125f0f245e5d8de74a6d98a9e81850f96b758e8e2ce1a66bde8e9296fd48",
+      "outcome": "exact",
+      "decoded_sha256": "de115b0cadb75874b3988a8713434f8a0b7e9b2db071a5af46654a80dfb7e05b",
+      "ms": 47.2
+    },
+    {
+      "group": "positive",
+      "condition": "noise0",
+      "fixture": 1,
+      "settings": {
+        "snr": 0,
+        "offset": 4.21211
+      },
+      "rate": 44100,
+      "samples": 976908,
+      "sha256_float_pcm": "288b6305b379287d388f49c4dd24ea3db334fe0015c2a764aa364fae7f2446cb",
+      "outcome": "exact",
+      "decoded_sha256": "de115b0cadb75874b3988a8713434f8a0b7e9b2db071a5af46654a80dfb7e05b",
+      "ms": 43.5
+    },
+    {
+      "group": "positive",
+      "condition": "noise_minus6",
+      "fixture": 1,
+      "settings": {
+        "snr": -6,
+        "offset": 4.46044
+      },
+      "rate": 44100,
+      "samples": 987859,
+      "sha256_float_pcm": "83bc25a444a2a9e545ad8996743c0a826e41d80ab9d9e6476f1cd80d430b377d",
+      "outcome": "exact",
+      "decoded_sha256": "de115b0cadb75874b3988a8713434f8a0b7e9b2db071a5af46654a80dfb7e05b",
+      "ms": 59.4
+    },
+    {
+      "group": "positive",
+      "condition": "music12",
+      "fixture": 1,
+      "settings": {
+        "snr": 12,
+        "cover": true,
+        "offset": 3.26534
+      },
+      "rate": 44100,
+      "samples": 935155,
+      "sha256_float_pcm": "a416c4e726b1057504c9b4688cbc9123d2a3a187b15ccec8b9a3f12b8df56495",
+      "outcome": "exact",
+      "decoded_sha256": "de115b0cadb75874b3988a8713434f8a0b7e9b2db071a5af46654a80dfb7e05b",
+      "ms": 43.1
+    },
+    {
+      "group": "positive",
+      "condition": "music0",
+      "fixture": 1,
+      "settings": {
+        "snr": 0,
+        "cover": true,
+        "offset": 2.5686
+      },
+      "rate": 44100,
+      "samples": 904429,
+      "sha256_float_pcm": "c1a4b29b105a3436d2d2f0daf211578678f62fac445ff9e9e1ee850cb56bb8c0",
+      "outcome": "miss",
+      "decoded_sha256": null,
+      "ms": 47.6
+    },
+    {
+      "group": "positive",
+      "condition": "erased_1s",
+      "fixture": 1,
+      "settings": {
+        "loss": 1,
+        "offset": 0.98725
+      },
+      "rate": 44100,
+      "samples": 834692,
+      "sha256_float_pcm": "c0dc35666d730c1cf31fe5d85e6daa689fa6e1a07f93d614c098f21f1e3d3cdf",
+      "outcome": "exact",
+      "decoded_sha256": "de115b0cadb75874b3988a8713434f8a0b7e9b2db071a5af46654a80dfb7e05b",
+      "ms": 22.4
+    },
+    {
+      "group": "positive",
+      "condition": "echoes",
+      "fixture": 1,
+      "settings": {
+        "echo": [
+          [
+            0.024,
+            0.56
+          ],
+          [
+            0.052,
+            0.45
+          ],
+          [
+            0.081,
+            0.33
+          ],
+          [
+            0.102,
+            0.24
+          ],
+          [
+            0.145,
+            0.2
+          ],
+          [
+            0.196,
+            0.15
+          ]
+        ],
+        "lowpass": 4400,
+        "highpass": 350,
+        "snr": 15,
+        "offset": 1.41747
+      },
+      "rate": 44100,
+      "samples": 853664,
+      "sha256_float_pcm": "9a2704d5393ad8069dc7a3122d4a8763aa6f73dc11844ebc1e760d7a6d9ca216",
+      "outcome": "exact",
+      "decoded_sha256": "de115b0cadb75874b3988a8713434f8a0b7e9b2db071a5af46654a80dfb7e05b",
+      "ms": 31.4
+    },
+    {
+      "group": "stress",
+      "condition": "stress_erase",
+      "fixture": 1,
+      "settings": {
+        "loss": 3,
+        "offset": 4.68614
+      },
+      "rate": 44100,
+      "samples": 997813,
+      "sha256_float_pcm": "383f91d3323d4902ffe87284b90a1ac45d6d378a031093711ad074526398ccdc",
+      "outcome": "miss",
+      "decoded_sha256": null,
+      "ms": 53.3
+    },
+    {
+      "group": "stress",
+      "condition": "stress_music",
+      "fixture": 1,
+      "settings": {
+        "snr": -6,
+        "cover": true,
+        "offset": 3.91244
+      },
+      "rate": 44100,
+      "samples": 963693,
+      "sha256_float_pcm": "36ce9dc44a305dc675f43bcfa4a5620b8a580f6c63b3b0c4fc78af807a801fa9",
+      "outcome": "miss",
+      "decoded_sha256": null,
+      "ms": 58.9
+    },
+    {
+      "group": "stress",
+      "condition": "stress_clock",
+      "fixture": 1,
+      "settings": {
+        "speed": 1.05,
+        "offset": 4.90468
+      },
+      "rate": 44100,
+      "samples": 970028,
+      "sha256_float_pcm": "abf570c2629faefdae740f2a8be0978736cbd4d9ec3b61bfaf5baed58c34c86e",
+      "outcome": "miss",
+      "decoded_sha256": null,
+      "ms": 16.6
+    },
+    {
+      "group": "stress",
+      "condition": "stress_late",
+      "fixture": 1,
+      "settings": {
+        "late": 1.1
+      },
+      "rate": 44100,
+      "samples": 737352,
+      "sha256_float_pcm": "148ab9c8c286c25858f9c9f4635e4e35e2bfbce726b759bdbb19d344a37b3bb1",
+      "outcome": "miss",
+      "decoded_sha256": null,
+      "ms": 0
+    },
+    {
+      "group": "positive",
+      "condition": "original",
+      "fixture": 2,
+      "settings": null,
+      "rate": 44100,
+      "samples": 785862,
+      "sha256_float_pcm": "44f39c3302d78db59d25d1f70f27ef665ae0b160108929e73633965e4ffaef38",
+      "outcome": "exact",
+      "decoded_sha256": "2d1e22d75e275971db8227fa420f1918726289f756156bf32f9148b0533caa61",
+      "ms": 20.1
+    },
+    {
+      "group": "positive",
+      "condition": "rate48",
+      "fixture": 2,
+      "settings": {
+        "rate": 48000,
+        "offset": 5.2308
+      },
+      "rate": 48000,
+      "samples": 1112198,
+      "sha256_float_pcm": "0bfb950d8dbd5ad7b7913bfbeee72fc4277609179c5cbcda4cd8b992aa4806c3",
+      "outcome": "exact",
+      "decoded_sha256": "2d1e22d75e275971db8227fa420f1918726289f756156bf32f9148b0533caa61",
+      "ms": 59.9
+    },
+    {
+      "group": "positive",
+      "condition": "rate16",
+      "fixture": 2,
+      "settings": {
+        "rate": 16000,
+        "offset": 5.81903
+      },
+      "rate": 16000,
+      "samples": 380144,
+      "sha256_float_pcm": "f80c87741d1a26bcdc28a8e30b51287f70e7d97b1a76f0cf506166367f976e19",
+      "outcome": "exact",
+      "decoded_sha256": "2d1e22d75e275971db8227fa420f1918726289f756156bf32f9148b0533caa61",
+      "ms": 64.9
+    },
+    {
+      "group": "positive",
+      "condition": "quiet",
+      "fixture": 2,
+      "settings": {
+        "gain": 0.02,
+        "offset": 3.79342
+      },
+      "rate": 44100,
+      "samples": 958444,
+      "sha256_float_pcm": "53909f651ea43f9d526a751c1d09e6b09a792daaaf1c60bbf83244ed8e9cf31f",
+      "outcome": "exact",
+      "decoded_sha256": "2d1e22d75e275971db8227fa420f1918726289f756156bf32f9148b0533caa61",
+      "ms": 49.5
+    },
+    {
+      "group": "positive",
+      "condition": "loud_clipped",
+      "fixture": 2,
+      "settings": {
+        "gain": 4,
+        "offset": 3.67885
+      },
+      "rate": 44100,
+      "samples": 953391,
+      "sha256_float_pcm": "41b4155fd57a242bee33c0e48ebcdd77ec7ccb4425c902483950cf20d229c5fc",
+      "outcome": "exact",
+      "decoded_sha256": "2d1e22d75e275971db8227fa420f1918726289f756156bf32f9148b0533caa61",
+      "ms": 56.8
+    },
+    {
+      "group": "positive",
+      "condition": "headroom",
+      "fixture": 2,
+      "settings": {
+        "ceiling": 0.08,
+        "offset": 0.95712
+      },
+      "rate": 44100,
+      "samples": 833363,
+      "sha256_float_pcm": "24541878bfa1f0708912921a043c3f518ce49967a8907ac7fa7a74bfc7f04aa4",
+      "outcome": "exact",
+      "decoded_sha256": "2d1e22d75e275971db8227fa420f1918726289f756156bf32f9148b0533caa61",
+      "ms": 34.1
+    },
+    {
+      "group": "positive",
+      "condition": "slow",
+      "fixture": 2,
+      "settings": {
+        "speed": 0.98,
+        "offset": 1.53016
+      },
+      "rate": 44100,
+      "samples": 874672,
+      "sha256_float_pcm": "338f5e9f76ff5151968943885f6379a80feb9f713aa1c4540f74fe199127ca67",
+      "outcome": "exact",
+      "decoded_sha256": "2d1e22d75e275971db8227fa420f1918726289f756156bf32f9148b0533caa61",
+      "ms": 41.8
+    },
+    {
+      "group": "positive",
+      "condition": "fast",
+      "fixture": 2,
+      "settings": {
+        "speed": 1.02,
+        "offset": 4.42987
+      },
+      "rate": 44100,
+      "samples": 971102,
+      "sha256_float_pcm": "5937f842c54f1273a768a3aa8a1c4faa9b3c4eccd2da40ed7cad7fd42d515bc9",
+      "outcome": "exact",
+      "decoded_sha256": "2d1e22d75e275971db8227fa420f1918726289f756156bf32f9148b0533caa61",
+      "ms": 49.4
+    },
+    {
+      "group": "positive",
+      "condition": "clock_sweep",
+      "fixture": 2,
+      "settings": {
+        "drift": 0.005,
+        "offset": 0.67353
+      },
+      "rate": 44100,
+      "samples": 820857,
+      "sha256_float_pcm": "95beae3cd6a3cf239231245c4a88230d27041bcac79e130087edcfbba09cbc38",
+      "outcome": "exact",
+      "decoded_sha256": "2d1e22d75e275971db8227fa420f1918726289f756156bf32f9148b0533caa61",
+      "ms": 33.2
+    },
+    {
+      "group": "positive",
+      "condition": "noise12",
+      "fixture": 2,
+      "settings": {
+        "snr": 12,
+        "offset": 1.56275
+      },
+      "rate": 44100,
+      "samples": 860071,
+      "sha256_float_pcm": "47d72a4e0c9839b46a10fa731b63be1f9e42a3d9f8894163ef139a0a20cffe09",
+      "outcome": "exact",
+      "decoded_sha256": "2d1e22d75e275971db8227fa420f1918726289f756156bf32f9148b0533caa61",
+      "ms": 50.3
+    },
+    {
+      "group": "positive",
+      "condition": "noise0",
+      "fixture": 2,
+      "settings": {
+        "snr": 0,
+        "offset": 1.7446
+      },
+      "rate": 44100,
+      "samples": 868091,
+      "sha256_float_pcm": "eaadd1d30875c28e14d09a3f3d8de317657ea0b8e8ffdf26424a31fddde8290c",
+      "outcome": "exact",
+      "decoded_sha256": "2d1e22d75e275971db8227fa420f1918726289f756156bf32f9148b0533caa61",
+      "ms": 28.3
+    },
+    {
+      "group": "positive",
+      "condition": "noise_minus6",
+      "fixture": 2,
+      "settings": {
+        "snr": -6,
+        "offset": 4.60288
+      },
+      "rate": 44100,
+      "samples": 994141,
+      "sha256_float_pcm": "c55df03f73d390cc90a13c3a75b3f79aae52b1097f7df7629eae9277bd4d2f44",
+      "outcome": "exact",
+      "decoded_sha256": "2d1e22d75e275971db8227fa420f1918726289f756156bf32f9148b0533caa61",
+      "ms": 59.5
+    },
+    {
+      "group": "positive",
+      "condition": "music12",
+      "fixture": 2,
+      "settings": {
+        "snr": 12,
+        "cover": true,
+        "offset": 4.51267
+      },
+      "rate": 44100,
+      "samples": 990163,
+      "sha256_float_pcm": "f38c4455a8fa970ac3741e700af1ca38408d922485f179308f025eeb70811216",
+      "outcome": "exact",
+      "decoded_sha256": "2d1e22d75e275971db8227fa420f1918726289f756156bf32f9148b0533caa61",
+      "ms": 48.7
+    },
+    {
+      "group": "positive",
+      "condition": "music0",
+      "fixture": 2,
+      "settings": {
+        "snr": 0,
+        "cover": true,
+        "offset": 4.1557
+      },
+      "rate": 44100,
+      "samples": 974420,
+      "sha256_float_pcm": "f603d1949fd68f0644593525ae8086b09c506c23701af77aa8a0bc4820a7f28e",
+      "outcome": "miss",
+      "decoded_sha256": null,
+      "ms": 69.3
+    },
+    {
+      "group": "positive",
+      "condition": "erased_1s",
+      "fixture": 2,
+      "settings": {
+        "loss": 1,
+        "offset": 3.07231
+      },
+      "rate": 44100,
+      "samples": 926643,
+      "sha256_float_pcm": "f0f63d772e727a55e9bab4779c4234bb5e6d1d63eda75aa605c53e833ce62539",
+      "outcome": "exact",
+      "decoded_sha256": "2d1e22d75e275971db8227fa420f1918726289f756156bf32f9148b0533caa61",
+      "ms": 49.6
+    },
+    {
+      "group": "positive",
+      "condition": "echoes",
+      "fixture": 2,
+      "settings": {
+        "echo": [
+          [
+            0.024,
+            0.56
+          ],
+          [
+            0.052,
+            0.45
+          ],
+          [
+            0.081,
+            0.33
+          ],
+          [
+            0.102,
+            0.24
+          ],
+          [
+            0.145,
+            0.2
+          ],
+          [
+            0.196,
+            0.15
+          ]
+        ],
+        "lowpass": 4400,
+        "highpass": 350,
+        "snr": 15,
+        "offset": 3.33623
+      },
+      "rate": 44100,
+      "samples": 938282,
+      "sha256_float_pcm": "2c4758513151a242d0dc2f72cfbfdfc6a1598dab203dfa2706e323631c61e9b2",
+      "outcome": "exact",
+      "decoded_sha256": "2d1e22d75e275971db8227fa420f1918726289f756156bf32f9148b0533caa61",
+      "ms": 49.4
+    },
+    {
+      "group": "stress",
+      "condition": "stress_erase",
+      "fixture": 2,
+      "settings": {
+        "loss": 3,
+        "offset": 2.34877
+      },
+      "rate": 44100,
+      "samples": 894735,
+      "sha256_float_pcm": "0d7dcace33aeddbe3c199f73a74854e77ec4ad51be31c54691ac1e1d60f6ebce",
+      "outcome": "miss",
+      "decoded_sha256": null,
+      "ms": 134.4
+    },
+    {
+      "group": "stress",
+      "condition": "stress_music",
+      "fixture": 2,
+      "settings": {
+        "snr": -6,
+        "cover": true,
+        "offset": 3.62805
+      },
+      "rate": 44100,
+      "samples": 951151,
+      "sha256_float_pcm": "ed9a78e81db3686d87d1c461262c6db83d6291e36d2741a7c613a8f3980fceb0",
+      "outcome": "miss",
+      "decoded_sha256": null,
+      "ms": 85.3
+    },
+    {
+      "group": "stress",
+      "condition": "stress_clock",
+      "fixture": 2,
+      "settings": {
+        "speed": 1.05,
+        "offset": 5.96574
+      },
+      "rate": 44100,
+      "samples": 1016821,
+      "sha256_float_pcm": "ec5257c74c78ad337883909ab45326b3f4a14c22430cca1fb0e6e1dd288e8261",
+      "outcome": "miss",
+      "decoded_sha256": null,
+      "ms": 35.4
+    },
+    {
+      "group": "stress",
+      "condition": "stress_late",
+      "fixture": 2,
+      "settings": {
+        "late": 1.1
+      },
+      "rate": 44100,
+      "samples": 737352,
+      "sha256_float_pcm": "98be3010760c301b17ba3fa649a7e6f04b21acc0ce13400cc562ac68a2f8fac5",
+      "outcome": "miss",
+      "decoded_sha256": null,
+      "ms": 0
+    },
+    {
+      "group": "positive",
+      "condition": "original",
+      "fixture": 3,
+      "settings": null,
+      "rate": 44100,
+      "samples": 785862,
+      "sha256_float_pcm": "67388669ad73fbaf2e2651eabe9358ea18a650c878b2f5b1c09c58fd2fbaaa0f",
+      "outcome": "exact",
+      "decoded_sha256": "2aeb9be283210ddcfa2d7d30f1922e7981cc3e76fd081792f2702ed37f70dee8",
+      "ms": 29.8
+    },
+    {
+      "group": "positive",
+      "condition": "rate48",
+      "fixture": 3,
+      "settings": {
+        "rate": 48000,
+        "offset": 2.26139
+      },
+      "rate": 48000,
+      "samples": 969667,
+      "sha256_float_pcm": "92eda2095c6d5af6ddf5c14822891c8026d9a74a43536da9df323c1712c2a356",
+      "outcome": "exact",
+      "decoded_sha256": "2aeb9be283210ddcfa2d7d30f1922e7981cc3e76fd081792f2702ed37f70dee8",
+      "ms": 47.5
+    },
+    {
+      "group": "positive",
+      "condition": "rate16",
+      "fixture": 3,
+      "settings": {
+        "rate": 16000,
+        "offset": 2.63577
+      },
+      "rate": 16000,
+      "samples": 329212,
+      "sha256_float_pcm": "71c076d9346883769da812a9ead954166837e2007dbcd44be325e743c1f2fdb8",
+      "outcome": "exact",
+      "decoded_sha256": "2aeb9be283210ddcfa2d7d30f1922e7981cc3e76fd081792f2702ed37f70dee8",
+      "ms": 34.3
+    },
+    {
+      "group": "positive",
+      "condition": "quiet",
+      "fixture": 3,
+      "settings": {
+        "gain": 0.02,
+        "offset": 6.04624
+      },
+      "rate": 44100,
+      "samples": 1057793,
+      "sha256_float_pcm": "8f49da7e843640d01d359276562e561763c1ea6bd064cfa198a107fa2e346139",
+      "outcome": "exact",
+      "decoded_sha256": "2aeb9be283210ddcfa2d7d30f1922e7981cc3e76fd081792f2702ed37f70dee8",
+      "ms": 39.5
+    },
+    {
+      "group": "positive",
+      "condition": "loud_clipped",
+      "fixture": 3,
+      "settings": {
+        "gain": 4,
+        "offset": 5.09486
+      },
+      "rate": 44100,
+      "samples": 1015837,
+      "sha256_float_pcm": "c924f59716f5c4bd4a7a7b2c17ea8fd9943cdfe5606885aed205a8c07b7ff0e9",
+      "outcome": "exact",
+      "decoded_sha256": "2aeb9be283210ddcfa2d7d30f1922e7981cc3e76fd081792f2702ed37f70dee8",
+      "ms": 52.3
+    },
+    {
+      "group": "positive",
+      "condition": "headroom",
+      "fixture": 3,
+      "settings": {
+        "ceiling": 0.08,
+        "offset": 2.07761
+      },
+      "rate": 44100,
+      "samples": 882777,
+      "sha256_float_pcm": "ecd1fb4a666bb82103dde47f99edbca8543f9bc2e419cfebd53c7d78a41bd3b8",
+      "outcome": "exact",
+      "decoded_sha256": "2aeb9be283210ddcfa2d7d30f1922e7981cc3e76fd081792f2702ed37f70dee8",
+      "ms": 25.8
+    },
+    {
+      "group": "positive",
+      "condition": "slow",
+      "fixture": 3,
+      "settings": {
+        "speed": 0.98,
+        "offset": 1.56714
+      },
+      "rate": 44100,
+      "samples": 876303,
+      "sha256_float_pcm": "670d3de1845b4778bcf499334865646b2559900c402f2a68b444f3bc65a3d040",
+      "outcome": "exact",
+      "decoded_sha256": "2aeb9be283210ddcfa2d7d30f1922e7981cc3e76fd081792f2702ed37f70dee8",
+      "ms": 36.7
+    },
+    {
+      "group": "positive",
+      "condition": "fast",
+      "fixture": 3,
+      "settings": {
+        "speed": 1.02,
+        "offset": 4.24467
+      },
+      "rate": 44100,
+      "samples": 962935,
+      "sha256_float_pcm": "de51b915f5c7622756968da3c882b1cd8eb6d2acd271e050774057ab504fe619",
+      "outcome": "exact",
+      "decoded_sha256": "2aeb9be283210ddcfa2d7d30f1922e7981cc3e76fd081792f2702ed37f70dee8",
+      "ms": 61.6
+    },
+    {
+      "group": "positive",
+      "condition": "clock_sweep",
+      "fixture": 3,
+      "settings": {
+        "drift": 0.005,
+        "offset": 0.91237
+      },
+      "rate": 44100,
+      "samples": 831390,
+      "sha256_float_pcm": "29936a4f84cdc37c5ab548ac5350f48dc47ad919cb41b9a19c9e770003699ca4",
+      "outcome": "exact",
+      "decoded_sha256": "2aeb9be283210ddcfa2d7d30f1922e7981cc3e76fd081792f2702ed37f70dee8",
+      "ms": 26.3
+    },
+    {
+      "group": "positive",
+      "condition": "noise12",
+      "fixture": 3,
+      "settings": {
+        "snr": 12,
+        "offset": 5.56781
+      },
+      "rate": 44100,
+      "samples": 1036694,
+      "sha256_float_pcm": "5c1a7752bffd2e48f3492f2626623b54d73810970805a1a75d7e9a035de04b5c",
+      "outcome": "exact",
+      "decoded_sha256": "2aeb9be283210ddcfa2d7d30f1922e7981cc3e76fd081792f2702ed37f70dee8",
+      "ms": 57.5
+    },
+    {
+      "group": "positive",
+      "condition": "noise0",
+      "fixture": 3,
+      "settings": {
+        "snr": 0,
+        "offset": 2.18548
+      },
+      "rate": 44100,
+      "samples": 887534,
+      "sha256_float_pcm": "c921315146e2e0947d76cf9b115cd2ded7e4c83d66da6594bbc1ab9a9663f6d0",
+      "outcome": "exact",
+      "decoded_sha256": "2aeb9be283210ddcfa2d7d30f1922e7981cc3e76fd081792f2702ed37f70dee8",
+      "ms": 26.7
+    },
+    {
+      "group": "positive",
+      "condition": "noise_minus6",
+      "fixture": 3,
+      "settings": {
+        "snr": -6,
+        "offset": 5.27197
+      },
+      "rate": 44100,
+      "samples": 1023648,
+      "sha256_float_pcm": "b24f69124f478d978b64fbc5ee60bf53e936850b220a4436323bc4a2b5364c45",
+      "outcome": "exact",
+      "decoded_sha256": "2aeb9be283210ddcfa2d7d30f1922e7981cc3e76fd081792f2702ed37f70dee8",
+      "ms": 60.3
+    },
+    {
+      "group": "positive",
+      "condition": "music12",
+      "fixture": 3,
+      "settings": {
+        "snr": 12,
+        "cover": true,
+        "offset": 4.47435
+      },
+      "rate": 44100,
+      "samples": 988473,
+      "sha256_float_pcm": "65249f0bbc35eb85f3353e098528c4657596218db9231f3f3f4727601105bb17",
+      "outcome": "exact",
+      "decoded_sha256": "2aeb9be283210ddcfa2d7d30f1922e7981cc3e76fd081792f2702ed37f70dee8",
+      "ms": 45.4
+    },
+    {
+      "group": "positive",
+      "condition": "music0",
+      "fixture": 3,
+      "settings": {
+        "snr": 0,
+        "cover": true,
+        "offset": 5.80406
+      },
+      "rate": 44100,
+      "samples": 1047113,
+      "sha256_float_pcm": "d2a211023520e2ecfd9ddaccbfef434210cadad448db9a67d560716a6d099ba9",
+      "outcome": "miss",
+      "decoded_sha256": null,
+      "ms": 67.5
+    },
+    {
+      "group": "positive",
+      "condition": "erased_1s",
+      "fixture": 3,
+      "settings": {
+        "loss": 1,
+        "offset": 4.82054
+      },
+      "rate": 44100,
+      "samples": 1003740,
+      "sha256_float_pcm": "2aa2508ced35c192176f93d28373a81214501dabcb77c6938c5e1bc57f755cc7",
+      "outcome": "exact",
+      "decoded_sha256": "2aeb9be283210ddcfa2d7d30f1922e7981cc3e76fd081792f2702ed37f70dee8",
+      "ms": 34.6
+    },
+    {
+      "group": "positive",
+      "condition": "echoes",
+      "fixture": 3,
+      "settings": {
+        "echo": [
+          [
+            0.024,
+            0.56
+          ],
+          [
+            0.052,
+            0.45
+          ],
+          [
+            0.081,
+            0.33
+          ],
+          [
+            0.102,
+            0.24
+          ],
+          [
+            0.145,
+            0.2
+          ],
+          [
+            0.196,
+            0.15
+          ]
+        ],
+        "lowpass": 4400,
+        "highpass": 350,
+        "snr": 15,
+        "offset": 3.57802
+      },
+      "rate": 44100,
+      "samples": 948945,
+      "sha256_float_pcm": "d4b023ba8ccd2c7533387ffea922b11d60b833c6f7776d5773ca05a59ff3ec9e",
+      "outcome": "exact",
+      "decoded_sha256": "2aeb9be283210ddcfa2d7d30f1922e7981cc3e76fd081792f2702ed37f70dee8",
+      "ms": 39.8
+    },
+    {
+      "group": "stress",
+      "condition": "stress_erase",
+      "fixture": 3,
+      "settings": {
+        "loss": 3,
+        "offset": 3.00969
+      },
+      "rate": 44100,
+      "samples": 923881,
+      "sha256_float_pcm": "7d7c515cacb76357fdaa670ad49979a057969a1fb8620ec4a25985ed001ccdb6",
+      "outcome": "miss",
+      "decoded_sha256": null,
+      "ms": 51.7
+    },
+    {
+      "group": "stress",
+      "condition": "stress_music",
+      "fixture": 3,
+      "settings": {
+        "snr": -6,
+        "cover": true,
+        "offset": 2.76412
+      },
+      "rate": 44100,
+      "samples": 913052,
+      "sha256_float_pcm": "87dc414c14d392323ede388aa0aaa2479dbc176661db4fd63c026c0e2d6f596e",
+      "outcome": "miss",
+      "decoded_sha256": null,
+      "ms": 58.2
+    },
+    {
+      "group": "stress",
+      "condition": "stress_clock",
+      "fixture": 3,
+      "settings": {
+        "speed": 1.05,
+        "offset": 1.52244
+      },
+      "rate": 44100,
+      "samples": 820872,
+      "sha256_float_pcm": "ad116108bde78d787716335c1644d9cd4c81d203d0ccc53fc72b21bf91c7e249",
+      "outcome": "miss",
+      "decoded_sha256": null,
+      "ms": 10.4
+    },
+    {
+      "group": "stress",
+      "condition": "stress_late",
+      "fixture": 3,
+      "settings": {
+        "late": 1.1
+      },
+      "rate": 44100,
+      "samples": 737352,
+      "sha256_float_pcm": "f7b8a4ed1cba93721c7886e31cf7f25a23bb09e667b5e430d35784f585a59e1e",
+      "outcome": "miss",
+      "decoded_sha256": null,
+      "ms": 0
+    },
+    {
+      "group": "positive",
+      "condition": "original",
+      "fixture": 4,
+      "settings": null,
+      "rate": 44100,
+      "samples": 785862,
+      "sha256_float_pcm": "f4da08ec1c3c3b429d330d65df5e68d2b6429d2174070135ec7bb39e673dd26d",
+      "outcome": "exact",
+      "decoded_sha256": "db293a2dd2d9ee31a4f909ace096b31d985eab6c9f005318222639316ab4f64b",
+      "ms": 51.7
+    },
+    {
+      "group": "positive",
+      "condition": "rate48",
+      "fixture": 4,
+      "settings": {
+        "rate": 48000,
+        "offset": 4.48223
+      },
+      "rate": 48000,
+      "samples": 1076267,
+      "sha256_float_pcm": "8259107b7c1645e0c27383ca231fb9f69a3b5f0066460af95f2cf39640565eb4",
+      "outcome": "exact",
+      "decoded_sha256": "db293a2dd2d9ee31a4f909ace096b31d985eab6c9f005318222639316ab4f64b",
+      "ms": 36.1
+    },
+    {
+      "group": "positive",
+      "condition": "rate16",
+      "fixture": 4,
+      "settings": {
+        "rate": 16000,
+        "offset": 3.40738
+      },
+      "rate": 16000,
+      "samples": 341558,
+      "sha256_float_pcm": "b7e95af8cd4742d61704bdf9d6e8fd536bef334a5c0715fcdab76ae48b7d0f84",
+      "outcome": "exact",
+      "decoded_sha256": "db293a2dd2d9ee31a4f909ace096b31d985eab6c9f005318222639316ab4f64b",
+      "ms": 31.3
+    },
+    {
+      "group": "positive",
+      "condition": "quiet",
+      "fixture": 4,
+      "settings": {
+        "gain": 0.02,
+        "offset": 1.96003
+      },
+      "rate": 44100,
+      "samples": 877591,
+      "sha256_float_pcm": "a279968d37145f0c5dd13da7409be720be257112de697aa0e58d68aee6b52217",
+      "outcome": "exact",
+      "decoded_sha256": "db293a2dd2d9ee31a4f909ace096b31d985eab6c9f005318222639316ab4f64b",
+      "ms": 24
+    },
+    {
+      "group": "positive",
+      "condition": "loud_clipped",
+      "fixture": 4,
+      "settings": {
+        "gain": 4,
+        "offset": 5.09377
+      },
+      "rate": 44100,
+      "samples": 1015789,
+      "sha256_float_pcm": "c8802279e897eaa9ed32e069b020ac8551f4c40ca15a706f525bd4bb3533a922",
+      "outcome": "exact",
+      "decoded_sha256": "db293a2dd2d9ee31a4f909ace096b31d985eab6c9f005318222639316ab4f64b",
+      "ms": 32.4
+    },
+    {
+      "group": "positive",
+      "condition": "headroom",
+      "fixture": 4,
+      "settings": {
+        "ceiling": 0.08,
+        "offset": 5.38112
+      },
+      "rate": 44100,
+      "samples": 1028461,
+      "sha256_float_pcm": "7b8eb1191d2f689e9a20cf8e6feffabac0b85db1132892146ced114ae5085014",
+      "outcome": "exact",
+      "decoded_sha256": "db293a2dd2d9ee31a4f909ace096b31d985eab6c9f005318222639316ab4f64b",
+      "ms": 47.3
+    },
+    {
+      "group": "positive",
+      "condition": "slow",
+      "fixture": 4,
+      "settings": {
+        "speed": 0.98,
+        "offset": 1.92721
+      },
+      "rate": 44100,
+      "samples": 892182,
+      "sha256_float_pcm": "2e595288089369a175e397894bc3480e8840393fca0a4c4de8bda4b824063441",
+      "outcome": "exact",
+      "decoded_sha256": "db293a2dd2d9ee31a4f909ace096b31d985eab6c9f005318222639316ab4f64b",
+      "ms": 25.8
+    },
+    {
+      "group": "positive",
+      "condition": "fast",
+      "fixture": 4,
+      "settings": {
+        "speed": 1.02,
+        "offset": 2.38641
+      },
+      "rate": 44100,
+      "samples": 880986,
+      "sha256_float_pcm": "c3c5353be4352e3ca87d55ac77db904c0164fb54dac298ba403e3d13ee4bf020",
+      "outcome": "exact",
+      "decoded_sha256": "db293a2dd2d9ee31a4f909ace096b31d985eab6c9f005318222639316ab4f64b",
+      "ms": 27
+    },
+    {
+      "group": "positive",
+      "condition": "clock_sweep",
+      "fixture": 4,
+      "settings": {
+        "drift": 0.005,
+        "offset": 4.61997
+      },
+      "rate": 44100,
+      "samples": 994895,
+      "sha256_float_pcm": "0a3372921489b9b929addabd97b7d81ae9c5235120ee151401c5278032714090",
+      "outcome": "exact",
+      "decoded_sha256": "db293a2dd2d9ee31a4f909ace096b31d985eab6c9f005318222639316ab4f64b",
+      "ms": 32.4
+    },
+    {
+      "group": "positive",
+      "condition": "noise12",
+      "fixture": 4,
+      "settings": {
+        "snr": 12,
+        "offset": 3.62843
+      },
+      "rate": 44100,
+      "samples": 951168,
+      "sha256_float_pcm": "8f84ea36ac921f096e5377b8c071cb4408ebc7942a9af39d58cb13424fd0da8c",
+      "outcome": "exact",
+      "decoded_sha256": "db293a2dd2d9ee31a4f909ace096b31d985eab6c9f005318222639316ab4f64b",
+      "ms": 48.8
+    },
+    {
+      "group": "positive",
+      "condition": "noise0",
+      "fixture": 4,
+      "settings": {
+        "snr": 0,
+        "offset": 2.06225
+      },
+      "rate": 44100,
+      "samples": 882099,
+      "sha256_float_pcm": "3660504c04f4796491d70e98994123bd7a22821bb1c0938c290e0cc0363cec2c",
+      "outcome": "exact",
+      "decoded_sha256": "db293a2dd2d9ee31a4f909ace096b31d985eab6c9f005318222639316ab4f64b",
+      "ms": 27.8
+    },
+    {
+      "group": "positive",
+      "condition": "noise_minus6",
+      "fixture": 4,
+      "settings": {
+        "snr": -6,
+        "offset": 0.64061
+      },
+      "rate": 44100,
+      "samples": 819405,
+      "sha256_float_pcm": "4f1d4cb9bfea8137ebd5a40bf5139f9b13383aad10d0be312397fc34fbf02cb7",
+      "outcome": "exact",
+      "decoded_sha256": "db293a2dd2d9ee31a4f909ace096b31d985eab6c9f005318222639316ab4f64b",
+      "ms": 21.4
+    },
+    {
+      "group": "positive",
+      "condition": "music12",
+      "fixture": 4,
+      "settings": {
+        "snr": 12,
+        "cover": true,
+        "offset": 5.79502
+      },
+      "rate": 44100,
+      "samples": 1046714,
+      "sha256_float_pcm": "6b1b8d19e8cf364d6147dd726b2d2f0d031cd1990b09850026d609a638e2c7d1",
+      "outcome": "exact",
+      "decoded_sha256": "db293a2dd2d9ee31a4f909ace096b31d985eab6c9f005318222639316ab4f64b",
+      "ms": 39.7
+    },
+    {
+      "group": "positive",
+      "condition": "music0",
+      "fixture": 4,
+      "settings": {
+        "snr": 0,
+        "cover": true,
+        "offset": 0.82372
+      },
+      "rate": 44100,
+      "samples": 827480,
+      "sha256_float_pcm": "75f967a4e9e058ca92d77b993bd0c4e737f1b0672c316b2585f2dda726ceecc8",
+      "outcome": "miss",
+      "decoded_sha256": null,
+      "ms": 61.8
+    },
+    {
+      "group": "positive",
+      "condition": "erased_1s",
+      "fixture": 4,
+      "settings": {
+        "loss": 1,
+        "offset": 1.52095
+      },
+      "rate": 44100,
+      "samples": 858228,
+      "sha256_float_pcm": "8cf5d87c94326f184d26dd6a54aa0b599c9c50c2e09b59c71619f2e3c09b92ce",
+      "outcome": "exact",
+      "decoded_sha256": "db293a2dd2d9ee31a4f909ace096b31d985eab6c9f005318222639316ab4f64b",
+      "ms": 27.6
+    },
+    {
+      "group": "positive",
+      "condition": "echoes",
+      "fixture": 4,
+      "settings": {
+        "echo": [
+          [
+            0.024,
+            0.56
+          ],
+          [
+            0.052,
+            0.45
+          ],
+          [
+            0.081,
+            0.33
+          ],
+          [
+            0.102,
+            0.24
+          ],
+          [
+            0.145,
+            0.2
+          ],
+          [
+            0.196,
+            0.15
+          ]
+        ],
+        "lowpass": 4400,
+        "highpass": 350,
+        "snr": 15,
+        "offset": 5.96448
+      },
+      "rate": 44100,
+      "samples": 1054188,
+      "sha256_float_pcm": "fb1fbe5f569f3207ad425cbd700d4c61bc7238e275ffec0641dc2656da9b65eb",
+      "outcome": "exact",
+      "decoded_sha256": "db293a2dd2d9ee31a4f909ace096b31d985eab6c9f005318222639316ab4f64b",
+      "ms": 38.3
+    },
+    {
+      "group": "stress",
+      "condition": "stress_erase",
+      "fixture": 4,
+      "settings": {
+        "loss": 3,
+        "offset": 5.91019
+      },
+      "rate": 44100,
+      "samples": 1051793,
+      "sha256_float_pcm": "e0d153d3f50ddb8cc1c72684eef5be20b1d63bc1204e73813e4924c616115f29",
+      "outcome": "miss",
+      "decoded_sha256": null,
+      "ms": 63.9
+    },
+    {
+      "group": "stress",
+      "condition": "stress_music",
+      "fixture": 4,
+      "settings": {
+        "snr": -6,
+        "cover": true,
+        "offset": 1.37061
+      },
+      "rate": 44100,
+      "samples": 851598,
+      "sha256_float_pcm": "9deb69e08f0412bbb8ba2eb22adec0c6bcf15270be9f6b07f475c2f12e4c678e",
+      "outcome": "miss",
+      "decoded_sha256": null,
+      "ms": 10.5
+    },
+    {
+      "group": "stress",
+      "condition": "stress_clock",
+      "fixture": 4,
+      "settings": {
+        "speed": 1.05,
+        "offset": 1.56148
+      },
+      "rate": 44100,
+      "samples": 822593,
+      "sha256_float_pcm": "7952c98263df285043261c6f1f7c80eed245625225ae7a183801e29307118222",
+      "outcome": "miss",
+      "decoded_sha256": null,
+      "ms": 9
+    },
+    {
+      "group": "stress",
+      "condition": "stress_late",
+      "fixture": 4,
+      "settings": {
+        "late": 1.1
+      },
+      "rate": 44100,
+      "samples": 737352,
+      "sha256_float_pcm": "166681548f2fb3c73615723f94b3916b131d46d32a6a6d05d05448e7350c51c4",
+      "outcome": "miss",
+      "decoded_sha256": null,
+      "ms": 0
+    },
+    {
+      "group": "positive",
+      "condition": "original",
+      "fixture": 5,
+      "settings": null,
+      "rate": 44100,
+      "samples": 785862,
+      "sha256_float_pcm": "f8e6b34a561f9522e7cbeaf22373372dac28b828e11bac07861b87c6c4da320d",
+      "outcome": "exact",
+      "decoded_sha256": "21da17378d02fd4760a723d64de14c2cba2488f42883965aa889207cc890b7c0",
+      "ms": 19.4
+    },
+    {
+      "group": "positive",
+      "condition": "rate48",
+      "fixture": 5,
+      "settings": {
+        "rate": 48000,
+        "offset": 0.50959
+      },
+      "rate": 48000,
+      "samples": 885580,
+      "sha256_float_pcm": "759dec5a86f3a7186d432f3ba0246c69ba85d66b385d64baeb20ca7cb88c6a05",
+      "outcome": "exact",
+      "decoded_sha256": "21da17378d02fd4760a723d64de14c2cba2488f42883965aa889207cc890b7c0",
+      "ms": 26.2
+    },
+    {
+      "group": "positive",
+      "condition": "rate16",
+      "fixture": 5,
+      "settings": {
+        "rate": 16000,
+        "offset": 3.41033
+      },
+      "rate": 16000,
+      "samples": 341605,
+      "sha256_float_pcm": "8412e85a55bd925425a7af85542159d7b982f66261e503f5c4ce4cc15f99e38d",
+      "outcome": "exact",
+      "decoded_sha256": "21da17378d02fd4760a723d64de14c2cba2488f42883965aa889207cc890b7c0",
+      "ms": 34
+    },
+    {
+      "group": "positive",
+      "condition": "quiet",
+      "fixture": 5,
+      "settings": {
+        "gain": 0.02,
+        "offset": 4.34225
+      },
+      "rate": 44100,
+      "samples": 982647,
+      "sha256_float_pcm": "d8aacf0e847117cb4bb95e9fe757c0f57c5a8f1acbbcc6e1a46d85a0998ad879",
+      "outcome": "exact",
+      "decoded_sha256": "21da17378d02fd4760a723d64de14c2cba2488f42883965aa889207cc890b7c0",
+      "ms": 32.5
+    },
+    {
+      "group": "positive",
+      "condition": "loud_clipped",
+      "fixture": 5,
+      "settings": {
+        "gain": 4,
+        "offset": 1.80067
+      },
+      "rate": 44100,
+      "samples": 870564,
+      "sha256_float_pcm": "19889cc2a8c9951ef02e18f9a1b9fa760b8251b3b422ad5ba282dba3f6ef7276",
+      "outcome": "exact",
+      "decoded_sha256": "21da17378d02fd4760a723d64de14c2cba2488f42883965aa889207cc890b7c0",
+      "ms": 30.8
+    },
+    {
+      "group": "positive",
+      "condition": "headroom",
+      "fixture": 5,
+      "settings": {
+        "ceiling": 0.08,
+        "offset": 2.13665
+      },
+      "rate": 44100,
+      "samples": 885380,
+      "sha256_float_pcm": "ae6d8ef71c84d156999831d31e0c0272f3784d87978044a241b19a0deaf98bb8",
+      "outcome": "exact",
+      "decoded_sha256": "21da17378d02fd4760a723d64de14c2cba2488f42883965aa889207cc890b7c0",
+      "ms": 25.1
+    },
+    {
+      "group": "positive",
+      "condition": "slow",
+      "fixture": 5,
+      "settings": {
+        "speed": 0.98,
+        "offset": 3.38354
+      },
+      "rate": 44100,
+      "samples": 956406,
+      "sha256_float_pcm": "5e053f05e37165946474f5af411b14f1eef313d7b2cdf79ce9a57f14fa066150",
+      "outcome": "exact",
+      "decoded_sha256": "21da17378d02fd4760a723d64de14c2cba2488f42883965aa889207cc890b7c0",
+      "ms": 28.9
+    },
+    {
+      "group": "positive",
+      "condition": "fast",
+      "fixture": 5,
+      "settings": {
+        "speed": 1.02,
+        "offset": 0.86027
+      },
+      "rate": 44100,
+      "samples": 813683,
+      "sha256_float_pcm": "e66f4d550749155cbe159265457e319de7c95f7956d170c09c31d206bc1866c0",
+      "outcome": "exact",
+      "decoded_sha256": "21da17378d02fd4760a723d64de14c2cba2488f42883965aa889207cc890b7c0",
+      "ms": 21.5
+    },
+    {
+      "group": "positive",
+      "condition": "clock_sweep",
+      "fixture": 5,
+      "settings": {
+        "drift": 0.005,
+        "offset": 2.17169
+      },
+      "rate": 44100,
+      "samples": 886926,
+      "sha256_float_pcm": "d841bc9cd1ea7ca87dc8845ef0d78206c6812c1dd96c1c808a4a8d2eabfa8577",
+      "outcome": "exact",
+      "decoded_sha256": "21da17378d02fd4760a723d64de14c2cba2488f42883965aa889207cc890b7c0",
+      "ms": 25.9
+    },
+    {
+      "group": "positive",
+      "condition": "noise12",
+      "fixture": 5,
+      "settings": {
+        "snr": 12,
+        "offset": 1.00406
+      },
+      "rate": 44100,
+      "samples": 835433,
+      "sha256_float_pcm": "bb9c5425a987c977b742d1decb8778358b6d05d2efcf571dad577f5c7f5ff449",
+      "outcome": "exact",
+      "decoded_sha256": "21da17378d02fd4760a723d64de14c2cba2488f42883965aa889207cc890b7c0",
+      "ms": 31.9
+    },
+    {
+      "group": "positive",
+      "condition": "noise0",
+      "fixture": 5,
+      "settings": {
+        "snr": 0,
+        "offset": 1.33817
+      },
+      "rate": 44100,
+      "samples": 850167,
+      "sha256_float_pcm": "05e038b4bd7b1a87e21c614e7b3f91cea9ade73701d20fb6b1f8bb9beb36ea3f",
+      "outcome": "exact",
+      "decoded_sha256": "21da17378d02fd4760a723d64de14c2cba2488f42883965aa889207cc890b7c0",
+      "ms": 24.3
+    },
+    {
+      "group": "positive",
+      "condition": "noise_minus6",
+      "fixture": 5,
+      "settings": {
+        "snr": -6,
+        "offset": 4.065
+      },
+      "rate": 44100,
+      "samples": 970421,
+      "sha256_float_pcm": "0b192a91852a4e123a3c402e50d3207ecfc49e98cbb340de94fdd7b9fc089fa7",
+      "outcome": "exact",
+      "decoded_sha256": "21da17378d02fd4760a723d64de14c2cba2488f42883965aa889207cc890b7c0",
+      "ms": 35.9
+    },
+    {
+      "group": "positive",
+      "condition": "music12",
+      "fixture": 5,
+      "settings": {
+        "snr": 12,
+        "cover": true,
+        "offset": 0.61395
+      },
+      "rate": 44100,
+      "samples": 818229,
+      "sha256_float_pcm": "0d90f911b28ae70ceed6da31577a93ccb0b6b3775be3df1c65888862c972cb4f",
+      "outcome": "exact",
+      "decoded_sha256": "21da17378d02fd4760a723d64de14c2cba2488f42883965aa889207cc890b7c0",
+      "ms": 29.7
+    },
+    {
+      "group": "positive",
+      "condition": "music0",
+      "fixture": 5,
+      "settings": {
+        "snr": 0,
+        "cover": true,
+        "offset": 1.69178
+      },
+      "rate": 44100,
+      "samples": 865761,
+      "sha256_float_pcm": "2af95609fd50e54d07a1209556c43381507c51d3e53c455b31e8b3698a400bd3",
+      "outcome": "miss",
+      "decoded_sha256": null,
+      "ms": 55.9
+    },
+    {
+      "group": "positive",
+      "condition": "erased_1s",
+      "fixture": 5,
+      "settings": {
+        "loss": 1,
+        "offset": 3.04157
+      },
+      "rate": 44100,
+      "samples": 925287,
+      "sha256_float_pcm": "cf62e8808485ad53851c7a40712cf115b0792a2d86bff80c5f447e0ab4653512",
+      "outcome": "exact",
+      "decoded_sha256": "21da17378d02fd4760a723d64de14c2cba2488f42883965aa889207cc890b7c0",
+      "ms": 31.8
+    },
+    {
+      "group": "positive",
+      "condition": "echoes",
+      "fixture": 5,
+      "settings": {
+        "echo": [
+          [
+            0.024,
+            0.56
+          ],
+          [
+            0.052,
+            0.45
+          ],
+          [
+            0.081,
+            0.33
+          ],
+          [
+            0.102,
+            0.24
+          ],
+          [
+            0.145,
+            0.2
+          ],
+          [
+            0.196,
+            0.15
+          ]
+        ],
+        "lowpass": 4400,
+        "highpass": 350,
+        "snr": 15,
+        "offset": 0.55375
+      },
+      "rate": 44100,
+      "samples": 815574,
+      "sha256_float_pcm": "94831067986e3cd03659bfdf743ca742701ffb9c89d7c20e5c95200195784281",
+      "outcome": "exact",
+      "decoded_sha256": "21da17378d02fd4760a723d64de14c2cba2488f42883965aa889207cc890b7c0",
+      "ms": 23.1
+    },
+    {
+      "group": "stress",
+      "condition": "stress_erase",
+      "fixture": 5,
+      "settings": {
+        "loss": 3,
+        "offset": 2.41253
+      },
+      "rate": 44100,
+      "samples": 897547,
+      "sha256_float_pcm": "961d5d7acf45829093b5eda2b54f6a008aa72d928e9ee640464f3b6ce073775c",
+      "outcome": "miss",
+      "decoded_sha256": null,
+      "ms": 46.5
+    },
+    {
+      "group": "stress",
+      "condition": "stress_music",
+      "fixture": 5,
+      "settings": {
+        "snr": -6,
+        "cover": true,
+        "offset": 5.04714
+      },
+      "rate": 44100,
+      "samples": 1013733,
+      "sha256_float_pcm": "e9d3e126b4ad7db6ba035a9e67fc5b432326d83794c02a1f77fd3ba61de79223",
+      "outcome": "miss",
+      "decoded_sha256": null,
+      "ms": 21.9
+    },
+    {
+      "group": "stress",
+      "condition": "stress_clock",
+      "fixture": 5,
+      "settings": {
+        "speed": 1.05,
+        "offset": 5.27381
+      },
+      "rate": 44100,
+      "samples": 986307,
+      "sha256_float_pcm": "a0709bbe2024c981a4afe234734abbb4b3d0f2eab663d7a358558d63ac788502",
+      "outcome": "miss",
+      "decoded_sha256": null,
+      "ms": 28.7
+    },
+    {
+      "group": "stress",
+      "condition": "stress_late",
+      "fixture": 5,
+      "settings": {
+        "late": 1.1
+      },
+      "rate": 44100,
+      "samples": 737352,
+      "sha256_float_pcm": "9f38cc848ddaac08525d96bac15ddfc49bb626df2fab8ed643803f046760917a",
+      "outcome": "miss",
+      "decoded_sha256": null,
+      "ms": 0
+    },
+    {
+      "group": "negative",
+      "condition": "silence",
+      "fixture": 0,
+      "rate": 48000,
+      "samples": 1200000,
+      "sha256_float_pcm": "58db5d87ffe2173badb59360da4e636ae85862569d4aae0097c7083cabf9763a",
+      "outcome": "reject",
+      "decoded_sha256": null,
+      "ms": 24.8
+    },
+    {
+      "group": "negative",
+      "condition": "noise",
+      "fixture": 0,
+      "rate": 48000,
+      "samples": 1200000,
+      "sha256_float_pcm": "7f6390f1c25e478ff93f8e203179b9d82f34163b0454c22a32136b543625613d",
+      "outcome": "reject",
+      "decoded_sha256": null,
+      "ms": 26.1
+    },
+    {
+      "group": "negative",
+      "condition": "music",
+      "fixture": 0,
+      "rate": 48000,
+      "samples": 1200000,
+      "sha256_float_pcm": "6f2ac15508add8feafb9b1ed196f21b735676554c494d6a125e79e52fa5f317f",
+      "outcome": "reject",
+      "decoded_sha256": null,
+      "ms": 26.5
+    },
+    {
+      "group": "negative",
+      "condition": "constant",
+      "fixture": 0,
+      "rate": 48000,
+      "samples": 1200000,
+      "sha256_float_pcm": "dc2d06ec4a9949fef3d80200425a8832287285de23a5962c56eeda0b9d8b94e7",
+      "outcome": "reject",
+      "decoded_sha256": null,
+      "ms": 26.9
+    },
+    {
+      "group": "negative",
+      "condition": "silence",
+      "fixture": 1,
+      "rate": 44100,
+      "samples": 1102500,
+      "sha256_float_pcm": "7b78f42285cbaa26bcb23718855f93eb4d879e9842689afa11afbf3db70a033c",
+      "outcome": "reject",
+      "decoded_sha256": null,
+      "ms": 33.7
+    },
+    {
+      "group": "negative",
+      "condition": "noise",
+      "fixture": 1,
+      "rate": 44100,
+      "samples": 1102500,
+      "sha256_float_pcm": "22ad1f373786c0a3f6f9b375c5c29678b6ec6a65ab2c6597af51bc68362fafe5",
+      "outcome": "reject",
+      "decoded_sha256": null,
+      "ms": 26.8
+    },
+    {
+      "group": "negative",
+      "condition": "music",
+      "fixture": 1,
+      "rate": 44100,
+      "samples": 1102500,
+      "sha256_float_pcm": "20ddb88965647df3122c47c2a930989d859073310398e0e09f2a6155f0492c3e",
+      "outcome": "reject",
+      "decoded_sha256": null,
+      "ms": 25.3
+    },
+    {
+      "group": "negative",
+      "condition": "constant",
+      "fixture": 1,
+      "rate": 44100,
+      "samples": 1102500,
+      "sha256_float_pcm": "25e6a5cff369ca312e5afb9d6e83c8bd66a7016edfebcd226b7e31cec16c3a5e",
+      "outcome": "reject",
+      "decoded_sha256": null,
+      "ms": 27.1
+    },
+    {
+      "group": "negative",
+      "condition": "silence",
+      "fixture": 2,
+      "rate": 48000,
+      "samples": 1200000,
+      "sha256_float_pcm": "58db5d87ffe2173badb59360da4e636ae85862569d4aae0097c7083cabf9763a",
+      "outcome": "reject",
+      "decoded_sha256": null,
+      "ms": 32.5
+    },
+    {
+      "group": "negative",
+      "condition": "noise",
+      "fixture": 2,
+      "rate": 48000,
+      "samples": 1200000,
+      "sha256_float_pcm": "7a5326c92561ec6508b6714e7309dbff351ad698bb7b03040497628268d7c19d",
+      "outcome": "reject",
+      "decoded_sha256": null,
+      "ms": 27.4
+    },
+    {
+      "group": "negative",
+      "condition": "music",
+      "fixture": 2,
+      "rate": 48000,
+      "samples": 1200000,
+      "sha256_float_pcm": "6f2ac15508add8feafb9b1ed196f21b735676554c494d6a125e79e52fa5f317f",
+      "outcome": "reject",
+      "decoded_sha256": null,
+      "ms": 26.5
+    },
+    {
+      "group": "negative",
+      "condition": "constant",
+      "fixture": 2,
+      "rate": 48000,
+      "samples": 1200000,
+      "sha256_float_pcm": "b357610bf50867081f1dfe155405ff8fb5c0e6f97a89cd2852e09f972abf9d0f",
+      "outcome": "reject",
+      "decoded_sha256": null,
+      "ms": 26.8
+    },
+    {
+      "group": "negative",
+      "condition": "silence",
+      "fixture": 3,
+      "rate": 44100,
+      "samples": 1102500,
+      "sha256_float_pcm": "7b78f42285cbaa26bcb23718855f93eb4d879e9842689afa11afbf3db70a033c",
+      "outcome": "reject",
+      "decoded_sha256": null,
+      "ms": 24.2
+    },
+    {
+      "group": "negative",
+      "condition": "noise",
+      "fixture": 3,
+      "rate": 44100,
+      "samples": 1102500,
+      "sha256_float_pcm": "bb885050500900e63c41b6d76fa606b7a57153a31ca0a1f192c35ed4be8df3ae",
+      "outcome": "reject",
+      "decoded_sha256": null,
+      "ms": 26.7
+    },
+    {
+      "group": "negative",
+      "condition": "music",
+      "fixture": 3,
+      "rate": 44100,
+      "samples": 1102500,
+      "sha256_float_pcm": "20ddb88965647df3122c47c2a930989d859073310398e0e09f2a6155f0492c3e",
+      "outcome": "reject",
+      "decoded_sha256": null,
+      "ms": 26.4
+    },
+    {
+      "group": "negative",
+      "condition": "constant",
+      "fixture": 3,
+      "rate": 44100,
+      "samples": 1102500,
+      "sha256_float_pcm": "e34855facb603610552dc6bd8cb87eaa837f1a69d545ee9234b4eece38414a0e",
+      "outcome": "reject",
+      "decoded_sha256": null,
+      "ms": 26.1
+    }
+  ]
+}
