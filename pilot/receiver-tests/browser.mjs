@@ -82,6 +82,7 @@ try {
   info.localFileUI = 'decoded, no API request or field record';
   await page.click('#file-test summary');
   await page.selectOption('[name=receiver]', 'Other');
+  await page.selectOption('#stimulus', 'side-b-15.wav');
   for (const name of ['os', 'browser', 'speaker', 'volume', 'room', 'orientation', 'commit']) {
     await page.fill('[name=' + name + ']', name === 'commit' ? info.commit : 'virtual only');
   }
@@ -94,11 +95,12 @@ try {
   assert.equal(schema, 'cm-field-1');
   assert.equal(records.length, 1);
   assert.equal(records[0].setup.phase, 'practice');
+  assert.equal(records[0].expectedFileSHA256, info.sha256['pilot/audio/side-b-15.wav']);
   assert.equal(records[0].outcome, 'displayed', JSON.stringify(records[0]));
   assert.equal(records[0].shown, '53B10C0FFEE1');
   assert.deepEqual(apiCalls, [['GET', '/api/field/53B10C0FFEE1']]);
   const {elapsedMs, audioSeconds, candidates, toDisplayMs, input} = records[0];
-  info.virtualMicrophone = {elapsedMs, audioSeconds, candidates, toDisplayMs, input};
+  info.virtualMicrophone = {stimulus:'side-b-15.wav', elapsedMs, audioSeconds, candidates, toDisplayMs, input};
   page.once('dialog', d => d.accept());
   await page.click('#clear');
   assert.equal(await page.locator('#count').innerText(), 'Local records · 0');
