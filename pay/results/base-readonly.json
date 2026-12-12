@@ -1,0 +1,45 @@
+{
+  "started": "2026-12-12T15:59:25.829Z",
+  "node": "v24.22.3",
+  "network": {
+    "chainId": 84532,
+    "name": "Base Sepolia",
+    "rpc": "https://sepolia.base.org",
+    "submitRpc": "https://sepolia-sequencer.base.org",
+    "token": "0x036CbD53842c5426634e7929541eC2318f3dCF7e"
+  },
+  "requests": {
+    "eth_chainId": 2,
+    "eth_getCode": 2,
+    "eth_call": 5,
+    "eth_getBlockByNumber": 1,
+    "eth_maxPriorityFeePerGas": 1,
+    "eth_getBalance": 1,
+    "eth_getTransactionCount": 2
+  },
+  "cors": {
+    "https://sepolia.base.org": {
+      "http": 200,
+      "origin": "https://localhost:3443",
+      "postContentType": true
+    },
+    "https://sepolia-sequencer.base.org": {
+      "http": 204,
+      "origin": "*",
+      "postContentType": true
+    }
+  },
+  "contractCodePresent": true,
+  "decimals": 6,
+  "unfundedPreparationRefused": true,
+  "hypotheticalGasPricingWei": {
+    "gasLimit": "120000",
+    "maxFeePerGas": "11000000",
+    "maxPriorityFeePerGas": "1000000",
+    "l1Fee": "224",
+    "operatorFee": "0",
+    "estimatedCost": "720000000224",
+    "maxCost": "1320000000224"
+  },
+  "limits": "Read-only. Fee scenario at the 120000 gas policy limit. No funded wallet, signing or payment. HTTP preflight is not a phone trial."
+}
