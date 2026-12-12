@@ -63,9 +63,9 @@
     </details>
   </fieldset>
   <section aria-label="Capture controls" id="capture">
-    <h2 id="status" role="status">Ready for a fresh capture</h2>
+    <h2 id="status" aria-live="polite">Ready for a fresh capture</h2>
     <p id="result">Allow microphone access when prompted. Keep this screen open for up to 35 seconds.</p>
-    <div id="progress" hidden><progress max="35" value="0"></progress><span id="seconds"></span></div>
+    <div id="progress" hidden><progress aria-label="Listening time" max="35" value="0"></progress><span id="seconds"></span></div>
     <button type="submit" id="start">Start capture</button>
     <button type="button" id="stop" hidden>Stop capture</button>
   </section>
