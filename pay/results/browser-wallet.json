@@ -1,0 +1,190 @@
+{
+  "started": "2026-12-12T16:03:21.023Z",
+  "command": "cd pay && node tests/browser-wallet.mjs --record",
+  "commit": "5abbbdf3390d811bb914640531d872f4f2f3da16",
+  "sha256": {
+    "pay/server.mjs": "43c60a4e0304a304478a24de457d90ebc320a2c53bba592f2a78f41c338246ca",
+    "pay/package-lock.json": "42208647ab551eb527fdfdaf3e488b453cedec1745b6aec5d53fad2d276fddf6",
+    "pay/lab.mjs": "ad5f5fb3af54dd399743ad1b5a41c126464d606fe4ef3e06e74e556c5b84b952",
+    "pay/lab/LabUSD.sol": "e8b89f116e3de6756f031710e92166af75387b9e3c7a7f85cf7f1a74fa5f3140",
+    "pay/journey/observe.mjs": "b3d062c6d6f689e98e182190796f1bd0148f37d2bc65ba0f4af70a883c7a1911",
+    "pay/tests/browser-wallet.mjs": "95d11df2aea012198f61a012b224f62dc989f00a0c5efeebc6bcbad303b7d1c7",
+    "pay/src/brand.svg": "805e02329cffb397748cc97eef6ee73b08f6cc782ee6e6183a817ec2133b7968",
+    "pay/src/cache.js": "c04c5ddf78d691a4ffde1f0a3dbb61451336fd7da95f5e5885d92f6c47ee716f",
+    "pay/src/chain.js": "effde0b6d400fd92baf2b782bf3c9cf0a25c15a667bcbc33f34b808557b5c33b",
+    "pay/src/index.html": "777b30ce5a585521472737c6948857b6856ec5af69c1760dd3498ab5eb1974d3",
+    "pay/src/input-worklet.js": "20d8f8498fa9de57e039cbf6e8f78658ee81f05d9a8b76c0b4c2092d2b5393b5",
+    "pay/src/listen-worker.js": "b873552c5f9ed5f6c6ab5ad767440f498b522bc3f6c0800cd1a4850920fe7166",
+    "pay/src/listen.js": "ac7590fd1e732e576dcdcd8b532ac47ce80f9f1dafa34f84b91ffaa0597ddc99",
+    "pay/src/look.css": "56ab5dfc49a5d47a265c5161f69609a80946ae6d2efbaf90f58294eab84d26e9",
+    "pay/src/main.js": "0431589ab4f9470303b9a9de18be72a42660708ade27d66bd8fecc5a204a3db7",
+    "pay/src/sound.js": "c787cd7627253e1b6b3b635873f8574d3a69aacc749d26cae5691308e5067c2d",
+    "pay/src/wallet.js": "0a990c2d5efe49f14204b8c8cc7435a8c808701721dc3700feee3d8e7ae2f7d9"
+  },
+  "node": "v24.22.3",
+  "playwright": "1.66.0",
+  "axe": "4.14.1",
+  "scope": "Three isolated Chromium profiles. Local Anvil only. File import with a warm service worker, no microphone. Offline emulation after the lab shell loads. Finality simulated. Automated mobile viewport and axe checks cannot establish usability.",
+  "regression": "In development, offline worker creation failed with /listen-worker.js even though the script was cached. The decoder moved into the service worker scope in da77c14. Offline import below exercises this fix.",
+  "screens": [
+    {
+      "name": "welcome",
+      "scroll_width_css_px": {
+        "320": 320,
+        "360": 360,
+        "390": 390,
+        "412": 412
+      },
+      "axe_at_360px": []
+    },
+    {
+      "name": "wallet",
+      "scroll_width_css_px": {
+        "320": 320,
+        "360": 360,
+        "390": 390,
+        "412": 412
+      },
+      "axe_at_360px": []
+    },
+    {
+      "name": "receive",
+      "scroll_width_css_px": {
+        "320": 320,
+        "360": 360,
+        "390": 390,
+        "412": 412
+      },
+      "axe_at_360px": []
+    },
+    {
+      "name": "approval",
+      "scroll_width_css_px": {
+        "320": 320,
+        "360": 360,
+        "390": 390,
+        "412": 412
+      },
+      "axe_at_360px": []
+    },
+    {
+      "name": "signed",
+      "scroll_width_css_px": {
+        "320": 320,
+        "360": 360,
+        "390": 390,
+        "412": 412
+      },
+      "axe_at_360px": []
+    },
+    {
+      "name": "offline capture",
+      "scroll_width_css_px": {
+        "320": 320,
+        "360": 360,
+        "390": 390,
+        "412": 412
+      },
+      "axe_at_360px": []
+    },
+    {
+      "name": "response lost",
+      "scroll_width_css_px": {
+        "320": 320,
+        "360": 360,
+        "390": 390,
+        "412": 412
+      },
+      "axe_at_360px": []
+    },
+    {
+      "name": "replay",
+      "scroll_width_css_px": {
+        "320": 320,
+        "360": 360,
+        "390": 390,
+        "412": 412
+      },
+      "axe_at_360px": []
+    }
+  ],
+  "checks": [
+    "Three distinct wallets created through the UI and only the sender funded",
+    "Sender reload and Send reopen the same signed payment without signing again",
+    "Different recipient rejected the file without a history entry or submission",
+    "Offline WAV import and offline unlock after online reload recovered the same hash with no broadcast or balance change",
+    "Suppressed successful RPC response and subsequent reads left an explicit pending state through reload",
+    "Read-only status recovery verified the same transaction and one Transfer event",
+    "Same WAV replay showed Already captured with no submit action, one history item, one broadcast and unchanged 4/1 balances",
+    "No viewport overflow across four widths or automated WCAG 2.0/2.1 A/AA axe violations at 360px on sampled screens"
+  ],
+  "chromium": "156.0.8078.79",
+  "wav": {
+    "sha256": "f66861154a87d0764a2a8be4aaa9187ea94d922661b93b83f706c918157d41da",
+    "bytes": 1571768
+  },
+  "transfer": {
+    "hash": "0xcfe09360d1a6bd430facdb17a6f237cd8c2a3255863f7c4c15032f8b590244a0",
+    "chain_id": 31337,
+    "token": "0x1000000000000000000000000000000000000001",
+    "units": "1000000",
+    "sender": "0x33F3DA94E266DDe2809953a0073Feee684062324",
+    "receiver": "0x3D48B69A024a54937A2751fDa22e66792A8faf68",
+    "transfer_logs": 1,
+    "tx_type": 2,
+    "receipt_block": 4,
+    "receipt_block_hash": "0x6ef778ade6e6616bad1a3f760557700a2e92519c0890e8baf6a20a1c2485ac1b",
+    "finalized_block": 4,
+    "head": 6,
+    "confirmations": 3,
+    "receipt_status": 1,
+    "gas_used": 51583,
+    "effective_gas_price_wei": "1670734173",
+    "fee_wei": "86181480845859",
+    "max_fee_wei": "156799303492000",
+    "nonce": 0
+  },
+  "before": {
+    "sender": {
+      "units": "5000000",
+      "wei": "10000000000000000",
+      "nonce": 0
+    },
+    "receiver": {
+      "units": "0",
+      "wei": "0",
+      "nonce": 0
+    }
+  },
+  "settled": {
+    "sender": {
+      "units": "4000000",
+      "wei": "9913818519154141",
+      "nonce": 1
+    },
+    "receiver": {
+      "units": "1000000",
+      "wei": "0",
+      "nonce": 0
+    }
+  },
+  "after_replay": {
+    "sender": {
+      "units": "4000000",
+      "wei": "9913818519154141",
+      "nonce": 1
+    },
+    "receiver": {
+      "units": "1000000",
+      "wei": "0",
+      "nonce": 0
+    }
+  },
+  "browser_raw_submissions": [
+    {
+      "role": "recipient",
+      "hash": "0xcfe09360d1a6bd430facdb17a6f237cd8c2a3255863f7c4c15032f8b590244a0"
+    }
+  ],
+  "completed": "2026-12-12T16:03:33.427Z"
+}
