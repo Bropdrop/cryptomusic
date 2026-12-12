@@ -135,11 +135,11 @@ try {
     tone.start();
     navigator.mediaDevices.getUserMedia = async () => silent.stream;
     try { await listen(); }
-    catch ({code, elapsedMs, audioSeconds, candidates}) {
-      return {code, elapsedMs, audioSeconds, candidates, ended:silent.stream.getTracks()[0].readyState};
+    catch ({code, detail, elapsedMs, audioSeconds, candidates}) {
+      return {code, detail, elapsedMs, audioSeconds, candidates, ended:silent.stream.getTracks()[0].readyState};
     } finally { await ctx.close(); }
   });
-  assert.equal(info.virtualSilence.code, 'no_offer');
+  assert.equal(info.virtualSilence.code, 'no_offer', JSON.stringify(info.virtualSilence));
   assert.equal(info.virtualSilence.audioSeconds, 35);
   assert.equal(info.virtualSilence.candidates, 0);
   assert.equal(info.virtualSilence.ended, 'ended');

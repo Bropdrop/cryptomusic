@@ -188,6 +188,7 @@ form.onsubmit = async e => {
     trial.outcome = !trial.id ? error.code || 'audio_error'
       : controller.signal.aborted && controller.signal.reason !== 'timeout' ? 'stopped' : 'network';
     trial.elapsedMs ??= error.elapsedMs;
+    trial.detail = error.detail;
     status('No offer displayed', messages[trial.outcome]);
   } finally {
     clearTimeout(networkTimer);

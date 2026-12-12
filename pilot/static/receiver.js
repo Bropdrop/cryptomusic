@@ -76,11 +76,11 @@ export function listen({signal, file, play = false, onStart, onProgress, onCandi
       };
     }
 
-    function fail(code) {
+    function fail(code, detail) {
       close();
       if (done) return;
       done = true;
-      reject(Object.assign(issue(code), summary()));
+      reject(Object.assign(issue(code), summary(), {detail}));
     }
 
     function background() { fail('background'); }
@@ -96,7 +96,7 @@ export function listen({signal, file, play = false, onStart, onProgress, onCandi
       decoder = new Decoder(context.sampleRate);
       // Bound wall time too in case the audio clock stalls. Normal end is
       // exactly LIMIT seconds of samples. Keep the watchdog margin small.
-      timer = setTimeout(() => fail('audio_error'), (LIMIT + 1) * 1000);
+      timer = setTimeout(() => fail('audio_error', 'clock_stalled'), (LIMIT + 1) * 1000);
       onStart?.({sampleRate: context.sampleRate, settings});
     }
 
@@ -166,10 +166,10 @@ export function listen({signal, file, play = false, onStart, onProgress, onCandi
         return background();
       }
       tracks.push(...stream.getTracks());
-      for (const track of tracks) track.onended = () => fail('audio_error');
+      for (const track of tracks) track.onended = () => fail('audio_error', 'track_ended');
       source = context.createMediaStreamSource(stream);
       node = new AudioWorkletNode(context, 'mic-input', {channelCount: 1, channelCountMode: 'explicit'});
-      node.onprocessorerror = () => fail('audio_error');
+      node.onprocessorerror = () => fail('audio_error', 'worklet_error');
       node.port.onmessage = e => feed(e.data);
       source.connect(node).connect(context.destination);
       const {autoGainControl, echoCancellation, noiseSuppression, channelCount, sampleRate} = tracks[0].getSettings();
