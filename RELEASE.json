@@ -1,0 +1,15 @@
+{
+  "source_commit": "21587c78bb5413573889fa88581145aedf2168a9",
+  "adoption_001": "ec6134c49058ae8bdca62be0f41c41b25e761718",
+  "sdk_version": "0.1.1",
+  "sdk_sha256": "347d7435da3c79eff8745280a9abbad0e047a6f773720ed19d4e5a36d2a507c2",
+  "html_sha256": "10c9759d7800db71f64d61656b0cd1b7dad5f5328f9708fee21279ea1bb75ea5",
+  "schedule_sources": 30,
+  "sdk_package_files": 9,
+  "archived_capture_count": 4,
+  "wallet_broadcasts": 1,
+  "extra_harness_submissions": 1,
+  "transfer_events": 1,
+  "physical_payment": "pending",
+  "outside_evaluation": "deferred"
+}
