@@ -1,0 +1,181 @@
+{
+  "full_soundtrack_decode": {
+    "id": "53B10C0FFEE1",
+    "edits": 0,
+    "start": 11.4
+  },
+  "ad_voice_cues": {
+    "start": [
+      0.04,
+      "Open Cryptomusic. Tap Listen."
+    ],
+    "offer": [
+      3.85,
+      "At Side B Coffee, buy a regular or large brewed coffee and get a free oatcake."
+    ],
+    "claim": [
+      9.45,
+      "Claim your coupon. While supplies last."
+    ]
+  },
+  "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "source_decode": {
+    "id": "53B10C0FFEE1",
+    "edits": 0,
+    "start": 1.8
+  },
+  "capture": {
+    "browser": "156.0.8078.79",
+    "playwright": "1.62.0",
+    "viewport": {
+      "width": 394,
+      "height": 828
+    },
+    "deviceScaleFactor": 1.5,
+    "input": "Digital replay of side-b-15.mp3",
+    "physical": false,
+    "fictional_transactions": true,
+    "checkout": "5c224ef8e7676022a7aa80c42ba0d06e8edddd8a",
+    "app_sha256": {
+      "pilot/audio/side-b-15.mp3": "36d530d96b70d5d910ef488cf9d1f788e230750f88a4b790a84b4631d1280c45",
+      "pilot/audio/manifest.json": "5a690336bf5d0f62ddeb4cad48b0e2db154c622b9c5d65f7743ea80c39d09153",
+      "pilot/static/app.js": "cb2c9cdd2552b1cc271942b6c70e0d825c93b997f9c291f8aee0f1b30bb03dc1",
+      "pilot/static/decoder-worklet.js": "f4c2859b610182e2ac75b025ccbd3d7d68767c70d7890b9491005587e12f318a",
+      "pilot/static/decoder.mjs": "77f94cdc5b1c1234dd4bd413b1754bc50bec60564009bd81aa80c1a0962d845c",
+      "pilot/static/field.css": "568423cc8d2923aa390b895dd7d1f87798b32d0a3bb620b0ac2b70c433b282c4",
+      "pilot/static/field.html": "b625d53016040a0b27051bf77acfcab266f1b27aabb26fe04e11395838af737a",
+      "pilot/static/field.js": "adfc66a1b2a8d6ac2ab6081d9cdbd4eab9e628423d5063a7b89e51378550e3ae",
+      "pilot/static/index.html": "7ae8a29d3c1ff8712c56fee500f99d3ab1eab0b6108274e74ed26798810493a2",
+      "pilot/static/mark.svg": "01157f95dd3d10acb3af95c75d7e2576742d9ee9e4fa19c4d5b1d843102b2608",
+      "pilot/static/receiver.js": "7c6ece01f91a7f08c402d55beb70284eb1dd6a2e76ed033811f3a92a312b5a44",
+      "pilot/static/sleeve.svg": "5fe96547d71ddba3afed3ce3ef83755e3aa8442700dffa63c0693afc01a2eb17",
+      "pilot/static/staff.js": "9647ddcc9efd71aaa170512c7e6b4d2f2de58e6cf3aeea9e678821bdb84dc3d8",
+      "pilot/static/style.css": "1c3c674eaa34feb76eeb0c0bb872ab8ebb01d60971d81317a66a92857e23056a",
+      "pilot/static/sw.js": "6beccd60f9e8b7b2bd30f7633c8769e545d7c9bfb9d8757601d10d46a64b8d7a",
+      "pilot/static/ui.js": "559a4843ac758c1f251128b9b9e985206d1d8c95a419ed64cf8743cc90ca09e5",
+      "pilot/static/vendor/bricolage-grotesque-LICENSE.txt": "923f4ddf0fd39f9b7794ab0df7332f3d95dc43e8ad7ec2289d6d9e8491177f51",
+      "pilot/static/vendor/bricolage-grotesque.woff2": "183c5d98c55eca732194a0ed8ffa9c41621d573e6ffc95a0117953c9f981ced4",
+      "pilot/static/vendor/dm-sans-LICENSE.txt": "6fbd040a29c2037a765dfb9f2561e9965b5c95c6dcb5dce516089d63d5f17af7",
+      "pilot/static/vendor/dm-sans.woff2": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543",
+      "pilot/static/vendor/qr.js": "ea91d7118a5395289170da848b7c6758b996163bfbccf312591ab65a4911b7c0",
+      "pilot/app.py": "84eb3fbe61309b4f0e5c73f05d77c07c7ab3c82582528837905b66b65d2c27dd",
+      "pilot/dev_https.py": "409d7f19befedf758f85482f938a1d590987c149129334233794877fc681218d",
+      "pilot/ledger.py": "e13340bb719818c0fce112fcaae07a35c4dac06b8c3a73259d6422bf35c0dfb0",
+      "pilot/manage.py": "de80cbabc428a63268efd8061f509caca26bf615e1ff0c35ae0033d4243e1a8f",
+      "pilot/reporting.py": "ad4f849c888d8337e6551040ad08187684eddd849f4ab1784fcdb2feeaae5701",
+      "pilot/migrations/001.sql": "00cbbd153c5d5a7e4667d2f78d893b611de022d50f29604a5d7f230655f0b35c"
+    },
+    "merchant_outcomes": [
+      [
+        "validate",
+        "success"
+      ],
+      [
+        "redeem",
+        "success"
+      ],
+      [
+        "validate",
+        "already_used"
+      ]
+    ],
+    "wall_seconds_to_claim_button": 16.145,
+    "distinct_codes": true,
+    "final": {
+      "reserved": 1,
+      "redeemed": 1,
+      "remaining": 98,
+      "reserved_cents": 350,
+      "settled_cents": 350
+    },
+    "counts": {
+      "allocation_released": 0,
+      "campaign_resolved": 2,
+      "candidate_decoded": 2,
+      "claim_requested": 2,
+      "coupon_issued": 2,
+      "coupon_redeemed": 1,
+      "listener_opened": 2,
+      "listening_started": 2,
+      "offer_displayed": 2
+    }
+  },
+  "cuts": [
+    {
+      "seconds": 0,
+      "title": "Hear the offer. Claim your coupon."
+    },
+    {
+      "seconds": 4.8,
+      "title": "The customer opts in."
+    },
+    {
+      "seconds": 9.6,
+      "title": "Play the ad."
+    },
+    {
+      "seconds": 16.8,
+      "title": "A shared tune."
+    },
+    {
+      "seconds": 24.6,
+      "title": "Review the offer."
+    },
+    {
+      "seconds": 30.6,
+      "title": "Reserve an oatcake."
+    },
+    {
+      "seconds": 36.6,
+      "title": "One song. Two codes."
+    },
+    {
+      "seconds": 42.6,
+      "title": "At the till."
+    },
+    {
+      "seconds": 49.8,
+      "title": "Redeem once."
+    },
+    {
+      "seconds": 55.8,
+      "title": "Already used."
+    },
+    {
+      "seconds": 61.8,
+      "title": "See the result."
+    },
+    {
+      "seconds": 69,
+      "title": "Control spending."
+    },
+    {
+      "seconds": 75,
+      "title": "Next, test at the counter."
+    }
+  ],
+  "sha256": {
+    "Cryptomusic.mp4": "bb8cd60a50a1be329f2a39e8e208e705818482d68ae24a415f1204bb3a155809",
+    "side-b-30-music.wav": "a19286f0b4a9b4f6e4edf0e69090a7060ce7855fc6d078cd4ec3546be9584f97",
+    "side-b-15.wav": "cf0fd449bb0739c2d67668d2018bbc54bc3ddf569cf55347f097e4cb71e0d1b4",
+    "side-b-15.mp3": "36d530d96b70d5d910ef488cf9d1f788e230750f88a4b790a84b4631d1280c45"
+  },
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "duration": "79.800000",
+        "nb_frames": "1596"
+      },
+      {
+        "codec_name": "aac",
+        "duration": "79.800000",
+        "nb_frames": "3438"
+      }
+    ]
+  }
+}
