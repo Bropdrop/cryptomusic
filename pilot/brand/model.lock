@@ -1,0 +1,4 @@
+# Optional workbook authoring tools for Python 3.12
+et_xmlfile==2.0.0
+openpyxl==3.1.5
+XlsxWriter==3.2.9

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<title>Cryptomusic · Side B Coffee counter proposal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:Bricolage;src:url(../static/vendor/bricolage-grotesque.woff2);font-weight:200 800}
+@font-face{font-family:DM;src:url(../static/vendor/dm-sans.woff2);font-weight:100 1000}
+@page{size:letter;margin:0}
+:root{--ink:#191a16;--paper:#f8f6ee;--orange:#ff6037;--teal:#065649;--green:#dbefe3;--display:Bricolage,DM,sans-serif}
+*{box-sizing:border-box;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body{background:#deddd7;margin:0;color:var(--ink);font:15px/1.38 DM,sans-serif}
+main{width:8.5in;min-height:11in;margin:auto;padding:35px 45px 30px;background:var(--paper);display:flex;flex-direction:column;justify-content:space-between;gap:15px}
+header,footer,.logo,.topline{display:flex;align-items:center;justify-content:space-between}
+header{border-bottom:1.5px solid;padding-bottom:17px}
+.logo{font:800 30px/1 var(--display);letter-spacing:-1.6px;gap:8px}
+.logo img{height:37px}
+p,figure,h1,h2,h3{margin:0}
+.label{font:800 11px/1.4 DM,sans-serif;text-transform:uppercase;letter-spacing:1.5px}
+.tag{padding:7px 13px;border:1px solid;border-radius:24px}
+.hero{display:grid;grid-template-columns:1fr 274px;gap:22px;align-items:center}
+.hero .label,.decision .label{color:var(--teal)}
+h1,h2,h3,strong{font-family:var(--display);font-weight:800}
+h1{font-size:53px;line-height:.99;letter-spacing:-2.8px;margin:13px 0}
+.lead{font-size:17px;max-width:23em;line-height:1.35}
+figure{border:2px solid;border-radius:18px;background:#fffef9;overflow:hidden;box-shadow:4px 4px 0 var(--ink);transform:rotate(2deg);margin-right:6px}
+figure img{width:100%;display:block;border-bottom:2px solid}
+figcaption{padding:11px 14px;font:bold 14px/1 DM,sans-serif}
+figcaption small{font-size:12px;font-weight:550}
+.caps,.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.caps{background:var(--teal);color:var(--paper);padding:17px 21px 18px;gap:0;border-radius:15px;font-size:14px}
+.caps div+div{border-left:1px solid #85b2a1;padding-left:22px}
+strong{font-size:32px;display:block;line-height:1.1;letter-spacing:-1.5px}
+h2{font-size:27px;letter-spacing:-1.1px;line-height:1.08;margin-bottom:12px}
+h3{font-size:20px;line-height:1;letter-spacing:-.7px;display:flex;align-items:center;gap:9px;margin-bottom:9px}
+h3 span{display:grid;place-items:center;border-radius:50%;font:bold 14px/1 DM,sans-serif;background:var(--orange);width:25px;height:25px}
+.steps{gap:22px}
+.decision{border-top:1.5px solid;padding-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:31px}
+.decision h2{margin-top:8px;font-size:24px;letter-spacing:-.9px}
+.decision p+p{margin-top:9px}
+.gate{font-size:14px;padding:14px 18px;background:var(--green);border-radius:12px}
+footer{font-size:12px;font-weight:700}
+@media screen and (max-width:770px){
+ main{width:auto;padding:22px}
+ header,.hero,footer,.steps,.decision,.caps{display:grid;grid-template-columns:1fr;gap:20px}
+ h1{font-size:clamp(38px,11vw,53px)}
+ figure{max-width:310px;margin:8px auto}
+ .caps div+div{border:none;padding:0}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="logo"><img src="../static/mark.svg" alt="">Cryptomusic</div>
+    <div class="label tag">Counter pilot &nbsp;/&nbsp; Fictional campaign</div>
+  </header>
+  <section class="hero">
+    <div>
+      <p class="label">Side B Coffee &nbsp;·&nbsp; Harbour + Market</p>
+      <h1>Hear the offer.<br>Claim your coupon.</h1>
+      <p class="lead">Give customers a reason to listen while they queue. A café jingle carries an offer for a free oatcake with a regular or large brewed coffee.</p>
+    </div>
+    <figure>
+      <img src="../static/sleeve.svg" alt="Coffee cup in headphones dancing in front of a record">
+      <figcaption class="topline">Flip the Cup <small>Side B Coffee &nbsp; / &nbsp; 0:30</small></figcaption>
+    </figure>
+  </section>
+  <section class="caps">
+    <div><strong>100</strong>oatcakes across both sites</div>
+    <div><strong>CAD 350</strong>face value at CAD 3.50 each</div>
+    <div><strong>30 min</strong>hold or until campaign close</div>
+  </section>
+  <section class="steps">
+    <div><h3><span>1</span> Listen</h3><p>Scan the counter sign, tap Listen and allow the mic. The phone reads the tune from a nearby speaker. Guests can also use a printed code.</p></div>
+    <div><h3><span>2</span> Claim</h3><p>Review the terms and claim an individual coupon. One hold per browser session reserves an item and its value. Expired holds return to the pool.</p></div>
+    <div><h3><span>3</span> Redeem</h3><p>Staff check the coupon, confirm the coffee order and redeem online. The dashboard shows redemptions, stock and face value. Managers can pause claims.</p></div>
+  </section>
+  <section class="decision">
+    <div>
+      <div class="label">The comparison</div>
+      <h2>Does the tune earn the effort?</h2>
+      <p>Run five days at two counters. Randomly assign listening or direct QR access to the same offer in paired time slots. Invite up to 100 guests.</p>
+      <p>Compare claims within two minutes per invitation, fallback use and till delays. A redemption alone cannot establish extra sales.</p>
+    </div>
+    <div>
+      <div class="label">The working demo</div>
+      <h2>Try the flow before committing.</h2>
+      <p>The decoder read all four WAV and MP3 exports digitally. Listening needs HTTPS and a supported mic. Audio stays on the phone. Claiming requires a connection.</p>
+      <p>Start with the online merchant screen. A sample till adapter uses the same API. Staff attest purchases. No retailer POS is connected.</p>
+    </div>
+  </section>
+  <p class="gate"><b>Before going live</b> &nbsp; Verify speaker-to-phone recovery and uncoached checkout. Agree on staffing, permissions and fulfillment costs separately from the discount cap. No field results or customer sales yet.</p>
+  <footer><span>David Boyd &nbsp;/&nbsp; Stackbleed</span><span>Evaluation brief &nbsp; · &nbsp; December 2026</span></footer>
+</main>
+</body>
+</html>
