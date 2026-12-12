@@ -33,7 +33,7 @@ export function qr(value) {
   const q = qrcode(0, 'M')
   q.addData(value)
   q.make()
-  return `<div class="qr" aria-label="QR code">${q.createSvgTag({cellSize:6,margin:24})}</div>`
+  return `<div class="qr" role="img" aria-label="QR code">${q.createSvgTag({cellSize:6,margin:24})}</div>`
 }
 export function show(html) {
   $('main').innerHTML = html
@@ -114,7 +114,7 @@ export function operation(route, data, finish) {
   const body = read(store) || {...data, key:uid()}
   const persisted = save(store, body)
   const run = async () => {
-    show(`<div class="panel card stack"><h2 role="status">Checking with the service…</h2><p>Keep this screen open.</p></div>`)
+    show(`<div class="panel card stack"><h2 aria-live="polite">Checking with the service…</h2><p>Keep this screen open.</p></div>`)
     try {
       const result = await api(route, body)
       if (result.reason === 'unauthorized' || result.reason === 'session_required') {

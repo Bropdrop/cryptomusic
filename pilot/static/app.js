@@ -59,7 +59,7 @@ async function capture(file) {
   const source=file?'digital':'audio', key=uid()
   show(`<div class="hero">
     <section class="live"><span class="minor">${file?'Digital demo · No mic':'Microphone'}</span>
-      <h1 id="status" role="status">${file?'Loading the ad…':'Allow microphone access'}</h1>
+      <h1 id="status" aria-live="polite">${file?'Loading the ad…':'Allow microphone access'}</h1>
       <canvas width="820" height="140" class="meter" aria-hidden="true"></canvas>
       <p id="guide">${file?'Playing the ad directly into the listener.':'Keep this screen open near the speaker. Audio stays on this device.'}</p>
       <div class="row between"><span class="clock" id="time">0:00 / 0:${file?15:35}</span>
@@ -104,7 +104,7 @@ async function capture(file) {
 async function resolve(id,source,key=uid(),start=performance.now()) {
   if (!/^[A-F0-9]{12}$/.test(id)) return listener('unknown_campaign')
   lastSource=source
-  show('<div class="panel card stack"><h2 role="status">Checking the offer…</h2><p>Looking up the terms and availability.</p></div>')
+  show('<div class="panel card stack"><h2 aria-live="polite">Checking the offer…</h2><p>Looking up the terms and availability.</p></div>')
   let result
   try { result=await api('resolve',{id,key,source}) }
   catch { return problem('network',()=>resolve(id,source,key,start)) }
