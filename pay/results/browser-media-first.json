@@ -1,0 +1,191 @@
+{
+  "category": "Virtual devices • software only",
+  "startedUTC": "2026-12-12T15:58:59.028Z",
+  "commit": "5f39dd22e85ad4ee5fd58a738c147b464ad47748",
+  "sourceSHA256": {
+    "package-lock.json": "42208647ab551eb527fdfdaf3e488b453cedec1745b6aec5d53fad2d276fddf6",
+    "src/listen.js": "d8e42b643c3b58d3468bf51f149ac1838639d887b8d6589fb931532bb182ac8c",
+    "src/listen-worker.js": "b873552c5f9ed5f6c6ab5ad767440f498b522bc3f6c0800cd1a4850920fe7166",
+    "src/input-worklet.js": "20d8f8498fa9de57e039cbf6e8f78658ee81f05d9a8b76c0b4c2092d2b5393b5",
+    "src/sound.js": "c787cd7627253e1b6b3b635873f8574d3a69aacc749d26cae5691308e5067c2d",
+    "src/chain.js": "effde0b6d400fd92baf2b782bf3c9cf0a25c15a667bcbc33f34b808557b5c33b",
+    "src/wallet.js": "0a990c2d5efe49f14204b8c8cc7435a8c808701721dc3700feee3d8e7ae2f7d9",
+    "tests/browser-media.mjs": "ecaf3787d82564db9b46e9c05f341fd7bd1177eb4afc7ea2ca909b9416d08d9b"
+  },
+  "command": "cd pay && node tests/browser-media.mjs",
+  "node": "v24.22.3",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "fixtures": {
+    "type": "Fresh unfunded EIP-1559 local test transfer, chain 31337. Nothing submitted.",
+    "signedLength": 178,
+    "signedSHA256": "5291428332fd0ca2edcd50fae490e49cd2c8eefa7fdfa92554c208486a9535a3",
+    "wavSHA256": "15448ef70eb42ec05e54fd2272187911b0bf4750bb9a51ff07a163784201fc53",
+    "rate": 44100,
+    "leadingSilenceSeconds": 1,
+    "trailingSilenceSeconds": 2,
+    "virtualMicSHA256": "0ef19086304f50727e9e4b2121e89881ffc05b520036ca810cab0720e1297cd8",
+    "silenceSHA256": "0cb7dfd2b06a4a6b2efdb43360eb84c536af9853f65ac5a86204f9559a59e142",
+    "virtualCameraSHA256": "e36ffaab7c4ba9bee37b6117747ec9ce5fa3d672f525d51117cad78a48b72ae1"
+  },
+  "limitations": "Chromium file-backed media devices, forced AudioContext rates and simulated permission failures. No acoustic or optical path, hardware or chain settlement measured.",
+  "tests": [
+    {
+      "name": "Camera request text",
+      "cleared": true,
+      "passed": true
+    },
+    {
+      "name": "Lifecycle and input errors",
+      "outcomes": {
+        "invalid": "file_error",
+        "stopped": "stopped",
+        "camera": "stopped",
+        "aborted": "stopped",
+        "background": "background",
+        "late": "stopped",
+        "lateTrack": "ended",
+        "denied": "denied"
+      },
+      "passed": true
+    },
+    {
+      "name": "Playback through completion",
+      "start": {
+        "rate": 44100,
+        "seconds": 17.82,
+        "settings": {}
+      },
+      "lastTick": 17.78666666666667,
+      "passed": true
+    },
+    {
+      "name": "Silence through capture limit",
+      "start": {
+        "rate": 48000,
+        "seconds": 25,
+        "settings": {
+          "sampleRate": 44100,
+          "channelCount": 2,
+          "echoCancellation": false,
+          "autoGainControl": false,
+          "noiseSuppression": false
+        }
+      },
+      "samplesSeconds": 24.917333333333332,
+      "peakRMS": 0,
+      "error": "no_request",
+      "wallMs": 25065,
+      "track": "ended",
+      "passed": true
+    },
+    {
+      "name": "Static resources only",
+      "paths": [
+        "/",
+        "/favicon.ico",
+        "/input-worklet.js",
+        "/listen-worker.js",
+        "/listen.js"
+      ],
+      "passed": true
+    },
+    {
+      "name": "Track cleanup 44100 mic.wav",
+      "tracks": [
+        [
+          "audio",
+          "ended"
+        ],
+        [
+          "video",
+          "ended"
+        ],
+        [
+          "video",
+          "ended"
+        ],
+        [
+          "audio",
+          "ended"
+        ],
+        [
+          "audio",
+          "ended"
+        ],
+        [
+          "audio",
+          "ended"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "Track cleanup 48000 mic.wav",
+      "tracks": [
+        [
+          "audio",
+          "ended"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "Track cleanup 48000 silence.wav",
+      "tracks": [
+        [
+          "audio",
+          "ended"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "Virtual microphone at 44100 Hz",
+      "start": {
+        "rate": 44100,
+        "seconds": 25,
+        "settings": {
+          "sampleRate": 44100,
+          "channelCount": 2,
+          "echoCancellation": false,
+          "autoGainControl": false,
+          "noiseSuppression": false
+        }
+      },
+      "samplesSeconds": 24.98467120181406,
+      "peakRMS": 0.25412484371603355,
+      "error": "No bytes recovered",
+      "wallMs": 25096,
+      "track": "ended",
+      "passed": false
+    },
+    {
+      "name": "Virtual microphone at 48000 Hz",
+      "start": {
+        "rate": 48000,
+        "seconds": 25,
+        "settings": {
+          "sampleRate": 44100,
+          "channelCount": 2,
+          "echoCancellation": false,
+          "autoGainControl": false,
+          "noiseSuppression": false
+        }
+      },
+      "samplesSeconds": 19.328,
+      "peakRMS": 0.2547108741239484,
+      "wallMs": 19361,
+      "track": "ended",
+      "exactSignedTransfer": true,
+      "passed": true
+    },
+    {
+      "name": "WAV export and local import",
+      "exactSignedTransfer": true,
+      "passed": true
+    }
+  ],
+  "chromium": "156.0.8078.79",
+  "passed": 10,
+  "total": 11
+}
