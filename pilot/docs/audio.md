@@ -92,3 +92,17 @@ For each master, gain −40 dB, +12 dB with hard clipping, a linear amplitude ra
 Additive beds used whole-signal standard deviation ratios of +12, 0 and −6 dB before peak normalization. White noise passed all six. Synthetic conversation at −6 dB defeated the short version. The repeated mix lost the first frame but recovered the second with two edits at 29.12 s. An intentional competing melody in the carrier octave defeated both lengths at 0 and −6 dB. Avoid playing over another music bed.
 
 Negative controls comprise 15 thirty-second windows each of silence, white noise, rotated synthetic speech and non-carrier instrumental mixes. They reuse source material and include identical silence, so they are neither independent field observations nor a basis for a false-positive guarantee. Preserve the separate field protocol and count late starts and negative windows independently.
+
+### Browser verification
+
+Run `python pilot/audio/check_release.py` for a non-destructive [isolated rebuild](../results/audio-release.json) against the committed release, then `node pilot/audio/customer_path.mjs` after installing the pilot web dependencies. Set `PYTHON` to the application's Python interpreter and `CHROMIUM` to the browser binary if they differ from `.venv/bin/python` and `/usr/bin/chromium`.
+
+The [two virtual inputs](../results/audio-browser.json) went through Listen and the microphone API on a headless 360 × 800 Chromium viewport. The program supplied digital WAVs to the fake device and granted permission automatically. An unregistered, CRC-valid ID reached the registry and displayed no offer. The full 30-second master produced the correct Side B offer in about 15 seconds from initiating the automated tap. The app recorded about 14.6 seconds from starting input to showing terms. The operator then attested to the fictional coffee purchase. The demo dashboard and export recorded one redemption and CAD 3.50 settled. Zero wrong offers appeared across the two cases. These timings omit human entry and permission friction.
+
+### Separate short-format experiment
+
+The 20.11 s median among successful random starts on the repeated ad justified a bounded experiment. **CM-ID-2X** assigns profile 0x12 to a 150 ms slot with 60/120 ms notes, retaining the 9-byte ID and CRC structure, two interleaved RS words and the original pitch alphabet. Before synthesis, 12 preamble + 18 data + 4 pad + 8 check symbols gave 42 slots × 0.150 s = 6.30 s plus a 75 ms guard, or **6.375 s**. This exceeds five seconds even for an invitation.
+
+Run `OPENBLAS_NUM_THREADS=1 python pilot/audio/short_research.py`. The [research-only test](../results/audio-short.json) mixes the opening eight seconds of the ad's backing and voice with the faster lead. Five identifiers include four seeded alternatives with randomized lead start. This offline receiver uses 40 ms Hann projections, a 5 ms search grid and a fixed nominal pitch and clock. It has no payload hint. There is no support in the production listener.
+
+Across 35 positive synthetic inputs it recovered 17. Clean PCM, 128 kb/s MP3 and 0 dB white interference each recovered 5/5. Synthetic conversation recovered 2/5 and competing music 0/5, both at 0 dB. Speed shifts of ±1% recovered 0/10. There were no wrong IDs and no accepts on three negatives. Timing and receiver strategy both changed, so this cannot isolate the effect of slot length alone. **Keep CM-ID-1.** No short bearer capability follows from these measurements.
