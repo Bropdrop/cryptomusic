@@ -1,0 +1,60 @@
+{
+  "timestamp": "2026-12-12T15:57:17.194Z",
+  "commit": "12f5d48ecbc5dd145fd16531de59852778ce83d8",
+  "sha256": {
+    "pay/package-lock.json": "42208647ab551eb527fdfdaf3e488b453cedec1745b6aec5d53fad2d276fddf6",
+    "pay/lab.mjs": "ad5f5fb3af54dd399743ad1b5a41c126464d606fe4ef3e06e74e556c5b84b952",
+    "pay/lab/LabUSD.sol": "e8b89f116e3de6756f031710e92166af75387b9e3c7a7f85cf7f1a74fa5f3140",
+    "pay/lab/replay.test.mjs": "ad294969299b28d35a0dd19b3d8df1aec40ab82b0677da5a974ba29e742f0ab2"
+  },
+  "command": "cd pay && node lab/replay.test.mjs --record",
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "arch": "x64",
+    "ethers": "6.17.0",
+    "solc": "0.8.30+commit.73712a01.Emscripten.clang",
+    "anvil": [
+      "anvil Version: 1.7.1",
+      "Commit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8"
+    ]
+  },
+  "scope": "Loopback EVM and synthetic wallets only. No audio, phone, public chain, real USDC or real value.",
+  "chainId": 31337,
+  "token": "0x1000000000000000000000000000000000000001",
+  "tokenCodeKeccak256": "0xdf949608303b07024ecf60fb113ec8b0ab8b7cf9858e03059db6643e9a4aad01",
+  "decimals": 6,
+  "grantAttempts": 2,
+  "grants": 1,
+  "invalidTransfersRefused": 6,
+  "submissions": 2,
+  "duplicateResponse": "rejected",
+  "transferHash": "0x5a4fbdd4bde00b2fd50a77f81d7c20835d8a3e984497a5d55e8f75ce4541ef7f",
+  "receiptStatus": "0x1",
+  "transferEvents": 1,
+  "balancesBaseUnits": {
+    "before": [
+      "5000000",
+      "0"
+    ],
+    "after": [
+      "4000000",
+      "1000000"
+    ]
+  },
+  "senderNonce": {
+    "before": 0,
+    "after": 1
+  },
+  "gas": {
+    "used": 51583,
+    "estimated": 51583,
+    "chargedWei": "86181476873968"
+  },
+  "heights": {
+    "receipt": 4,
+    "latest": 6,
+    "anvilFinalized": 4
+  },
+  "isolatedRestart": true
+}
