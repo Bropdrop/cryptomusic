@@ -1,5 +1,5 @@
 import {listen,stopPlayback} from './receiver.js'
-import {$,esc,date,money,icon,qr,show,modal,confirmAction,read,save,api,on,submit,uid,operation,message,problem} from './ui.js'
+import {$,esc,date,money,icon,qr,show,modal,confirmAction,read,save,api,on,submit,uid,pending,operation,message,problem} from './ui.js'
 
 const path=location.pathname
 let session, lastSource='manual', walletTimer
@@ -136,12 +136,15 @@ async function resolve(id,source,key=uid(),start=performance.now()) {
   on('#claim',()=>mutate('claim',{id,source}))
 }
 function mutate(route,data) {
-  save('pending-marker',session?.marker)
+  clearTimeout(walletTimer)
   return operation(route,{...data,marker:session?.marker},async result=>{
     if (!result.coupon) return problem(result.reason,()=>resolve(data.id || publicId,lastSource))
+    const cached=read('wallet')?.coupon
+    if (!cached || cached.issued_at<result.coupon.issued_at ||
+        (cached.code===result.coupon.code && cached.status==='reserved')) remember(result.coupon)
     // An idempotent replay may contain an older state. Re-read the live wallet.
     try { wallet((await api('wallet')).coupon) }
-    catch { wallet(result.coupon,true) }
+    catch { wallet(read('wallet')?.coupon || result.coupon,true) }
   })
 }
 function wallet(q,offline=false) {
@@ -185,14 +188,25 @@ function wallet(q,offline=false) {
   on('#cancel',()=>confirmAction('Release your oatcake?', 'This code will stop working and someone else can claim the spot.', 'Cancel coupon',()=>mutate('cancel',{code:q.code})))
   on('#refresh',()=>location.reload())
   on('#again',()=>resolve(q.id,'manual'))
-  if (valid&&!offline) walletTimer=setTimeout(async()=>{
-    if (document.hidden || !$('.credential')) return
+  const view=$('.credential')
+  if (!view || offline) return
+  function schedule() {
+    walletTimer=setTimeout(check,Math.min(15000,Math.max(2000,new Date(q.expires_at)-Date.now()+500)))
+  }
+  async function check() {
+    clearTimeout(walletTimer)
+    if (document.hidden || !view.isConnected) return
     try {
       const updated=(await api('wallet')).coupon
-      if (updated?.status!=='reserved'||updated.code!==q.code) wallet(updated)
-      else walletTimer=setTimeout(()=>location.reload(),60000)
-    } catch {wallet(q,true)}
-  },Math.min(15000,Math.max(2000,new Date(q.expires_at)-Date.now()+500)))
+      if (!view.isConnected) return
+      if (updated?.status!=='reserved'||updated.code!==q.code) {
+        $('dialog').close()
+        wallet(updated)
+      } else schedule()
+    } catch {if (view.isConnected) wallet(q,true)}
+  }
+  document.onvisibilitychange=check
+  schedule()
 }
 
 function speaker() {
@@ -240,14 +254,14 @@ async function main() {
   }
   if (path==='/play') return speaker()
   for (const route of ['claim','cancel']) {
-    const pending=read('pending:'+route)
-    if (!pending || offline) continue
-    if (read('pending-marker')!==session.marker) {
+    const previous=pending(route)
+    if (!previous || offline) continue
+    if (previous.marker!==session.marker) {
       show(`<div class="panel card stack"><h2>Browser session changed</h2><p>We can’t check the previous request from this session. No new request has been sent.</p><button class="btn" id="dismiss">Dismiss old request</button></div>`)
-      on('#dismiss',()=>{save('pending:'+route,null); location.reload()})
+      on('#dismiss',()=>{save('pending:'+route+':'+previous.key,null); location.reload()})
       return
     }
-    return mutate(route,pending)
+    return mutate(route,previous)
   }
   if (path==='/wallet') return !session.coupon && offline ? problem() : wallet(session.coupon,offline)
   event('listener_opened',path==='/c'?'qr':undefined,uid())

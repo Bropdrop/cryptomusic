@@ -108,22 +108,35 @@ export function problem(reason='network', retry=()=>location.reload()) {
   on('#retry',retry)
 }
 
-// Mutations persist the original body before sending. A retry never draws another operation key.
+// Keep intents separate even if two tabs submit at the same time.
+export function pending(route) {
+  const prefix = 'cm:pending:'+route+':'
+  try {
+    return Object.keys(localStorage).filter(k=>k.startsWith(prefix))
+      .map(k=>read(k.slice(3))).find(body=>body?.key)
+  } catch { return null }
+}
+
+// A retry supplies the original body and key. It can only clear its own journal entry.
 export function operation(route, data, finish) {
-  const store = 'pending:'+route
-  const body = read(store) || {...data, key:uid()}
+  const body = data.key ? data : {...data, key:uid()}
+  const store = 'pending:'+route+':'+body.key
   const persisted = save(store, body)
+  let uncertain = Boolean(data.key)
   const run = async () => {
     show(`<div class="panel card stack"><h2 aria-live="polite">Checking with the service…</h2><p>Keep this screen open.</p></div>`)
     try {
       const result = await api(route, body)
       if (result.reason === 'unauthorized' || result.reason === 'session_required') {
+        // A first attempt rejected before execution has nothing to reconcile.
+        if (!uncertain) save(store, null)
         return problem(result.reason)
       }
       if (result.outcome === 'temporary_error' && result.reason !== 'rate_limited') throw Error('temporary')
       save(store, null)
       return finish(result)
     } catch {
+      uncertain = true
       show(`<div class="panel card stack"><span class="tag grey">Pending</span><h1>Connection needed</h1>
         <p role="alert">We can’t confirm the result yet. Reconnect and check the same request.${route==='redeem'?' Wait for confirmation before handing over the item.':''}</p>
         ${persisted?'':'<p>Keep this tab open. Your browser can’t save this request.</p>'}

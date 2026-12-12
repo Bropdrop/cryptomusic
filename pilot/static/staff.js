@@ -1,4 +1,4 @@
-import {$,esc,date,money,icon,show,modal,confirmAction,read,save,api,on,submit,operation,message,problem,scan} from './ui.js'
+import {$,esc,date,money,icon,show,modal,confirmAction,pending,api,on,submit,operation,message,problem,scan} from './ui.js'
 
 let demo, role
 const names = {
@@ -43,12 +43,20 @@ export function staff(session, expected) {
 }
 
 function enter() {
-  if (role==='manager') {
-    const pending=read('pending:config')
-    return pending?configure(pending):dashboard()
-  }
-  const pending=read('pending:redeem')
-  return pending?redeem(pending):till()
+  const manager=role==='manager'
+  const prior=pending(manager?'config':'redeem')
+  if (!prior) return manager?dashboard():till()
+  const detail=manager
+    ? Object.entries(prior).filter(([k])=>k!=='key').map(([k,v])=>pair(esc(k.replaceAll('_',' ')),esc(v))).join('')
+    : pair('Counter',esc(prior.location))+pair('Coupon','•••• '+esc(prior.code.slice(-6)))
+  show(`<section class="panel stack">${staffLabel()}<article class="card ink stack">
+    <span class="tag grey">Pending</span><h1>Review prior request</h1>${detail}
+    <p>Check the original order with staff before retrying. This can complete the request if it didn’t reach the service.</p>
+    <button class="btn" id="reconcile">Retry original request</button>
+    <p class="hint">If the request already succeeded, the same receipt will return. Never issue a second discount.</p>
+  </article></section>`)
+  logout()
+  on('#reconcile',()=>manager?configure(prior):redeem(prior))
 }
 
 function till(location='Harbour',reason='') {
@@ -209,6 +217,10 @@ function setup(c) {
     <hr><button class="link" id="revoke">Emergency withdrawal</button>`)
   submit('#edit',data=>{
     const request={action:'edit',quantity:Number(data.quantity),budget_cents:Math.round(Number(data.cap)*100),lifetime_minutes:Number(data.duration)}
+    // Leave untouched limits alone if another manager changed them in the meantime.
+    for (const key of ['quantity','budget_cents','lifetime_minutes']) {
+      if (request[key]===c[key]) delete request[key]
+    }
     for (const key of ['starts_at','ends_at']) {
       const value=new Date(data[key]+'Z').toISOString()
       if (value.slice(0,19)!==c[key].slice(0,19)) request[key]=value

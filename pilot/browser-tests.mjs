@@ -80,7 +80,7 @@ async function loseReply(p,route){
     assert.equal((await response.json()).outcome,'success')
     await intercepted.abort('connectionreset')
   })
-  return ()=>{assert.equal(requests.length,2);assert.deepEqual(requests[1],requests[0])}
+  return Object.assign(()=>{assert.equal(requests.length,2);assert.deepEqual(requests[1],requests[0])}, {attempts:()=>requests.length})
 }
 async function code(p){return (await p.innerText('.credential')).replace(/\s/g,'')}
 async function go(p,path,ready){await p.goto(origin+path);await p.waitForSelector(ready)}
@@ -157,6 +157,9 @@ async function main(){
   await till.waitForSelector('#retry')
   assert.match(await till.innerText('main'),/pending/i)
   await till.reload()
+  await till.waitForSelector('#reconcile')
+  assert.equal(redeem.attempts(),1)
+  await till.click('#reconcile')
   await till.waitForSelector('#next')
   redeem()
   await audit(till,'Redemption receipt')
