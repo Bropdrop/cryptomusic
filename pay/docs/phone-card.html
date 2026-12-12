@@ -1,0 +1,54 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cryptomusic • One payment heard twice</title>
+<style>
+@font-face{font-family:DM;src:url(../../pilot/static/vendor/dm-sans.woff2)}
+@font-face{font-family:Display;src:url(../../pilot/static/vendor/bricolage-grotesque.woff2)}
+@page{size:letter;margin:0}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;color:#171c21;background:#fbf7ee;font:14.5px/1.33 DM,sans-serif}
+main{max-width:816px;margin:auto;padding:28px 42px}
+header,footer,.cols{display:flex;align-items:center;justify-content:space-between;gap:18px}
+header{border-bottom:1.5px solid;padding-bottom:15px}
+header strong{display:flex;align-items:center;gap:6px;font:800 23px Display;letter-spacing:-1px}
+header strong span{color:#005949}
+header img{width:30px}
+label,header small,.pill{font-weight:850;font-size:10.6px;text-transform:uppercase;letter-spacing:.11em;color:#005949}
+header small{border:1px solid;border-radius:40px;padding:8px 13px}
+h1,h2,p{margin:0}
+h1{font:800 44px/1 Display;letter-spacing:-.045em;margin:19px 0 9px}
+h2{font:800 23px/1.15 Display;letter-spacing:-.035em;margin:8px 0}
+.lead{font-size:17px}
+a{color:#005949;font-weight:750;text-underline-offset:3px}
+.cols{align-items:stretch;margin:14px 0}
+.cols div{width:50%;border:1.6px solid #171c21;border-radius:16px;padding:15px 17px;box-shadow:2px 3px #171c21;background:#fffef9}
+.cols div:first-child{background:#ffca61}
+section{display:flex;gap:15px;align-items:start;padding:9px 0;border-bottom:1px solid #cfcec7}
+section b{display:block;min-width:29px;background:#ff693e;border-radius:30px;line-height:29px;text-align:center}
+aside{background:#005949;color:#fffef9;border-radius:16px;padding:14px 18px;margin:14px 0}
+aside h2{color:#ffca61;margin:0 0 7px}
+code{font-size:13px;word-break:break-all}
+footer{padding-top:12px;border-top:1.5px solid;font-size:12px;font-weight:650;margin-top:10px}
+@media screen and (max-width:620px){main{padding:20px}h1{font-size:37px}.cols,header{display:grid}.cols div{width:100%}}
+</style></head>
+<body><main>
+<header><strong><img src="../src/brand.svg" alt="">Cryptomusic <span>Pay</span></strong><small>Field test &nbsp; / &nbsp; Base Sepolia only</small></header>
+<h1>One payment heard twice</h1>
+<p class="lead">Send <strong>1 test USDC</strong> from Motorola to Samsung. Play the same recording again and check that the recipient’s balance increased only once.</p>
+<p style="margin-top:10px"><strong>Before starting</strong> &nbsp; Open <strong>/pay</strong> over trusted HTTPS in Chrome. Create separate test wallets. Record device versions, balances and addresses. Never enter a real key or seed.</p>
+<div class="cols">
+<div><label>Sender &nbsp; / &nbsp; Motorola moto g 5G (2023)</label>
+<h2>Fund the sender</h2><p>Use your new public address at the <a href="https://faucet.circle.com/">Circle faucet</a> for test USDC and the <a href="https://portal.cdp.coinbase.com/products/faucet">Coinbase faucet</a> for test ETH to cover gas. Choose Base Sepolia. Refresh the wallet.</p></div>
+<div><label>Recipient &nbsp; / &nbsp; Samsung SM-A115W</label>
+<h2>Show your request</h2><p>Use a separate empty wallet. Tap <strong>Receive</strong>. Show the QR to the Motorola. Keep this tab in the foreground. Only the sender needs test funds.</p></div>
+</div>
+<section><b>1</b><p><strong>Check and sign once.</strong> On Motorola, scan the Samsung request. Check the full recipient, 1 test USDC, chain 84532 and gas fees. Sign once, save the WAV privately and note the hash.</p></section>
+<section><b>2</b><p><strong>Listen first.</strong> In a quiet room place the phones 0.5 m apart, speaker toward microphone. Samsung taps Listen for payment and permits the mic. At “Listening · Play now”, start Motorola playback within 1–2 seconds. Let all 17.82 seconds play.</p></section>
+<section><b>3</b><p><strong>Submit from Samsung.</strong> Check the microphone source, both addresses and full hash. Stop on any mismatch. Tap Submit to network. If interrupted, reopen the saved payment and check its status. Never sign a replacement to resolve a timeout.</p></section>
+<section><b>4</b><p><strong>Verify finality.</strong> Wait for Finalized on both phones. Save both test logs. Compare the receipt and USDC transfer on <a href="https://sepolia.basescan.org/">BaseScan</a>. Run the independent verifier from the field guide. Record the two balances and sender nonce.</p></section>
+<section><b>5</b><p><strong>Replay the original WAV.</strong> Start a fresh Samsung microphone capture. Play the saved WAV over the Motorola speaker. Expect Already captured, the same hash and unchanged balances. Save the repeat log and verify again after finality covers the replay.</p></section>
+<aside><h2>Pass only with one verified transfer</h2>
+<p>Require two microphone captures, one matching finalized transfer, recipient +1.000000 and sender −1.000000 test USDC, and just one sender nonce consumed. Keep every missed attempt.</p></aside>
+<p><label>Circle test USDC &nbsp; / &nbsp; Base Sepolia</label> &nbsp; <code>0x036CbD53842c5426634e7929541eC2318f3dCF7e</code></p>
+<footer><span>David Boyd &nbsp; / &nbsp; Stackbleed</span><span>PAY-001 &nbsp; · &nbsp; Test funds only &nbsp; · &nbsp; Field checklist</span></footer>
+</main></body></html>

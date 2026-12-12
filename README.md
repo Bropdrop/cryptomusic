@@ -1,5 +1,15 @@
 # Cryptomusic
 
+**Send value through sound.**
+
+[Run Cryptomusic Pay](pay/README.md) · [Watch the 84-second transfer](pay/journey/Pay.mp4) · [Listen to a signed local payment](pay/journey/played.wav) · [Two-phone checklist](pay/docs/phone-card.pdf)
+
+PAY-001 encodes a complete signed transaction in a 17.82-second musical phrase. The recipient verifies the signature, amount, token and destination before choosing to submit. The recorded payment uses two browser wallets, a virtual microphone and an isolated local blockchain. Base Sepolia support is test-only. The funded Motorola-to-Samsung field run is pending.
+
+The [evidence index](pay/results/manifest.json) covers this release. For version-specific verification of Studio, use the preserved PILOT-002 revision `1c3754c`. The coupon service and Studio remain available independently.
+
+## Audio coupons
+
 **Hear the offer. Claim your coupon.** [Run the Side B Coffee evaluation](pilot/README.md) · [Watch the walkthrough](pilot/film/Cryptomusic.mp4) · [Read the evidence](pilot/docs/evidence.md) · [Brand brief](pilot/brand/brief.pdf)
 
 ## Cryptomusic Studio
