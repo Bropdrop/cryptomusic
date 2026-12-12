@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#103e39">
+<title>Field log · Cryptomusic</title>
+<link rel="icon" href="/static/mark.svg">
+<link rel="stylesheet" href="/static/field.css">
+<script type="module" src="/static/field.js"></script>
+</head>
+<body>
+<header><a href="/"><img src="/static/mark.svg" width="30" height="30" alt=""> Cryptomusic</a><span>Engineering</span></header>
+<main>
+<h1>Field log</h1>
+<p>Play the ad on a separate speaker. Capture on this phone. The microphone stays local. Only a decoded ID goes to the offer service. No claims or campaign activity.</p>
+<details id="player">
+  <summary>Speaker phone · Play a stimulus</summary>
+  <label>Ad<select id="track"></select></label>
+  <audio controls preload="none" id="audio"></audio>
+  <p>Turn off Bluetooth and sound enhancements. Replay from zero for each capture. Finish the whole ad.</p>
+</details>
+<form id="setup" autocomplete="off">
+  <fieldset id="controls">
+    <legend>Receiver phone</legend>
+    <div class="grid">
+      <label>Protocol<select name="phase" id="phase">
+        <option value="practice">Practice only</option>
+        <option value="smoke">Smoke</option>
+        <option value="target">Target</option>
+        <option value="late">Late starts</option>
+        <option value="negative">Negative controls</option>
+      </select></label>
+      <label>Stimulus<select name="stimulus" id="stimulus"></select></label>
+      <label>Receiver<select name="receiver" required>
+        <option value="">Select model</option>
+        <option>SM-A115W</option><option>moto g 5G (2023)</option><option>Other</option>
+      </select></label>
+      <label>Distance<select name="distance" required><option value="1">1 m</option><option value="3">3 m</option></select></label>
+      <label>Environment<select name="environment"><option value="quiet">Quiet</option><option value="speech">Ordinary speech</option></select></label>
+      <label>Planned start (s)<input name="offset" type="number" required min="-5" max="30" step="0.1" value="-1"></label>
+    </div>
+    <p class="hint">Use −1 to begin a second before playback. Positive values mean starting after the ad begins.</p>
+    <details id="conditions" open>
+      <summary>Devices &amp; room</summary>
+      <div class="grid">
+        <label>Android or OS version<input name="os" required maxlength="80" placeholder="From Settings"></label>
+        <label>Browser &amp; version<input name="browser" required maxlength="90" placeholder="Check About"></label>
+        <label>Playback device<input name="speaker" required maxlength="80" placeholder="Model and player"></label>
+        <label>Volume setting<input name="volume" required maxlength="40" placeholder="Steps / total"></label>
+        <label>Room &amp; background<input name="room" required maxlength="110" placeholder="Size, surfaces, source"></label>
+        <label>Orientation<input name="orientation" required maxlength="90" placeholder="Height, facing, supports"></label>
+        <label>Tested commit<input name="commit" pattern="[a-fA-F0-9]{7,40}" required maxlength="40" placeholder="Git revision"></label>
+        <label>Source / notes<input name="notes" maxlength="130" placeholder="No personal details"></label>
+      </div>
+    </details>
+  </fieldset>
+  <section aria-label="Capture controls" id="capture">
+    <h2 id="status" role="status">Ready for a fresh capture</h2>
+    <p id="result">Allow microphone access when prompted. Keep this screen open for up to 35 seconds.</p>
+    <div id="progress" hidden><progress max="35" value="0"></progress><span id="seconds"></span></div>
+    <button type="submit" id="start">Start capture</button>
+    <button type="button" id="stop" hidden>Stop capture</button>
+  </section>
+</form>
+<section>
+  <h2 id="count">Local records</h2>
+  <p id="storage">Stored on this device for 30 days. Export after each block, then erase. No audio is saved.</p>
+  <div class="grid"><button id="export">Export JSON</button><button id="clear">Erase logs</button></div>
+  <ol id="latest" reversed></ol>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,1 @@
+anonymous_pair_id,commit,device_os,browser_version,entry_route,permission_result,entry_steps,permission_prompts,t_open_s,t_listen_s,t_permission_s,t_detected_s,t_claim_s,t_presented_s,t_merchant_result_s,retries,recovery,abandoned_at,merchant_outcome,assistance,observed_friction
