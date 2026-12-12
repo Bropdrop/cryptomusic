@@ -1,0 +1,101 @@
+{
+  "category": "Development repetitions of headless Chromium virtual inputs, no physical or pilot activity",
+  "command": "node pilot/receiver-tests/browser.mjs",
+  "browser": "Chromium 156.0.8078.79",
+  "node": "v24.22.3",
+  "scope": "Software check from 5e35a44 onwards. A WAV enters the fake microphone then a separate zero-gain oscillator feeds MediaStreamDestination. Earlier development runs omitted the silence check. These five pre-release attempts used the prior creatives. See receiver-browser.json for the revised masters.",
+  "limitation": "Concurrent rendering on the same test host coincided with two interruptions. The first had no diagnostic subtype. The second tripped the 36-second watchdog before 35 seconds of samples arrived. Never score a stalled or interrupted capture as a completed negative window.",
+  "pre_diagnostic_silence": [
+    {
+      "commit": "5e35a44189b723c218c52568ae8b79e71802080d",
+      "code": "no_offer",
+      "elapsedMs": 35088,
+      "audioSeconds": 35,
+      "candidates": 0,
+      "track": "ended"
+    },
+    {
+      "commit": "40920dd509b08205a638dd5780b10986aec03335",
+      "code": "no_offer",
+      "elapsedMs": 35035,
+      "audioSeconds": 35,
+      "candidates": 0,
+      "track": "ended"
+    },
+    {
+      "commit": "7f46f1513d7f0ebedbaf6832986c7b6b79532c04",
+      "code": "audio_error",
+      "elapsedMs": null,
+      "audioSeconds": null,
+      "candidates": null,
+      "track": null,
+      "failure": "browser.mjs:142:10 AssertionError ERR_ASSERTION strictEqual expected no_offer actual audio_error. The assertion interrupted the run before it exported timings and track state."
+    }
+  ],
+  "initial_wav": "side-b-15.wav",
+  "wav_sha256": "36cbfec4280f4ce6568e9412e6eb67e22d4d7616c64950edc0a7b503844d3bea",
+  "pre_diagnostic_wav": {
+    "attempts": 3,
+    "displayed": 3
+  },
+  "instrumented_busy_host": {
+    "commit": "4f4cfa3f88dd5fc5074dd85139ca15a972d30f7f",
+    "timestamp": "2026-12-12T15:07:57.177Z",
+    "stage": "fake microphone WAV",
+    "outcome": "audio_error",
+    "detail": "clock_stalled",
+    "audioSeconds": 29.72154195011338,
+    "elapsedMs": 36027,
+    "permissionAndSetupMs": 395,
+    "sampleRate": 44100,
+    "candidates": [],
+    "id": null,
+    "shown": null,
+    "silence_attempted": false,
+    "failure": "browser.mjs:97:10 expected displayed actual audio_error",
+    "conditions": "Concurrent rendering and verification jobs. 4 CPU cgroup quota. From 15:08:04 to 15:08:42 UTC the cgroup CPU throttled-period count rose from 1153 to 1520. This overlaps the failure but does not identify its sole cause."
+  },
+  "practice_metadata": "Earlier practice forms kept their default 30 s MP3 stimulus label although Chromium received the 15 s WAV. No practice data entered field evidence. The test now selects and verifies the WAV digest explicitly.",
+  "instrumented_rerun": {
+    "commit": "fad0c27df6dc5a887c636a283d9a73564ae91d88",
+    "virtualMicrophone": {
+      "stimulus": "side-b-15.wav",
+      "elapsedMs": 14636,
+      "audioSeconds": 14.489251700680272,
+      "candidates": [
+        {
+          "startSec": 1.83,
+          "endSec": 14.404850299401199,
+          "speed": 1.002,
+          "id": "53B10C0FFEE1",
+          "corrected": 0,
+          "reason": null
+        }
+      ],
+      "toDisplayMs": 14652,
+      "input": {
+        "sampleRate": 44100,
+        "settings": {
+          "autoGainControl": false,
+          "echoCancellation": false,
+          "noiseSuppression": false,
+          "channelCount": 2,
+          "sampleRate": 44100
+        }
+      }
+    },
+    "virtualSilence": {
+      "code": "no_offer",
+      "elapsedMs": 35248,
+      "audioSeconds": 35,
+      "candidates": 0,
+      "ended": "ended"
+    }
+  },
+  "counts": {
+    "attempted_wav": 5,
+    "displayed": 4,
+    "attempted_silence": 4,
+    "silent_windows_completed": 3
+  }
+}

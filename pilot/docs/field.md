@@ -6,6 +6,8 @@
 
 Follow the [trusted HTTPS setup](ops.md#https-for-authorized-android-field-tests) for both authorized Android test phones. Open the same site in current Chrome on both devices. Check the certificate before granting permission. Keep demo roles on a private test network. Record `git rev-parse HEAD` and use a clean checkout. Remove any temporary test CA after the session.
 
+For the [printable demo cards](../brand/README.md), in the same private LAN shell that has `LAN_IP` and `CM_HOME`, set `CM_ORIGIN="https://$LAN_IP:3443"` as a shell variable for the print command. Leave it unexported so that the demo server retains its original configuration.
+
 The ordinary listener is at `/listen`. For the technical test use **/field** on both phones. This page looks up a decoded ID without logging a campaign impression, claim or sale. It can show a registered offer even if claims are paused.
 
 1. On the speaker, open **Play a stimulus** and select the exact file. Use the built-in phone speaker. Disable Bluetooth, EQ, spatial effects and notification sounds. Record any processing that cannot be disabled. Check that the media loads. Replay from zero each time.
@@ -68,3 +70,5 @@ node pilot/receiver-tests/browser.mjs
 ```
 
 The [PCM check](../results/receiver-decoder.json) uses an alternate ID, a corrupt CRC, four symbol substitutions, independent playback rates and split buffers. The [browser check](../results/receiver-browser.json) separates local file reads from virtual microphone playback, field lookup, export, cancellation and timeout. It observes no physical speaker-to-microphone path.
+
+The [development log](../results/receiver-development.json) preserves interrupted virtual-input attempts on earlier masters. Across five development checks, four WAV captures displayed the offer. Three of four subsequent silence checks reached the full window. Two interruptions occurred while the host was also rendering media. One reported a stalled audio clock after 29.72 s of samples in 36.03 s of wall time. The other predates detailed error reporting. The app stops on a 36-second safety timer if the audio clock fails to deliver 35 seconds of samples. Keep real-time checks separate from heavy rendering and report incomplete windows. These reruns exercise software under changing host load and cannot estimate device reliability.

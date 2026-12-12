@@ -1,0 +1,33 @@
+{
+  "command": "node pilot/receiver-tests/decoder.mjs",
+  "node": "v24.22.3",
+  "category": "software, synthetic PCM only",
+  "corruptThenValid": [
+    {
+      "startSec": 0.41,
+      "endSec": 13.267142857142858,
+      "speed": 0.98,
+      "id": null,
+      "corrected": 0,
+      "reason": "crc"
+    },
+    {
+      "startSec": 15.41,
+      "endSec": 27.762941176470587,
+      "speed": 1.02,
+      "id": "ABCDEF123456",
+      "corrected": 4,
+      "reason": null
+    }
+  ],
+  "checks": [
+    "short_body",
+    "crc",
+    "profile",
+    "four_substitutions",
+    "alternate_id",
+    "batch_equals_chunked",
+    "truncated",
+    "silence"
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "category": "software only, headless browser and injected signal, no physical captures",
+  "commit": "c5d57978cfa824c199f7cee66a49c30b35820c7d",
+  "command": "node pilot/receiver-tests/browser.mjs",
+  "browser": "156.0.8078.79",
+  "node": "v24.22.3",
+  "viewport": [
+    360,
+    800
+  ],
+  "sha256": {
+    "pilot/static/receiver.js": "7c6ece01f91a7f08c402d55beb70284eb1dd6a2e76ed033811f3a92a312b5a44",
+    "pilot/static/decoder.mjs": "77f94cdc5b1c1234dd4bd413b1754bc50bec60564009bd81aa80c1a0962d845c",
+    "pilot/static/decoder-worklet.js": "f4c2859b610182e2ac75b025ccbd3d7d68767c70d7890b9491005587e12f318a",
+    "pilot/static/field.js": "adfc66a1b2a8d6ac2ab6081d9cdbd4eab9e628423d5063a7b89e51378550e3ae",
+    "pilot/static/field.html": "b625d53016040a0b27051bf77acfcab266f1b27aabb26fe04e11395838af737a",
+    "pilot/static/field.css": "568423cc8d2923aa390b895dd7d1f87798b32d0a3bb620b0ac2b70c433b282c4",
+    "pilot/audio/side-b-15.wav": "cf0fd449bb0739c2d67668d2018bbc54bc3ddf569cf55347f097e4cb71e0d1b4",
+    "pilot/audio/side-b-15.mp3": "36d530d96b70d5d910ef488cf9d1f788e230750f88a4b790a84b4631d1280c45",
+    "pilot/audio/side-b-30.wav": "8863308be6f93af0cdb32ce8a6553b1bc44fe6afbc7e3b7c797bfd70fc41b2a3",
+    "pilot/audio/side-b-30.mp3": "64dcec4a2bfedee087f1b38a8b3372d2bbaf670d0f909bcd3d21e2c7bcfdfab4"
+  },
+  "files": [
+    {
+      "file": "side-b-15.wav",
+      "startSec": 1.79,
+      "endSec": 14.402612612612613,
+      "speed": 0.999,
+      "id": "53B10C0FFEE1",
+      "corrected": 0,
+      "reason": null,
+      "candidates": 1,
+      "elapsedMs": 254,
+      "audioSeconds": 15
+    },
+    {
+      "file": "side-b-15.mp3",
+      "startSec": 1.79,
+      "endSec": 14.402612612612613,
+      "speed": 0.999,
+      "id": "53B10C0FFEE1",
+      "corrected": 0,
+      "reason": null,
+      "candidates": 1,
+      "elapsedMs": 206,
+      "audioSeconds": 15
+    },
+    {
+      "file": "side-b-30.wav",
+      "startSec": 1.79,
+      "endSec": 14.402612612612613,
+      "speed": 0.999,
+      "id": "53B10C0FFEE1",
+      "corrected": 0,
+      "reason": null,
+      "candidates": 1,
+      "elapsedMs": 397,
+      "audioSeconds": 30
+    },
+    {
+      "file": "side-b-30.mp3",
+      "startSec": 1.79,
+      "endSec": 14.402612612612613,
+      "speed": 0.999,
+      "id": "53B10C0FFEE1",
+      "corrected": 0,
+      "reason": null,
+      "candidates": 1,
+      "elapsedMs": 448,
+      "audioSeconds": 30
+    }
+  ],
+  "localFileUI": "decoded, no API request or field record",
+  "virtualMicrophone": {
+    "stimulus": "side-b-15.wav",
+    "elapsedMs": 14862,
+    "audioSeconds": 14.489251700680272,
+    "candidates": [
+      {
+        "startSec": 1.81,
+        "endSec": 14.372313060817547,
+        "speed": 1.0030000000000001,
+        "id": "53B10C0FFEE1",
+        "corrected": 0,
+        "reason": null
+      }
+    ],
+    "toDisplayMs": 14888,
+    "input": {
+      "sampleRate": 44100,
+      "settings": {
+        "autoGainControl": false,
+        "echoCancellation": false,
+        "noiseSuppression": false,
+        "channelCount": 2,
+        "sampleRate": 44100
+      }
+    }
+  },
+  "cancellation": {
+    "errors": [
+      "stopped",
+      "background",
+      "denied",
+      "unsupported"
+    ],
+    "tracks": [
+      "ended",
+      "ended",
+      "ended"
+    ]
+  },
+  "virtualSilence": {
+    "code": "no_offer",
+    "elapsedMs": 35218,
+    "audioSeconds": 35,
+    "candidates": 0,
+    "ended": "ended"
+  }
+}
