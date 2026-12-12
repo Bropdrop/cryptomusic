@@ -10,10 +10,11 @@ from urllib.parse import urlsplit
 from flask import Flask, Response, abort, g, make_response, request, send_from_directory, session
 from werkzeug.exceptions import HTTPException
 
-from .ledger import Ledger, REASONS, SOURCES, STAGES, fail, success, valid_key
+from .ledger import Ledger, REASONS, SOURCES, STAGES, fail, success, unavailable, valid_id, valid_key
 from .manage import (CAMPAIGN_ID, HERE, MODE, ORIGIN, cleanup, connect, digest, iso, parse,
                      settings, utc)
 from .reporting import dashboard, report_csv
+from .studio import studio
 
 config = settings()
 network_limit = max(1, int(os.getenv("CM_NETWORK_LIMIT", "120")))
@@ -98,6 +99,10 @@ def operator(book):
     return result["role"] if result else None
 
 
+app.config.update(CM_OPERATOR=operator, CM_ORIGIN=ORIGIN)
+app.register_blueprint(studio)
+
+
 def login(book, data, logout=False):
     current = digest(request.cookies.get("cm_staff", ""))
     if logout:
@@ -118,7 +123,7 @@ def login(book, data, logout=False):
     staff = secrets.token_urlsafe(32)
     book.db.execute("INSERT INTO access VALUES (?,?,'staff',?)",
                     (digest(staff), role, iso(book.now + timedelta(minutes=30))))
-    book.audit(role, "login", "Staff session")
+    book.db.execute("INSERT INTO audit VALUES (?,?,?,?,NULL)", (book.at, role, "login", "Staff session"))
     response = make_response(*success(role=role))
     response.set_cookie("cm_staff", staff, max_age=1800, httponly=True,
                         secure=MODE == "deploy", samesite="Strict")
@@ -147,37 +152,71 @@ def network_key():
 
 
 def dispatch(route, data, book):
+    # Authenticate before looking up a merchant-submitted coupon or returning a report.
+    till = route in ("validate", "redeem")
+    manager = route in ("dashboard", "config", "export.csv", "export.json")
+    if till or manager:
+        role = operator(book)
+        if not role:
+            return fail("unauthorized", 401)
+        if till and role != "merchant":
+            return fail("wrong_merchant", 403)
+        if manager and role != "manager":
+            return fail("unauthorized", 403)
+
+    if route.startswith("field/"):
+        cid = route[6:]
+    elif route in ("wallet", "session", "dashboard", "export.csv", "export.json"):
+        cid = request.args.get("id", CAMPAIGN_ID)
+    elif till or route == "cancel":
+        code = data.get("code")
+        if not isinstance(code, str):
+            return fail()
+        row = book.db.execute("SELECT id,sid FROM coupons WHERE code=?", (code,)).fetchone()
+        if row is None or (route == "cancel" and row["sid"] != book.sid):
+            return unavailable("unknown_coupon")
+        cid = row["id"]
+        if data.get("id", cid) != cid:
+            return fail("campaign_mismatch", 409)
+    elif route in ("claim", "resolve", "event", "config"):
+        cid = data.get("id", CAMPAIGN_ID)
+    else:
+        cid = CAMPAIGN_ID
+    if not valid_id(cid):
+        return fail()
+    if not book.db.execute("SELECT 1 FROM published WHERE id=?", (cid,)).fetchone():
+        return fail("unknown_campaign", 404, "unavailable")
+    book = Ledger(book.db, book.now, book.sid, cid)
     if route in ("resolve", "event"):
         if not book.limit("events:" + book.sid, 60) or not book.limit("reports:" + network_key(), 1200):
             return fail("rate_limited", 429, "temporary_error")
     if route == "login" and not book.limit("login:" + network_key(), 120):
         return fail("rate_limited", 429, "temporary_error")
     if route.startswith("field/"):
-        if route[6:] != CAMPAIGN_ID:
-            return fail("unknown_campaign", 404, "unavailable")
         return success(campaign=book.offer())
     if route in ("login", "logout"):
         return login(book, data, route == "logout")
     if route in ("session", "claim", "cancel"):
         marker = digest("wallet/" + book.sid)[:24]
         if route == "session":
-            return success(demo=MODE != "deploy", role=operator(book), coupon=book.latest(), marker=marker)
+            campaigns, coupons = [], []
+            for row in book.db.execute("SELECT id FROM campaign WHERE id IN published ORDER BY rowid"):
+                selected = Ledger(book.db, book.now, book.sid, row["id"])
+                campaigns.append(selected.offer())
+                latest = selected.latest()
+                if latest:
+                    coupons.append(latest)
+            return success(demo=MODE != "deploy", role=operator(book), coupon=book.latest(),
+                           campaigns=campaigns, coupons=coupons, marker=marker)
         if data.get("marker", marker) != marker:
             return fail("session_changed", 409)
     if route == "wallet":
         return success(coupon=book.latest())
-    if route in ("validate", "redeem", "dashboard", "config", "export.csv", "export.json"):
-        role = operator(book)
-        if not role:
-            return fail("unauthorized", 401)
-        if route in ("validate", "redeem"):
-            if role != "merchant":
-                return fail("wrong_merchant", 403)
-            if route == "validate":
-                return book.coupon_action(route, data)
-            return book.operate(role, route, data, lambda: book.coupon_action(route, data))
-        if role != "manager":
-            return fail("unauthorized", 403)
+    if till:
+        if route == "validate":
+            return book.coupon_action(route, data)
+        return book.operate(role, route, data, lambda: book.coupon_action(route, data))
+    if manager:
         if route == "config":
             return book.operate(role, route, data, lambda: book.configure(data))
         report = dashboard(book)
@@ -185,7 +224,7 @@ def dispatch(route, data, book):
             return success(**report)
         response = (Response(report_csv(report), mimetype="text/csv")
                     if route.endswith(".csv") else make_response(report))
-        response.headers["Content-Disposition"] = f'attachment; filename="side-b-{MODE}-{route}"'
+        response.headers["Content-Disposition"] = f'attachment; filename="{cid}-{MODE}-{route}"'
         return response
     if "source" in data and (not isinstance(data["source"], str) or data["source"] not in SOURCES):
         return fail()

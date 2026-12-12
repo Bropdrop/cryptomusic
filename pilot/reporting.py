@@ -21,7 +21,7 @@ def dashboard(book):
     sources = defaultdict(Counter)
     timings = defaultdict(list)
     cutoff = iso(book.now - timedelta(days=retention_days()))
-    for row in book.db.execute("SELECT * FROM events WHERE at>=? AND at<=?", (cutoff, book.at)):
+    for row in book.db.execute("SELECT * FROM events WHERE id=? AND at>=? AND at<=?", (book.id, cutoff, book.at)):
         event = row["event"]
         if event == "error":
             errors[row["reason"]] += 1
@@ -44,7 +44,7 @@ def dashboard(book):
         converted = len(cohorts[event] & cohorts[base])
         conversions[event] = dict(base=base, denominator=denominator, converted=converted,
                                   ratio=converted / denominator if denominator else None)
-    audit = [dict(row) for row in book.db.execute("SELECT * FROM audit ORDER BY rowid DESC LIMIT 50")]
+    audit = [dict(row) for row in book.db.execute("SELECT * FROM audit WHERE id=? ORDER BY rowid DESC LIMIT 50", (book.id,))]
     return dict(campaign=book.campaign(), mode=MODE, from_at=cutoff, to_at=book.at, counts=counts,
                 totals=totals, origins=STAGES, conversions=conversions, latencies=latencies,
                 errors=errors, sources=sources, audit=audit)
