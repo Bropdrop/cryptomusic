@@ -8,7 +8,7 @@
   "scripts": {
     "start": "node server.mjs",
     "lab": "node server.mjs --lab",
-    "test": "node --test tests/*.test.*"
+    "test": "node --test tests/*.test.* lab/*.test.mjs"
   },
   "dependencies": {
     "esbuild": "0.28.2",
