@@ -2,6 +2,12 @@
 
 The [run record](../studio-results/service.json) links the tested commit, inputs, tool versions, outcomes and worker observations. All activity uses isolated fictional data. No business account, phone microphone, public platform or real purchase took part.
 
+## Recorded run on 12 December 2026
+
+At commit `b9efea9c5ff9657cc78f39472d9906596146828e`, all 12 top-level tests passed with zero skips. One of these tests ran the 19 unchanged PILOT-001 service checks, all of which passed. All 31 recorded input digests matched the tested revision. Both packaged audio files yielded only the new Luna Cinema campaign ID. The stock-limited campaign accepted 4 of 16 claims and the budget-limited campaign accepted 2 of 16. Each contested code produced exactly one receipt and 15 already-used replies.
+
+The development record includes a failed restart check from an earlier six-test subset. A concurrent source edit introduced an SQL view dependency after fixture initialization. The affected case passed when the app and schema matched. The final run used a fresh version 2 database for each Studio case.
+
 ## Reproduce
 
 Run from the repository root on Linux with Python 3.12, Node 24, FFmpeg and FFprobe. Install the Studio dependencies even if the previous pilot is already installed. The test uses temporary databases and fresh generated credentials. Four Gunicorn processes bind only to an ephemeral loopback port. No running workspace is needed.

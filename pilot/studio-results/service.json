@@ -1,0 +1,322 @@
+{
+  "evidence_class": "local software tests on fictional data",
+  "timestamp": "2026-12-12T15:34:04.708Z",
+  "command": ".venv/bin/python -m pilot.tests.test_studio",
+  "commit": "b9efea9c5ff9657cc78f39472d9906596146828e",
+  "sha256": {
+    "pilot/app.py": "1374ca2f7a62b1ac424bfeae8a134e2a1e1f28c309401888481175ac057f786f",
+    "pilot/dev_https.py": "409d7f19befedf758f85482f938a1d590987c149129334233794877fc681218d",
+    "pilot/examples/till.py": "37d35bcc683e579412322e3372c047396b87b647cf0ad1bf2ae80966cd7ccca2",
+    "pilot/ledger.py": "a379174361abd94cd83939cfbab1c425ae60f85c0504a5567758d2fc8b9700d6",
+    "pilot/manage.py": "28afc247f88992eb1230b5e4733032769e0ff8c24803e898b11553197dcb8671",
+    "pilot/migrations/001.sql": "00cbbd153c5d5a7e4667d2f78d893b611de022d50f29604a5d7f230655f0b35c",
+    "pilot/migrations/002.sql": "c96221dda6a916e6e8f37c17b8e762404f5c8f83ce33cbcc15e71dd208aae370",
+    "pilot/migrations/003-studio.sql": "dc4d018d67ee8ea5a523d506166ba1228e3a02feba482a04b08ed9ea908c3fb3",
+    "pilot/reporting.py": "692216e5d748272b6e6a673d89ba28f4d7c414c83dcdadce5ed34898ed39a0a2",
+    "pilot/requirements.lock": "85e308d1237a5d8c6f50599161b1232c16d2e8575dd2d6f6ae02bf8b74ff30d3",
+    "pilot/studio.py": "d59b3248a744822c50d20f69a99eef759fce02e86575b9971edb9a8ed43b58e9",
+    "pilot/studio_audio.py": "2e3c828f2cb66abb2d9d3963d46cf4b6b15c224fe6d094d3f316eb96ef30674e",
+    "pilot/tests/load.py": "1670e0bdf2571f290a9ec3bce394280bf07b9a2713ca26b0b16cbcf32ab09c4c",
+    "pilot/tests/load_demo.py": "959971a20061d3ebb66cf06aa7c2983c79a50b74b42a9d329ab2d9c61b3ed47d",
+    "pilot/tests/studio_legacy.py": "bd16236fd807e50e1498a24ab4eccdc35c43428de469ca552b57fdcdd9f7f08e",
+    "pilot/tests/support.py": "334856b291b0d6bd8e5f8351ca59f95e4b2bf5e4919536ea8cec18164be50823",
+    "pilot/tests/test_service.py": "c2a3cba75a3cc2052a3820ee11565aff3c5dd388dbe9877f7c9f5032bd1ac489",
+    "pilot/tests/test_studio.py": "4a8855581586cf9db7b24598f9a469e34a2ebababf3108e08954a0085eee5b4e",
+    "pilot/audio/measure.mjs": "0b8dfd5489abe8b71f0663dec243246f1930725b0e4086a93094594bf1b61a47",
+    "pilot/audio/transport.py": "d244b5143615512ad0df0dbdc51c74ec629a0646afdb07db4cbef0a4580541b5",
+    "pilot/static/decoder.mjs": "77f94cdc5b1c1234dd4bd413b1754bc50bec60564009bd81aa80c1a0962d845c",
+    "adaptive.py": "8d15520caeb0d35d4c2c92ca3179b4da0c8b6e7f876c0c0167640be226fe1f44",
+    "codec_v2.py": "71ea318372c8928bcd31a6b01b5c9db0ef0efb209608e3e7545e4eed9d88c41f",
+    "wolfsonic.py": "5cb7f57594e96eac067ff0e165dcf9762014d65859db23a96a2ecf53d368212b",
+    "pilot/audio/side-b-15.wav": "cf0fd449bb0739c2d67668d2018bbc54bc3ddf569cf55347f097e4cb71e0d1b4",
+    "pilot/audio/side-b-15.mp3": "36d530d96b70d5d910ef488cf9d1f788e230750f88a4b790a84b4631d1280c45",
+    "pilot/studio_assets/voices/invite.wav": "aad2eb0f9ac083ff842ca55c6288cdba23e66755684dfdb4da02093c4b3964ad",
+    "pilot/studio_assets/voices/terms.wav": "8ff8683b7b9b283739ba01c79701aa2787df13a280f2cbf6a453ec4b65476234",
+    "pilot/studio-film/sample/luna.wav": "b33fcef6062c29687f4e688c374403d65ea3007f5beaf77b5b95a25d19259367",
+    "pilot/studio-film/sample/luna.png": "250da3f84e8eb015255b7b6e3f3783af794832567dceaf7acd73d53eca83e2a6",
+    "pilot/studio-film/sample/popcorn.png": "10ec966bf1572e0419c94c3da7b8c4723812bfdc88676649643f18cf21bc30cb"
+  },
+  "config": {
+    "CM_MODE": "test",
+    "CM_NETWORK_LIMIT": 1000,
+    "gunicorn_workers": 4,
+    "db": "isolated local SQLite",
+    "client": "Python http.client over loopback HTTP",
+    "OPENBLAS_NUM_THREADS": 1
+  },
+  "host": {
+    "kernel": "6.18.64",
+    "machine": "x86_64",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "visible_cores": 5,
+    "cpu.max": "400000 100000",
+    "memory.max": "17179869184",
+    "python": "3.12.14",
+    "sqlite": "3.53.1",
+    "flask": "3.1.2",
+    "gunicorn": "23.0.0",
+    "node": "v24.22.3",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "development_attempts": [
+    {
+      "source": "uncommitted schema and server under concurrent edits",
+      "scope": "initial six-case development subset",
+      "passed": 5,
+      "failed": 1,
+      "failure": "Worker restart loaded a newer app requiring the published view while the fixture still used an interim schema without that view. Session returned 503.",
+      "follow_up": "Fresh database with consistent migrations passed the targeted rerun."
+    }
+  ],
+  "total": 12,
+  "errors": 0,
+  "failures": 0,
+  "skipped": {},
+  "observations": {
+    "rejected_uploads": {
+      "rights_missing": "Confirm that you have permission to use these files.",
+      "invalid_audio": "Use a playable PCM WAV or MP3 file with one or two channels.",
+      "conflicting_id": "The recording needs one clear offer. Remove other coupon music and try again."
+    },
+    "local_distribution_controls": [
+      {
+        "channel": "Local wrong campaign control",
+        "passed": false,
+        "decoded_id": "53B10C0FFEE1",
+        "sha256": "36d530d96b70d5d910ef488cf9d1f788e230750f88a4b790a84b4631d1280c45"
+      },
+      {
+        "channel": "Local MP3 transcode",
+        "passed": true,
+        "decoded_id": "6E56D1583CED",
+        "sha256": "8fc9e1e0c74d558aa70981aaa96b6a4ebb084ca427b1decde69adc4e9ed61e11"
+      }
+    ],
+    "claim_races": {
+      "25C5F0B13C89": {
+        "workers": {
+          "29685": 4,
+          "29683": 6,
+          "29686": 5,
+          "29684": 1
+        },
+        "outcomes": {
+          "unavailable": 14,
+          "success": 2
+        }
+      },
+      "EBE5A528C0B7": {
+        "workers": {
+          "29685": 4,
+          "29686": 5,
+          "29683": 7
+        },
+        "outcomes": {
+          "unavailable": 12,
+          "success": 4
+        }
+      }
+    },
+    "redemption_races": {
+      "25C5F0B13C89": {
+        "workers": {
+          "29686": 14,
+          "29684": 1,
+          "29683": 1
+        },
+        "outcomes": {
+          "already_used": 15,
+          "success": 1
+        }
+      },
+      "EBE5A528C0B7": {
+        "workers": {
+          "29686": 8,
+          "29684": 7,
+          "29685": 1
+        },
+        "outcomes": {
+          "already_used": 15,
+          "success": 1
+        }
+      }
+    },
+    "committed_receipts": {
+      "25C5F0B13C89": 1,
+      "EBE5A528C0B7": 1
+    },
+    "sources": {
+      "audio": {
+        "campaign_resolved": 1,
+        "claim_requested": 1,
+        "coupon_issued": 1,
+        "coupon_redeemed": 1,
+        "offer_displayed": 1
+      },
+      "link": {
+        "campaign_resolved": 1,
+        "claim_requested": 1,
+        "coupon_issued": 1,
+        "coupon_redeemed": 1,
+        "offer_displayed": 1
+      },
+      "manual": {
+        "campaign_resolved": 1,
+        "claim_requested": 1,
+        "coupon_issued": 1,
+        "coupon_redeemed": 1,
+        "offer_displayed": 1
+      },
+      "qr": {
+        "campaign_resolved": 1,
+        "claim_requested": 1,
+        "coupon_issued": 1,
+        "coupon_redeemed": 1,
+        "offer_displayed": 1
+      }
+    },
+    "package": {
+      "campaign": "E8C779FE5623",
+      "input_sha256": "b33fcef6062c29687f4e688c374403d65ea3007f5beaf77b5b95a25d19259367",
+      "verified_entries": [
+        "ad.mp3",
+        "ad.wav",
+        "art.png",
+        "instructions.txt",
+        "listener-qr.png",
+        "logo.png",
+        "offer-qr.png",
+        "offer.json"
+      ],
+      "media_sha256": {
+        "ad.wav": "0d914cd6144aaed58dfe72cb2d38b4e13673cb9c0ca0bc9b2686b5b028a3ef02",
+        "ad.mp3": "47ed9a4d881f65ab0029f7fb4244a2b782ce0605baa22f3462d32c3f88b17319"
+      },
+      "decoded_ids": {
+        "ad.wav": [
+          "E8C779FE5623"
+        ],
+        "ad.mp3": [
+          "E8C779FE5623"
+        ]
+      }
+    },
+    "pilot_001_regression": {
+      "total": 19,
+      "tests": {
+        "test_backup_restore_and_idempotency": "passed",
+        "test_cancellation_ownership_budget_and_failed_retry": "passed",
+        "test_concurrent_allocation_and_budget": "passed",
+        "test_concurrent_claims_same_session": "passed",
+        "test_concurrent_consumption": "passed",
+        "test_db_constraints_and_config_lower_bounds": "passed",
+        "test_deploy_mode_isolation": "passed",
+        "test_input_and_role_boundaries": "passed",
+        "test_lost_response_same_key_after_restart": "passed",
+        "test_observation_deduplication_and_exports": "passed",
+        "test_pause_resume_revoke_and_audit": "passed",
+        "test_pending_claim_cannot_move_to_replacement_session": "passed",
+        "test_retention_preserves_obligations_then_closes_campaign": "passed",
+        "test_retry_repeated_capture_and_frozen_terms": "passed",
+        "test_scheduling_and_earlier_campaign_end": "passed",
+        "test_session_rate_limit": "passed",
+        "test_shared_network_limit_and_recorded_result": "passed",
+        "test_till_adapter": "passed",
+        "test_timing_and_release_at_exact_boundary": "passed"
+      },
+      "failures": 0,
+      "errors": 0,
+      "observations": {
+        "stock_cap": {
+          "requests_per_worker": {
+            "30404": 9,
+            "30406": 1,
+            "30405": 8,
+            "30407": 6
+          },
+          "outcomes": {
+            "unavailable": 20,
+            "success": 4
+          }
+        },
+        "budget_cap": {
+          "requests_per_worker": {
+            "30404": 12,
+            "30407": 6,
+            "30405": 5,
+            "30406": 1
+          },
+          "outcomes": {
+            "unavailable": 21,
+            "success": 3
+          }
+        },
+        "one_session": {
+          "requests_per_worker": {
+            "30463": 3,
+            "30464": 3,
+            "30465": 1,
+            "30462": 1
+          },
+          "outcomes": {
+            "success": 8
+          }
+        },
+        "one_coupon": {
+          "requests_per_worker": {
+            "30480": 15,
+            "30482": 7,
+            "30481": 1,
+            "30483": 1
+          },
+          "outcomes": {
+            "already_used": 23,
+            "success": 1
+          },
+          "committed_redemptions": 1
+        },
+        "lost_response": {
+          "client": "injected timeout on first reply byte",
+          "adapter_pending": true,
+          "confirmed_before_restart": "redeemed",
+          "same_key_after_restart": "success",
+          "final_redeemed": 1
+        },
+        "till": {
+          "preview": "success",
+          "without_coffee": "not_eligible",
+          "payment": "success",
+          "different_order": "already_used",
+          "past_expiry": "expired",
+          "revoked": "unavailable",
+          "connection_down": "temporary_error"
+        }
+      }
+    },
+    "migration": {
+      "original_commit": "69359172f5fc4e47b62661a0e9f0e79bff8d0418",
+      "migrate_invocations": 2,
+      "v1_snapshots": 1,
+      "active_holds_preserved": 1,
+      "committed_receipts_preserved": 1,
+      "config_unchanged": true,
+      "receipt_replayed": true,
+      "post_migration_redeemed": 2
+    }
+  },
+  "tests": {
+    "test_draft_access_and_failed_uploads": "passed",
+    "test_frozen_terms_pause_release_and_revocation": "passed",
+    "test_local_distribution_pass_and_wrong_campaign_rejection": "passed",
+    "test_parallel_campaign_caps_and_redemption": "passed",
+    "test_retention_is_scoped_to_ended_campaign": "passed",
+    "test_revision_gates_trials_and_replacement_upload": "passed",
+    "test_same_session_cross_campaign_retries_and_attestation": "passed",
+    "test_scoped_events_reports_and_exports": "passed",
+    "test_uploaded_ad_release_package_and_recovery": "passed",
+    "test_deployment_disables_studio": "passed",
+    "test_isolated_pilot_001_regression": "passed",
+    "test_pilot_001_migration": "passed"
+  },
+  "limits": "Fictional local transactions. One simulated virtual API control and a local FFmpeg transcode. No physical speaker, customer, live channel or actual purchase evidence."
+}
