@@ -186,6 +186,8 @@ function send(value=''){
   click('scan',async()=>{
     if(!$('#camera').hidden){stop();return}
     const current=epoch,video=$('#camera')
+    $('#destination').value=''
+    $('main [role=alert]').hidden=true
     video.hidden=false
     $('#scan').textContent='Stop camera'
     try{

@@ -16,9 +16,9 @@ for(const [name, src] of Object.entries({
   '/pay/brand.svg':'src/brand.svg','/pay/look.css':'src/look.css',
   '/pay/dm.woff2':'../pilot/static/vendor/dm-sans.woff2',
   '/pay/display.woff2':'../pilot/static/vendor/bricolage-grotesque.woff2',
-  '/input-worklet.js':'src/input-worklet.js',
+  '/pay/input-worklet.js':'src/input-worklet.js',
 })) bytes.set(name,await read(src))
-for(const [out,src] of [['/pay/main.js','main'],['/listen-worker.js','listen-worker']]){
+for(const [out,src] of [['/pay/main.js','main'],['/pay/listen-worker.js','listen-worker']]){
   const result=await build({entryPoints:[fileURLToPath(new URL('./src/'+src+'.js',import.meta.url))],
     write:false,bundle:true,format:'esm',minify:true,target:'es2022',platform:'browser'})
   bytes.set(out,result.outputFiles[0].contents)

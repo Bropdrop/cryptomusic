@@ -86,7 +86,7 @@ async function audioContext(task) {
 
 function decoder(task, receive) {
   if (!window.Worker) throw issue('unsupported')
-  const worker = new Worker('/listen-worker.js', {type:'module'})
+  const worker = new Worker('/pay/listen-worker.js', {type:'module'})
   task.clean(() => worker.terminate())
   worker.onmessageerror = worker.onerror = () => task.fail('audio_error')
   worker.onmessage = ({data}) => {
@@ -110,7 +110,7 @@ export function listen({signal, onStart, onProgress} = {}) {
     const context = await audioContext(task)
     if (task.done) return
     if (!context.audioWorklet) throw issue('unsupported')
-    await context.audioWorklet.addModule('/input-worklet.js')
+    await context.audioWorklet.addModule('/pay/input-worklet.js')
     if (task.done) return
     const stream = await streamFor(task, {audio:{
       channelCount:1, echoCancellation:false, noiseSuppression:false, autoGainControl:false
