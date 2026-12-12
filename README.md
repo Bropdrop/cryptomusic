@@ -2,6 +2,12 @@
 
 **Hear the offer. Claim your coupon.** [Run the Side B Coffee evaluation](pilot/README.md) · [Watch the walkthrough](pilot/film/Cryptomusic.mp4) · [Read the evidence](pilot/docs/evidence.md) · [Brand brief](pilot/brand/brief.pdf)
 
+## Cryptomusic Studio
+
+**Bring an ad, approve the offer and release a campaign without editing code.** [Run Studio](pilot/STUDIO.md) · [Watch the 88-second Luna Cinema pitch](pilot/studio-film/Brief.mp4) · [Read the business brief](pilot/studio-brief/Studio.pdf) · [Review the checks](pilot/STUDIO.md#what-we-verified)
+
+Studio is a private evaluation workspace. The cinema demonstration uses scripted browser sessions and digital playback. Speaker-to-phone results, third-party distribution and uncoached use remain pending.
+
 ## Research archive
 
 **Listen to Edgar Allan Poe’s 1843 cipher.** The complete cryptogram from *The Gold-Bug* becomes a two-minute piece for lead, bass, plucked notes and low chords. Each printed sign gets its own two-note figure. At 5.1 and 5.7 seconds, the two consecutive double daggers sound alike. Decoding the MP3 recovered all 203 signs, and applying Poe’s substitution reproduced the edition’s solution. [Play The Gold-Bug (MP3)](https://raw.githubusercontent.com/Bropdrop/cryptomusic/main/historic/the-gold-bug.mp3) · [Score, source and decoder](historic/README.md)

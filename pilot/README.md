@@ -2,6 +2,10 @@
 
 **Hear the offer. Claim your coupon.**
 
+**PILOT-002** · [Open the Studio guide](STUDIO.md) to create a new campaign, add your audio, check the exported files and release it. [Luna Cinema pitch](studio-film/Brief.mp4) · [Studio brief](studio-brief/Studio.pdf). Install Node 24 and FFmpeg with FFprobe and libmp3lame for audio generation. For an existing PILOT-001 database, [migrate before starting](docs/studio-ledger.md#install-or-upgrade).
+
+## Side B Coffee
+
 [Watch the walkthrough](film/Cryptomusic.mp4) · [Read the one-page brief](brand/brief.pdf) · [Listen to Flip the Cup](audio/side-b-30.mp3) · [Review the evidence](docs/evidence.md)
 
 A customer at a fictional Side B Coffee counter opens a listener, taps Listen and hears a nearby ad. The music carries a public offer reference. After reviewing the terms, the customer can claim a free oatcake with a regular or large brewed coffee at Harbour or Market. The browser gets an individual QR and code. An authorized cashier checks the coffee purchase and spends the coupon once. The manager can see the cost and stop new claims.
@@ -75,4 +79,4 @@ python pilot/audio/bearer_research.py
 
 Rebuild the original compositions with `python pilot/audio/render.py`. Local browser dependencies can be refreshed from the lock with `npm run vendor --prefix pilot`. QR encoding uses Kazuhiko Arase’s MIT-licensed qrcode-generator. The bundled DM Sans and Bricolage Grotesque fonts include their OFL licenses. The ads use original synthesis and generated voice takes with [source and permissions notes](docs/audio.md). No network service receives microphone samples. The software, tests and commercial documents share one project directory. Existing music research remains at the repository root.
 
-To verify the supplied files before running any regenerators, use `python3 pilot/verification/catalog.py`. It checks SHA-256 against the bundled catalog, including the research archive, app, masters, film and results. It cannot authenticate the source of an unsigned archive. The index names the commit immediately before the index itself. Individual reports record their own tested revisions. When maintaining the package, keep original evidence in Git and rebuild the index with `python3 pilot/verification/catalog.py --build` after committing the new inputs and measurements.
+To verify the current package before running regenerators, use `python3 pilot/verification/studio_catalog.py`. The [original results](results/manifest.json) describe PILOT-001. Check out `69359172f5fc4e47b62661a0e9f0e79bff8d0418` in a separate worktree to verify that earlier package with `python3 pilot/verification/catalog.py`. Hash checks can detect changes but do not authenticate an unsigned archive.
