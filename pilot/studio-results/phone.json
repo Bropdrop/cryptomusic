@@ -1,0 +1,148 @@
+{
+  "class": "Headless browser software tests only. Virtual microphone, no physical captures or people.",
+  "command": "node pilot/studio-phone-tests/check.mjs",
+  "started_at": "2026-12-12T15:34:07.459Z",
+  "git_head": "b9efea9c5ff9657cc78f39472d9906596146828e",
+  "sha256": {
+    "pilot/studio-phone-tests/check.mjs": "ad4c9dfb13974ec734971dc851123f7d407c1aaa4402bdc91b35382bb8986326",
+    "pilot/studio.py": "d59b3248a744822c50d20f69a99eef759fce02e86575b9971edb9a8ed43b58e9",
+    "pilot/app.py": "1374ca2f7a62b1ac424bfeae8a134e2a1e1f28c309401888481175ac057f786f",
+    "pilot/studio_audio.py": "2e3c828f2cb66abb2d9d3963d46cf4b6b15c224fe6d094d3f316eb96ef30674e",
+    "pilot/static/ui.js": "b76a03175d1e749bb2c504f4a6bcb1e1353c8c00e39d6245c1e9150aef3150ee",
+    "pilot/static/style.css": "a43675789944597b1672579f597e047024de800aa1b206bd6fca815a49220885",
+    "pilot/static/studio-phone.html": "ff641fd71e266ad5cc2682ddefca8218435478f0ed4d61014cdf7f2d659a1bea",
+    "pilot/static/studio-phone.css": "ae4f1838288ada087c167c8b4ac3df39ec3c49d83faa6d79fe6b3b93874d129d",
+    "pilot/static/studio-phone.js": "277193b7e73dfe8b1d505c1884e6b11147e04c97f0e107fcb166d546fe5a092c",
+    "pilot/static/receiver.js": "f0375abe3e5342ba56f89fb1dca89320d28960f129d34ecf1e3796dfaa1db144",
+    "pilot/static/decoder.mjs": "77f94cdc5b1c1234dd4bd413b1754bc50bec60564009bd81aa80c1a0962d845c",
+    "pilot/static/decoder-worklet.js": "f4c2859b610182e2ac75b025ccbd3d7d68767c70d7890b9491005587e12f318a",
+    "pilot/audio/side-b-15.wav": "cf0fd449bb0739c2d67668d2018bbc54bc3ddf569cf55347f097e4cb71e0d1b4",
+    "pilot/package-lock.json": "50dc697fa4016d3a6c8eead075c3bf4d61e82103dc5360641afd3ef2e185d455",
+    "pilot/requirements.lock": "85e308d1237a5d8c6f50599161b1232c16d2e8575dd2d6f6ae02bf8b74ff30d3"
+  },
+  "node": "v24.22.3",
+  "python": "Python 3.12.14",
+  "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "database": "New temporary SQLite, test mode. One local threaded WSGI service over HTTP loopback.",
+  "viewport": [
+    360,
+    780
+  ],
+  "stages": [
+    {
+      "stage": "Input",
+      "width": 360,
+      "violations": []
+    },
+    {
+      "stage": "Setup",
+      "width": 360,
+      "violations": []
+    },
+    {
+      "stage": "Before capture",
+      "width": 360,
+      "violations": []
+    },
+    {
+      "stage": "Microphone live",
+      "width": 360,
+      "violations": []
+    },
+    {
+      "stage": "Result",
+      "width": 360,
+      "violations": []
+    }
+  ],
+  "attempts": [
+    {
+      "revision": 2,
+      "mp3_sha256": "91812aa2742ecd292e029cac0832b4f8a02493bd17e4a0e730bd2e1a904e7e5f",
+      "mode": "virtual",
+      "decoded_id": "345286B81CFF",
+      "outcome": "decoded",
+      "candidates": 1,
+      "elapsed_ms": 15110,
+      "sample_rate": 44100,
+      "title": "Offer ID matched"
+    },
+    {
+      "revision": 2,
+      "mp3_sha256": "91812aa2742ecd292e029cac0832b4f8a02493bd17e4a0e730bd2e1a904e7e5f",
+      "mode": "unverified",
+      "decoded_id": "53B10C0FFEE1",
+      "outcome": "decoded",
+      "candidates": 1,
+      "elapsed_ms": 14695,
+      "sample_rate": 44100,
+      "title": "Different ID detected"
+    },
+    {
+      "revision": 2,
+      "mp3_sha256": "91812aa2742ecd292e029cac0832b4f8a02493bd17e4a0e730bd2e1a904e7e5f",
+      "mode": "virtual",
+      "decoded_id": null,
+      "outcome": "stopped",
+      "candidates": 0,
+      "elapsed_ms": 55,
+      "sample_rate": 44100,
+      "title": "You stopped the test"
+    },
+    {
+      "revision": 2,
+      "mp3_sha256": "91812aa2742ecd292e029cac0832b4f8a02493bd17e4a0e730bd2e1a904e7e5f",
+      "mode": "virtual",
+      "decoded_id": null,
+      "outcome": "background",
+      "candidates": 0,
+      "elapsed_ms": 19,
+      "sample_rate": 44100,
+      "title": "Test interrupted"
+    },
+    {
+      "revision": 2,
+      "mp3_sha256": "91812aa2742ecd292e029cac0832b4f8a02493bd17e4a0e730bd2e1a904e7e5f",
+      "mode": "virtual",
+      "decoded_id": null,
+      "outcome": "denied",
+      "candidates": 0,
+      "elapsed_ms": 0,
+      "sample_rate": null,
+      "title": "Mic access blocked"
+    },
+    {
+      "revision": 2,
+      "mp3_sha256": "91812aa2742ecd292e029cac0832b4f8a02493bd17e4a0e730bd2e1a904e7e5f",
+      "mode": "virtual",
+      "decoded_id": null,
+      "outcome": "no_offer",
+      "candidates": 0,
+      "elapsed_ms": 35134,
+      "sample_rate": 44100,
+      "title": "No offer detected"
+    }
+  ],
+  "field_measurements": 0,
+  "creative": {
+    "id": "345286B81CFF",
+    "revision": 2,
+    "mp3": "91812aa2742ecd292e029cac0832b4f8a02493bd17e4a0e730bd2e1a904e7e5f",
+    "virtual_wav": "baf06ee90870056acf33a25215aa22df59408cecc234890e2d9e3a7b607b2f1d",
+    "silence": "c2a5e0732e4d3fc7a177af17e1e3bb9225400ff48349f644be9e856103e9c501",
+    "recipe": "studio_audio.generate(id) template MP3 decoded by FFmpeg to mono PCM WAV, 44.1 kHz. ID is fresh each run."
+  },
+  "browser": "Chromium 156.0.8078.79",
+  "saved": {
+    "attempts": 6,
+    "physical_passes": 0,
+    "ledger": {
+      "events": 0,
+      "coupons": 0,
+      "redemptions": 0
+    },
+    "lost_response_after_commit": "Recovered with identical body and key. One row for two POSTs."
+  },
+  "revision_change": "Old QR rejected. New revision starts without any carried-over attempt.",
+  "limits": "Simulated pagehide, permission denial and response loss. No proof of hardware, phone OS, room performance, distribution or human completion."
+}
