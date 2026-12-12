@@ -1,0 +1,33 @@
+{
+  "scope": "Observer verification only. A pre-existing, unsolicited public third-party test transfer was read. This is not a Cryptomusic payment, a replay test or physical evidence.",
+  "observed_at": "2026-12-12T15:58:05.021Z",
+  "verifier_commit": "d7b300e42bd7cd700bbae5a0787fa1088fc50178",
+  "verifier_sha256": "3885b8ba7c6b123cbee1f8d9cd3b62c906608b07d721b5b7e372cc11998f292b",
+  "runtime": {
+    "node": "24.22.3",
+    "ethers": "6.17.0"
+  },
+  "discovery": "Read eth_getLogs for Circle USDC Transfer events via base-sepolia-rpc.publicnode.com. Select a finalized type 2 direct transfer of exactly 1000000 units.",
+  "command": "node pay/verify.mjs TX_HASH SENDER RECIPIENT",
+  "rpc": "https://sepolia.base.org",
+  "network": "Base Sepolia",
+  "chain_id": 84532,
+  "token": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+  "decimals": 6,
+  "read_only_observation": {
+    "transactions_checked": 1,
+    "exit_code": 0,
+    "status": "finalized",
+    "signature_and_hash_match": true,
+    "receipt_status": "0x1",
+    "matching_token_transfers": 1,
+    "amount_units": "1000000",
+    "sender_delta_units": "-1000000",
+    "recipient_delta_units": "1000000",
+    "sender_nonce_before_equals_tx_nonce": true,
+    "sender_nonce_after_equals_tx_nonce_plus_one": true,
+    "canonical_finalized_checkpoint_and_state_read": true
+  },
+  "manual_controls": "Injected one local change at a time into the same public response set. Wrong chain, signer signature, recipient, reverted receipt, missing/duplicate/removed log and changed block hash produced mismatch. Missing transaction returned unknown, missing receipt pending and missing finalized block included.",
+  "privacy": "Third-party hash, account addresses, block identifiers and absolute balances omitted. Repeat the method with your own public test transfer. This summary cannot identify or independently reproduce the selected transaction."
+}
