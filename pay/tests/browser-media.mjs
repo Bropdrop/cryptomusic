@@ -19,7 +19,7 @@ import {requestText, destination} from '../src/wallet.js'
 const root = fileURLToPath(new URL('../',import.meta.url))
 const read = path => readFileSync(join(root,path))
 const sha256 = input => createHash('sha256').update(input).digest('hex')
-const files = ['package-lock.json','src/listen.js','src/listen-worker.js','src/input-worklet.js',
+const files = ['package-lock.json','src/listen.js','src/listen-worker.js','src/input-worklet.js','src/cache.js',
   'src/sound.js','src/chain.js','src/wallet.js','tests/browser-media.mjs']
 const source = Object.fromEntries(files.map(path => [path,sha256(read(path))]))
 let commit
@@ -72,23 +72,27 @@ const report = {
     silenceSHA256:sha256(silence), virtualCameraSHA256:sha256(video)},
   limitations:'Chromium file-backed media devices, forced AudioContext rates and simulated permission failures. No acoustic or optical path, hardware or chain settlement measured.',
   schedule:'Each browser is run separately to avoid concurrent media processing.',
+  network:'Production cache worker with minimal test shell, then Playwright offline mode before requesting any media.',
   tests:[]
 }
 const assets = new Map([
-  ['/',Buffer.from('<!doctype html><video muted playsinline></video>')],
-  ['/input-worklet.js',read('src/input-worklet.js')]
+  ['/pay',Buffer.from('<!doctype html><video muted playsinline></video>')],
+  ['/pay/input-worklet.js',read('src/input-worklet.js')]
 ])
 for (const id of ['listen','listen-worker']) {
   const bundle = await build({entryPoints:[join(root,'src',id+'.js')], target:'es2022', format:'esm',
     bundle:true, write:false, minify:true, platform:'browser'})
-  assets.set('/'+id+'.js',bundle.outputFiles[0].contents)
+  assets.set('/pay/'+id+'.js',bundle.outputFiles[0].contents)
 }
+assets.set('/pay/cache.js',read('src/cache.js').toString()
+  .replace('__VERSION__','media-test').replace('__FILES__',JSON.stringify([...assets.keys()])))
 const requests = []
 const server = createServer((req,res) => {
   requests.push([req.method,req.url])
   res.writeHead(assets.has(req.url)?200:404,{
     'Content-Security-Policy':"default-src 'self'; worker-src 'self'; media-src 'self' blob:",
-    'Content-Type':req.url==='/'?'text/html':'text/javascript',
+    'Content-Type':req.url==='/pay'?'text/html':'text/javascript',
+    'Service-Worker-Allowed':'/pay',
     'Permissions-Policy':'microphone=(self),camera=(self)'
   })
   res.end(assets.get(req.url))
@@ -127,8 +131,20 @@ async function inBrowser(contextRate,wave,checks) {
         return stream
       }
     },contextRate)
-    await page.goto('http://127.0.0.1:'+server.address().port+'/')
-    await page.evaluate(async()=>{ window.media=await import('/listen.js') })
+    await page.goto('http://127.0.0.1:'+server.address().port+'/pay')
+    await page.evaluate(async()=>{
+      await navigator.serviceWorker.register('/pay/cache.js',{scope:'/pay'})
+      await navigator.serviceWorker.ready
+      if (!navigator.serviceWorker.controller) {
+        await new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}))
+      }
+    })
+    await page.context().setOffline(true)
+    await page.reload()
+    await page.evaluate(async()=>{
+      if (navigator.onLine) throw Error('Expected an offline receiver')
+      window.media=await import('/pay/listen.js')
+    })
     await checks(page)
     await verify('Track cleanup '+contextRate+' '+wave,async test=>{
       test.tracks=await page.evaluate(()=>tracks.map(t=>[t.kind,t.readyState]))
