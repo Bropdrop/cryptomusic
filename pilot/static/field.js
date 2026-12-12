@@ -88,9 +88,32 @@ const messages = {
   network: 'Connection needed for the offer lookup. The decoded ID remains in this log.'
 };
 
+get('local').onchange = () => {
+  get('check').disabled = !get('local').files.length;
+  get('file-status').textContent = '';
+};
+get('check').onclick = async () => {
+  const file = get('local').files[0];
+  if (!file || controller) return;
+  get('audio').pause();
+  get('check').disabled = get('local').disabled = get('start').disabled = true;
+  get('file-status').textContent = 'Reading local file…';
+  try {
+    const {id, startSec, corrected} = await listen({file});
+    get('file-status').textContent = 'Decoded ID ' + id + ' · Frame start ' +
+      startSec.toFixed(2) + ' s · Corrections ' + corrected;
+  } catch (error) {
+    get('file-status').textContent = error.code === 'no_offer'
+      ? 'No valid ID. Candidates checked · ' + error.candidates
+      : 'Could not read this file. Try a WAV or MP3 up to 20 MiB.';
+  } finally {
+    get('check').disabled = get('local').disabled = get('start').disabled = false;
+  }
+};
+
 form.onsubmit = async e => {
   e.preventDefault();
-  if (controller) return;
+  if (controller || get('local').disabled) return;
   if (!window.isSecureContext || !window.crypto?.randomUUID) {
     status('Secure browser needed', messages.unsupported);
     return;
@@ -102,6 +125,7 @@ form.onsubmit = async e => {
   }
   get('audio').pause();
   get('player').open = false;
+  get('player').hidden = get('file-test').hidden = true;
   get('conditions').open = false;
   get('controls').disabled = true;
   get('start').hidden = true;
@@ -169,6 +193,7 @@ form.onsubmit = async e => {
     clearTimeout(networkTimer);
     controller = null;
     refresh();
+    get('player').hidden = get('file-test').hidden = false;
     get('controls').disabled = false;
     get('start').hidden = false;
     get('stop').hidden = get('progress').hidden = true;

@@ -20,6 +20,13 @@
   <audio controls preload="none" id="audio"></audio>
   <p>Turn off Bluetooth and sound enhancements. Replay from zero for each capture. Finish the whole ad.</p>
 </details>
+<details id="file-test">
+  <summary>Local file check · No microphone</summary>
+  <p>Read the first 35 seconds of a WAV or MP3 on this device. No upload, offer lookup, claim or field record. Max 20 MiB.</p>
+  <label>Audio file<input id="local" type="file" accept=".mp3,.wav,audio/wav,audio/mpeg"></label>
+  <button id="check" disabled>Check local file</button>
+  <p role="status" id="file-status"></p>
+</details>
 <form id="setup" autocomplete="off">
   <fieldset id="controls">
     <legend>Receiver phone</legend>

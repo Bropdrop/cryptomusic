@@ -71,6 +71,16 @@ try {
   const layout = () => page.evaluate(() => document.documentElement.scrollWidth);
   assert.equal(await layout(), 360);
   if (process.env.FIELD_SCREENSHOT) await page.screenshot({path: process.env.FIELD_SCREENSHOT, fullPage: true});
+  await page.click('#file-test summary');
+  await page.locator('#local').setInputFiles(testWav);
+  await page.click('#check');
+  await page.waitForFunction(() => !document.getElementById('check').disabled);
+  assert.match(await page.locator('#file-status').innerText(), /Decoded ID 53B10C0FFEE1/);
+  assert.equal(await page.locator('#count').innerText(), 'Local records · 0');
+  assert.deepEqual(apiCalls, []);
+  assert.equal(await layout(), 360);
+  info.localFileUI = 'decoded, no API request or field record';
+  await page.click('#file-test summary');
   await page.selectOption('[name=receiver]', 'Other');
   for (const name of ['os', 'browser', 'speaker', 'volume', 'room', 'orientation', 'commit']) {
     await page.fill('[name=' + name + ']', name === 'commit' ? info.commit : 'virtual only');
