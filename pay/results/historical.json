@@ -1,0 +1,34 @@
+{
+  "scope": "Historical public transfer compatibility only. One pre-existing transaction, no new payment, microphone or replay test.",
+  "observed_at": "2026-12-12T16:01:14.428Z",
+  "node": "v24.22.3",
+  "sources_sha256": {
+    "../src/chain.js": "effde0b6d400fd92baf2b782bf3c9cf0a25c15a667bcbc33f34b808557b5c33b",
+    "../src/sound.js": "c787cd7627253e1b6b3b635873f8574d3a69aacc749d26cae5691308e5067c2d",
+    "./historical.mjs": "181a7b6f2cf1e6dc747d50bc4aeb9b1cae19f85dc8c89dd2c7da79782dee52df"
+  },
+  "command": "node pay/tests/historical.mjs TX_HASH",
+  "network": "Base Sepolia",
+  "chain_id": 84532,
+  "token": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+  "amount_test_usdc": "1.000000",
+  "signed_bytes": 181,
+  "transport": "CM-PAY-1 digital in-memory PCM",
+  "sample_rate_hz": 44100,
+  "duration_seconds": 17.82,
+  "byte_exact": true,
+  "recovered_hash_matches": true,
+  "app_chain_status": "finalized",
+  "endpoint": "https://sepolia.base.org",
+  "requests": {
+    "eth_getTransactionByHash": 2,
+    "eth_chainId": 1,
+    "eth_getCode": 1,
+    "eth_call": 1,
+    "eth_getTransactionReceipt": 1,
+    "eth_blockNumber": 1,
+    "eth_getBlockByNumber": 3
+  },
+  "privacy": "Public hash, participant addresses, signature, transaction details and recording omitted.",
+  "sample": "Same unsolicited, unrelated third-party transfer as observer.json. Count once across the two reports."
+}
