@@ -105,11 +105,13 @@ async function main(){
   await user.click('#claim')
   await user.waitForSelector('#retry')
   assert.match(await user.innerText('main'),/pending/i)
+  // Drop the live refresh too. The confirmed response must still become an offline wallet.
+  await user.route('**/api/wallet',r=>r.abort(),{times:1})
   await user.click('#retry')
   const first=await code(user)
+  assert.match(await user.innerText('main'),/Offline copy/)
   claim()
   assert.match(first,/^[A-Z2-7]{26}$/)
-  await audit(user,'Reserved wallet')
   assert.equal(await decode(user.locator('.qr svg')),first)
   pass('Drop a committed claim reply, retry unchanged, scan the wallet QR and compare manual code')
   await user.evaluate(()=>navigator.serviceWorker.ready)
@@ -121,6 +123,7 @@ async function main(){
   assert.equal(await user.locator('#cancel').count(),0)
   await user.context().setOffline(false)
   await user.waitForSelector('#cancel')
+  await audit(user,'Reserved wallet')
   pass('Reload offline from the cached shell and wallet, then reconnect to the service')
   await go(user,'/c?id='+id,'#existing')
   await user.click('#existing')
@@ -176,6 +179,10 @@ async function main(){
   await manager.waitForSelector('#settings')
   await audit(manager,'Reporting')
   await manager.click('#settings')
+  const concurrent=await manager.request.post(origin+'/api/config',{
+    data:{action:'edit',quantity:75,key:'separate-manager-1'}
+  })
+  assert.equal((await concurrent.json()).outcome,'success')
   await manager.fill('[name=cap]','35.00')
   await manager.fill('[name=duration]','5')
   await manager.click('#save')
@@ -190,6 +197,7 @@ async function main(){
   const c=report.campaign
   assert.equal(c.reserved,1)
   assert.equal(c.redeemed,1)
+  assert.equal(c.quantity,75,'Saving the open form must not restore a stale stock limit')
   assert.equal(c.remaining,8)
   assert.equal(c.remaining_cents,2800)
   assert.equal(c.lifetime_minutes,5)

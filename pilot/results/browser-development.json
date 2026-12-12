@@ -1,0 +1,12 @@
+{
+  "category": "scripted browser development on the initial mix, superseded by browser.json",
+  "command": "node pilot/browser-tests.mjs",
+  "browser": "Chromium 156.0.8078.79",
+  "attempts": [
+    {"stage":"first harness","result":"failed","reason":"Pending text was uppercase in CSS. Harness matched mixed case only."},
+    {"stage":"second harness","result":"failed","reason":"axe aria-prohibited-attr on generic QR containers on saved wallet and speaker screens. Set image role. All seven functional checks passed."},
+    {"stage":"b0de550","result":"passed","reason":"All eight browser checks including layouts and sampled accessibility rules."},
+    {"stage":"338a370","result":"passed","reason":"Revised spoken terms and explicit pending-order review across a till restart. All eight browser checks passed."}
+  ],
+  "limitations": "First two runs preceded the harness commit. These attempts are not acoustic or human task measurements."
+}
