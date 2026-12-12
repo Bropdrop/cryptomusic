@@ -41,7 +41,7 @@ def release(target):
     with TemporaryDirectory() as scratch:
         parent = Path(scratch)
         kit = parent/'Cryptomusic-0.1.1'
-        contents = git('ls-files','-z').split('\0')
+        contents = git('ls-files','-z').removesuffix('\0').split('\0')
         for name in contents:
             src, out = ROOT/name, kit/name
             if not src.is_file() or src.is_symlink():
