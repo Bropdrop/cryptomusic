@@ -1,0 +1,36 @@
+{
+  "started": "2026-12-12T16:03:42.284Z",
+  "command": "cd pay && node tests/host.mjs",
+  "node": "v24.22.3",
+  "host": "localhost default mode on an ephemeral port, no lab, Chromium",
+  "limit": "Opening and unlocking an empty test wallet. No submission, phone or funded public payment.",
+  "checks": [
+    "Default host excludes lab, RPC proxy and funding. Frame restriction present.",
+    "Generated an empty encrypted test wallet in Chromium. Lab funding absent.",
+    "Incorrect passphrase rejected.",
+    "Stopped the host. Warm shell reloaded, unlocked the same wallet and generated the fixed Base payment request."
+  ],
+  "publicMethods": [
+    "eth_chainId",
+    "eth_getCode",
+    "eth_call",
+    "eth_call",
+    "eth_getBalance",
+    "eth_chainId",
+    "eth_getCode",
+    "eth_call"
+  ],
+  "sha256": {
+    "pay/package-lock.json": "42208647ab551eb527fdfdaf3e488b453cedec1745b6aec5d53fad2d276fddf6",
+    "pay/server.mjs": "43c60a4e0304a304478a24de457d90ebc320a2c53bba592f2a78f41c338246ca",
+    "pay/src/index.html": "777b30ce5a585521472737c6948857b6856ec5af69c1760dd3498ab5eb1974d3",
+    "pay/src/cache.js": "c04c5ddf78d691a4ffde1f0a3dbb61451336fd7da95f5e5885d92f6c47ee716f",
+    "pay/src/main.js": "0431589ab4f9470303b9a9de18be72a42660708ade27d66bd8fecc5a204a3db7",
+    "pay/src/chain.js": "effde0b6d400fd92baf2b782bf3c9cf0a25c15a667bcbc33f34b808557b5c33b",
+    "pay/src/wallet.js": "0a990c2d5efe49f14204b8c8cc7435a8c808701721dc3700feee3d8e7ae2f7d9",
+    "pay/tests/host.mjs": "5af59ea32206f0346e346c7901acd7c8325ef03a5a57722a168ec55d8e923f92"
+  },
+  "commit": "5361cad5c67c23c2c4eb7a50b8c3ce7dd44d07c9",
+  "chromium": "156.0.8078.79",
+  "balanceRead": "empty balance verified"
+}
