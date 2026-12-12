@@ -1,0 +1,54 @@
+{
+  "movie_sha256": "2f1a668bb1375866d3e6dad39c13c2dcc2b016a635865b5721d24dfeab0f00f2",
+  "source_sha256": "154bc6173bbffea2f14e81e844a3a85e16503f4e1b3185bf643dca3c6d63bf1e",
+  "acceptance_sha256": "27b5046baea1567699d89f1d8cf186d4d8febe53e2819beae21e5d60e1c4b1d7",
+  "source_ad_segment_seconds": [
+    42,
+    65.4
+  ],
+  "ad_segment_seconds": [
+    36,
+    59.4
+  ],
+  "ad_correlation_at_zero_lag": 0.9998307975261751,
+  "extracted_ad_check": {
+    "codec": "wav",
+    "sha256": "6dca43522d805bbaa2fc52f1e1805e04d9f57f6c487c533435b71609d4ac5440",
+    "bytes": 2064006,
+    "sample_rate": 44100,
+    "samples": 1031940,
+    "seconds": 23.4,
+    "source_rate": 44100,
+    "source_channels": 1,
+    "passed": true,
+    "candidates": 1,
+    "frames": [
+      {
+        "startSec": 10.49,
+        "endSec": 23.09,
+        "speed": 1,
+        "id": "6C9D01B324C2",
+        "corrected": 0,
+        "reason": null,
+        "detectedAt": 23.26639455782313
+      }
+    ],
+    "recovered_id": "6C9D01B324C2",
+    "acquisition_s": 23.26639455782313,
+    "reason": null
+  },
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "duration": "88.200000",
+      "nb_frames": "1764"
+    },
+    {
+      "codec_name": "aac",
+      "duration": "88.200000",
+      "nb_frames": "3800"
+    }
+  ]
+}

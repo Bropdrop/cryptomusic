@@ -1,6 +1,6 @@
 # Cryptomusic Studio • Luna Cinema
 
-[Watch the 97.8-second film](Studio.mp4) · [Use the original ad and artwork](sample/README.md) · [Browser journey](acceptance.json) · [Film checks](Studio.json)
+[Watch the 88.2-second pitch](Brief.mp4) · [Watch the 97.8-second film](Studio.mp4) · [Use the original ad and artwork](sample/README.md) · [Browser journey](acceptance.json) · [Film checks](Studio.json)
 
 An automated walkthrough uses a new demo database and three isolated browser sessions. A fictional cinema manager creates a second campaign, a guest claims it and a till records a redemption. The first Side B Coffee campaign remains in the same database for an isolation check.
 
@@ -8,7 +8,7 @@ An automated walkthrough uses a new demo database and three isolated browser ses
 
 Start the demo with the [pilot setup](../README.md). For a clean practice run, use a fresh demo workspace. A second phone, code editor and POS connection are unnecessary for the digital demonstration.
 
-| Film time | What to do |
+| 97.8-second film time | What to do |
 | --- | --- |
 | 0–8.4 s | Open `/studio` and enter the manager demonstration. Create a campaign. |
 | 8.4–14.4 s | Enter **Luna Cinema**, **Free small popcorn** and **One adult cinema ticket**. Use Riverside and Uptown. Set CAD 5 per coupon, 40 units and a CAD 200 limit. Keep the default dates and 30-minute reservation. |
@@ -49,3 +49,16 @@ printf '%s\n' "$work/run/Studio.mp4"
 Use a new run directory each time. Capture starts a private four-worker demo on an ephemeral loopback port through the existing film helper, then discards that database. The temporary ZIP stays in the run folder for inspection. Its local links expire when the service stops. Use your own active Studio release for working links. IDs, expiry dates, frame sampling, file hashes and codes vary between runs.
 
 Add `--stills` to render just the chapter images. Run `node pilot/studio-film/check-video.mjs` without a directory argument to verify the checked-in film and wallet QR.
+
+## Short pitch edition
+
+[Brief.mp4](Brief.mp4) retains every step of the same automated demonstration. The setup takes 36 seconds and the claim, till and results take 28.8 seconds. Between them the complete 23.4-second ad plays at its original speed. The AAC was re-encoded. [Verification](Brief.json) covers the file hashes, audio and video duration, campaign ID decoded from the new soundtrack and the correlation of all 1,031,940 ad samples with the master at zero time offset. The checker also scans the on-screen wallet QR at 65.25 seconds and verifies its match with the redeemed code.
+
+With the same environment as above, verify the included pitch or rebuild it from the three recorded files without starting the service.
+
+```sh
+"$work/env/bin/python" pilot/studio-film/brief.py pilot/studio-film --check
+pitch=$(mktemp -d)
+cp pilot/studio-film/Studio.mp4 pilot/studio-film/Studio.json pilot/studio-film/acceptance.json "$pitch/"
+"$work/env/bin/python" pilot/studio-film/brief.py "$pitch"
+```
