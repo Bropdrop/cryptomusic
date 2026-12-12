@@ -1,0 +1,106 @@
+{
+  "title": "Flip the Cup",
+  "client": "Side B Coffee (fictional)",
+  "profile": "CM-ID-1",
+  "placement": "Counter speaker",
+  "command": "python pilot/audio/render.py",
+  "rate": 44100,
+  "bpm": 100,
+  "channels": 1,
+  "bits": 16,
+  "mp3_kbps": 192,
+  "tracks": [
+    {
+      "seconds": 15,
+      "frames_start_s": [
+        1.8
+      ],
+      "frame_reserved_s": 12.75,
+      "samples": 661500,
+      "packet_hex": "1153b10c0ffee1fa0d",
+      "peak": 29818,
+      "voice_cues": {
+        "start": [
+          0.04,
+          "Open Cryptomusic. Tap Listen."
+        ],
+        "offer": [
+          3.85,
+          "At Side B Coffee, buy a coffee and get a free oatcake."
+        ],
+        "claim": [
+          9.45,
+          "Claim your coupon. While supplies last."
+        ]
+      }
+    },
+    {
+      "seconds": 30,
+      "frames_start_s": [
+        1.8,
+        16.2
+      ],
+      "frame_reserved_s": 12.75,
+      "samples": 1323000,
+      "packet_hex": "1153b10c0ffee1fa0d",
+      "peak": 29818,
+      "voice_cues": {
+        "start": [
+          0.04,
+          "Open Cryptomusic. Tap Listen."
+        ],
+        "offer": [
+          3.85,
+          "At Side B Coffee, buy a coffee and get a free oatcake."
+        ],
+        "claim": [
+          9.45,
+          "Claim your coupon. While supplies last."
+        ],
+        "repeat": [
+          13.55,
+          "Missed the tune? Tap Listen now!"
+        ],
+        "terms": [
+          19.15,
+          "Check the terms, then tap Claim."
+        ],
+        "show": [
+          23.2,
+          "Show your coupon at checkout."
+        ],
+        "brand": [
+          27.9,
+          "Side B Coffee."
+        ]
+      }
+    }
+  ],
+  "rights": "Original composition, copy and synthesis. Local Kokoro-82M v1.0 af_heart TTS (Apache 2.0). See ../docs/audio.md.",
+  "engine": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "sha256": {
+    "side-b-15-data.wav": "6e7ebf5d9d86eb7e367d92a15a17729fa3b1967877a0d5636e851b36db5005ad",
+    "side-b-15-music.wav": "a6247b9a4cdb747ec3051ab3223eb6e17b2fc891d536d94ebc35ea7384d35d30",
+    "side-b-15-voice.wav": "f18f13fd93ec11d2106e0515c7a7ce6602bfd616eba8075fc5635409bd157990",
+    "side-b-15.mp3": "2bcb605129695d2f800025e9c903c1650db22fa680cd638c9b0664ff9edb8de1",
+    "side-b-15.wav": "36cbfec4280f4ce6568e9412e6eb67e22d4d7616c64950edc0a7b503844d3bea",
+    "side-b-30-data.wav": "766cf4aa97e53ec712aeafb1f133a0a16b1b25ff36f6bc9da3e1c115851912b7",
+    "side-b-30-music.wav": "f6c5694d254d5ad455b784327ea7711f0910947ff83aae7ec7ac178685a206ca",
+    "side-b-30-voice.wav": "acac112c57abc32f8b4ae24426c603392776894868c06d35cfc9b42d177da566",
+    "side-b-30.mp3": "947ea058358d29acd17be5bb08c0b6968e66d43865ed47f9627ee1722de81531",
+    "side-b-30.wav": "2da597fcb5a372166ffabef56a83b9a56b970dbea8f984ec7dd1caa9d420c116",
+    "voices/brand.wav": "82a2f184fbe92c725b4620d0c30b8175c8f4e5a2be6c3ae18656536bcc2dce94",
+    "voices/claim.wav": "e94bce448b25ee781f7792ba385f7e10d2112cb5852b5c6b6d067e51dacb1479",
+    "voices/conversation.wav": "e174f69f7f1da1a5bc93ea7f624b3fd5bd5c244276412838dc9a755dcaab70cb",
+    "voices/offer.wav": "862e170c21ae7657f813d31853eee2e9b47563cc851f35ced136a16eeaa07dfd",
+    "voices/repeat.wav": "fd93cd61ed4a4a29629dfc3e71c91e66eb9d77b509cd89539d7d11dad3e0fefc",
+    "voices/show.wav": "60da281af9ff7fd571fc43e776d1a403e37495f9ef8f3f5bd4cea11584cb2946",
+    "voices/start.wav": "f49f389f2b3b816956fb1430340b08e94693c00ce342ced654aaa8b561f7c51c",
+    "voices/terms.wav": "f4b257f0eecd25303091de06f288f509fc245e04fc14a6137f92cab8919acc7a"
+  }
+}
