@@ -1,0 +1,180 @@
+{
+  "type": "Scripted local test payment. Headless Chromium. Virtual microphone. No physical or human trials.",
+  "time": "2026-12-12T16:06:14.578Z",
+  "command": "node pay/journey/run.mjs NEW_DIRECTORY",
+  "chain_id": 31337,
+  "node": "v24.22.3",
+  "viewport": {
+    "width": 394,
+    "height": 826
+  },
+  "playwright": "1.66.0",
+  "os": "Linux 6.18.64 x86_64",
+  "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "inputs": {
+    "pay/journey/check.mjs": "650e961e358d4825a632dfad647e8260b18d2c0671785cf7680ed8c81a5f5e98",
+    "pay/journey/film.py": "c40b2aa08c6019232d7e3b8829dffda3fe7676f49bd5b96f90db0160eba0391c",
+    "pay/journey/media.mjs": "25f326fd0d0bdb64a1821380cbc297d5d1f341f0d2d4046e10c3d7f44fdc7374",
+    "pay/journey/observe.mjs": "b3d062c6d6f689e98e182190796f1bd0148f37d2bc65ba0f4af70a883c7a1911",
+    "pay/journey/run.mjs": "5b680845bd56c1ea9ab0683e3c97e9536d6972e9b443a168aaa447b31b6257af",
+    "pay/lab.mjs": "ad5f5fb3af54dd399743ad1b5a41c126464d606fe4ef3e06e74e556c5b84b952",
+    "pay/lab/LabUSD.sol": "e8b89f116e3de6756f031710e92166af75387b9e3c7a7f85cf7f1a74fa5f3140",
+    "pay/package-lock.json": "42208647ab551eb527fdfdaf3e488b453cedec1745b6aec5d53fad2d276fddf6",
+    "pay/package.json": "36302014b009bc669e56d077cf959aac7281fe6ed66a439985b3c7ab318ee947",
+    "pay/server.mjs": "43c60a4e0304a304478a24de457d90ebc320a2c53bba592f2a78f41c338246ca",
+    "pay/src/brand.svg": "805e02329cffb397748cc97eef6ee73b08f6cc782ee6e6183a817ec2133b7968",
+    "pay/src/cache.js": "c04c5ddf78d691a4ffde1f0a3dbb61451336fd7da95f5e5885d92f6c47ee716f",
+    "pay/src/chain.js": "effde0b6d400fd92baf2b782bf3c9cf0a25c15a667bcbc33f34b808557b5c33b",
+    "pay/src/index.html": "777b30ce5a585521472737c6948857b6856ec5af69c1760dd3498ab5eb1974d3",
+    "pay/src/input-worklet.js": "20d8f8498fa9de57e039cbf6e8f78658ee81f05d9a8b76c0b4c2092d2b5393b5",
+    "pay/src/listen-worker.js": "b873552c5f9ed5f6c6ab5ad767440f498b522bc3f6c0800cd1a4850920fe7166",
+    "pay/src/listen.js": "ac7590fd1e732e576dcdcd8b532ac47ce80f9f1dafa34f84b91ffaa0597ddc99",
+    "pay/src/look.css": "56ab5dfc49a5d47a265c5161f69609a80946ae6d2efbaf90f58294eab84d26e9",
+    "pay/src/main.js": "0431589ab4f9470303b9a9de18be72a42660708ade27d66bd8fecc5a204a3db7",
+    "pay/src/sound.js": "c787cd7627253e1b6b3b635873f8574d3a69aacc749d26cae5691308e5067c2d",
+    "pay/src/wallet.js": "0a990c2d5efe49f14204b8c8cc7435a8c808701721dc3700feee3d8e7ae2f7d9"
+  },
+  "states": [
+    {
+      "state": "finalized",
+      "ms": 197
+    }
+  ],
+  "stages": [
+    "fresh wallets",
+    "funded",
+    "receive",
+    "request",
+    "send",
+    "review",
+    "signed",
+    "receiver reopened",
+    "ready",
+    "virtual capture",
+    "verified",
+    "finalized",
+    "file replay",
+    "replay",
+    "credited",
+    "debited"
+  ],
+  "submissions": [
+    {
+      "phase": "verified",
+      "raw_sha256": "45e19ee6318692c3fd5babcf04ce75471a7b9290b33ba16aa6f6780d0073ed9e"
+    }
+  ],
+  "external_requests": 0,
+  "checkout": "dccd774bffd29061926ffa4ce802317479fe5647",
+  "browser": "156.0.8078.79",
+  "request": {
+    "sha256": "9f88a4c44b5c0aa92e3eb0d81ebd522df256c78555d95974d89d105e8dcc9d1d",
+    "qr_matches": true,
+    "address": "0xF24DDA9a774065De3B3aEF497D5a71F783f2F2cA"
+  },
+  "review": {
+    "full_destination": true,
+    "amount": "1.000000",
+    "fee_shown": true,
+    "estimate_wei": "91124120937220",
+    "cap_wei": "156799303492000"
+  },
+  "before": {
+    "sender": {
+      "units": "5000000",
+      "wei": "10000000000000000",
+      "nonce": 0
+    },
+    "receiver": {
+      "units": "0",
+      "wei": "0",
+      "nonce": 0
+    }
+  },
+  "signal": {
+    "method": "Chromium fake audio capture, once, 1s silence + original mono s16 PCM + 3s silence",
+    "source_sha256": "72f28f688dc51d1455d23a9a827450ffdbc1e216c9a4fff7d4c6581be261e546",
+    "source_pcm_sha256": "2ec065ba1b19094a1e89d21acd38974363c1df9dfcb5ec1445177c648eb33ef4",
+    "input_sha256": "d30fa56f250a69e2e15551cb88e14b4bf06753156cad4f8db0e5231344ca2f7f",
+    "source_bytes": 1571768,
+    "pcm_bytes": 1571724,
+    "samples": 785862,
+    "seconds": 17.82,
+    "sample_rate": 44100,
+    "raw_bytes": 180,
+    "sha256": "45e19ee6318692c3fd5babcf04ce75471a7b9290b33ba16aa6f6780d0073ed9e",
+    "hash": "0x9f1192f4786186c721270cdae7e9f64e735e746400f5cb7b65ad93c91ba567d9"
+  },
+  "listener_elapsed_s": 19.694,
+  "play_after_track_ms": 1184,
+  "playback": [
+    {
+      "samples": 785862,
+      "rate": 44100
+    }
+  ],
+  "tracks": [
+    {
+      "state": "ended",
+      "settings": {
+        "sampleRate": 44100,
+        "channelCount": 2,
+        "echoCancellation": false,
+        "noiseSuppression": false,
+        "autoGainControl": false
+      }
+    }
+  ],
+  "before_submit": {
+    "receipt": null,
+    "balances_unchanged": true,
+    "submissions": 0
+  },
+  "after": {
+    "sender": {
+      "units": "4000000",
+      "wei": "9913818519154141",
+      "nonce": 1
+    },
+    "receiver": {
+      "units": "1000000",
+      "wei": "0",
+      "nonce": 0
+    }
+  },
+  "receipt": {
+    "hash": "0x9f1192f4786186c721270cdae7e9f64e735e746400f5cb7b65ad93c91ba567d9",
+    "chain_id": 31337,
+    "token": "0x1000000000000000000000000000000000000001",
+    "units": "1000000",
+    "sender": "0x4E460d048A36eC3f9C8Fc6a206BC8c8B1e210c23",
+    "receiver": "0xF24DDA9a774065De3B3aEF497D5a71F783f2F2cA",
+    "transfer_logs": 1,
+    "tx_type": 2,
+    "receipt_block": 4,
+    "receipt_block_hash": "0x3172ef3d7d4fea3c7a85ad7e18d7e59229e5d63cd49b42ee663fd1248d5275f0",
+    "finalized_block": 4,
+    "head": 6,
+    "confirmations": 3,
+    "receipt_status": 1,
+    "gas_used": 51583,
+    "effective_gas_price_wei": "1670734173",
+    "fee_wei": "86181480845859",
+    "max_fee_wei": "156799303492000",
+    "nonce": 0
+  },
+  "after_replay": {
+    "sender": {
+      "units": "4000000",
+      "wei": "9913818519154141",
+      "nonce": 1
+    },
+    "receiver": {
+      "units": "1000000",
+      "wei": "0",
+      "nonce": 0
+    }
+  },
+  "sender_verified_final": true,
+  "result": "passed"
+}

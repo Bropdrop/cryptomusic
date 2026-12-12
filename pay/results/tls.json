@@ -1,0 +1,38 @@
+{
+  "utc": "2026-12-12T16:06:41.958499+00:00",
+  "command": ".venv/bin/python -m pay.tests.tls",
+  "scope": "Temporary CA on IPv4 loopback only. No Android trust store, microphone or chain activity.",
+  "files": {
+    "pilot/dev_https.py": "409d7f19befedf758f85482f938a1d590987c149129334233794877fc681218d",
+    "pay/server.mjs": "43c60a4e0304a304478a24de457d90ebc320a2c53bba592f2a78f41c338246ca",
+    "pay/tests/tls.py": "20f7ddf08095082a4d0fabe80b023e80fd39dc84770a18f3f914b3125a10795b"
+  },
+  "checks": [
+    {
+      "path": "/pay",
+      "http": 200,
+      "bytes": 961
+    },
+    {
+      "path": "/pay/main.js",
+      "http": 200,
+      "bytes": 402273
+    },
+    {
+      "path": "/pay/listen-worker.js",
+      "http": 200,
+      "bytes": 4993
+    },
+    {
+      "path": "/pay/input-worklet.js",
+      "http": 200,
+      "bytes": 736
+    },
+    {
+      "path": "/pay/cache.js",
+      "http": 200,
+      "bytes": 920
+    }
+  ],
+  "trusted": true
+}

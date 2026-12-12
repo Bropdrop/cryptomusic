@@ -1,0 +1,24 @@
+
+> test
+> node --test tests/*.test.* lab/*.test.mjs
+
+✔ one signed transfer, one receipt, isolated local balances and clean restart (1189.336772ms)
+✔ Anvil signs only a reviewed transaction, resolves a lost response and never spends twice (935.369624ms)
+✔ Malformed, wrong-chain or wrong-purpose envelopes cannot be submitted (203.911077ms)
+✔ Canonical receipt, exact Transfer and finality are separate gates (425.036761ms)
+✔ A relay timeout stays unknown and an explicit refusal is distinct (129.482434ms)
+✔ Base fee calculation and network checks against deterministic read-only replies (22.911679ms)
+✔ CM-PAY-1 round trips raw bytes at both limits and transaction sizes (516.238664ms)
+✔ recovery uses the actual PCM and needs no expected payload (165.271ms)
+✔ reject no signal, truncation, cross-message splice and severe loss (323.846565ms)
+✔ fresh encrypted wallet binds device record to mode, passphrase, and account (760.444485ms)
+✔ manual address and strict transfer requests reject wrong networks, values and instructions (29.971731ms)
+✔ single pending outgoing, stored same-hash capture and wrong-recipient refusal (61.701965ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3411.017967
