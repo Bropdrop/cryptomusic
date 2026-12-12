@@ -38,8 +38,8 @@ function listener(error) {
       <p class="privacy">${icon('lock')} Audio stays on your device.</p>
     </div>
     ${cover(`<figcaption class="row track">
-      <div><b>Side B Coffee</b><small>15 sec · Digital demo, no mic</small></div>
-      <button class="btn bright" id="demo">${icon('play')} Play demo</button>
+      <div><b>Side B Coffee</b><small>${session.demo?'15 sec · Digital demo, no mic':'Counter offer · Flip the Cup'}</small></div>
+      <button class="btn bright" id="demo" ${session.demo?'':'hidden'}>${icon('play')} Play demo</button>
     </figcaption>`)}
   </section>`)
   on('#listen',()=>capture())
@@ -257,4 +257,4 @@ async function main() {
 main().catch(()=>problem())
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(()=>{})
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
-window.addEventListener('online',()=>{if ($('#mode').textContent==='Offline')location.reload()})
+window.addEventListener('online',()=>{if ($('#mode').textContent==='Offline' && location.pathname==='/wallet')location.reload()})

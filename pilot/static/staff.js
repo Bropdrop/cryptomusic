@@ -163,14 +163,14 @@ async function dashboard(notice='') {
   show(`<section class="dashboard stack">
     ${staffLabel()}
     <div class="row between"><div class="row"><h1>${esc(c.name)}</h1><span class="tag ${c.status==='active'?'':'grey'}">${esc(c.status)}</span></div>
-      <div class="row"><button class="btn outline" id="reload">${icon('refresh')} Refresh</button>
+      <div class="row"><button class="btn outline" id="reload" aria-label="Refresh">${icon('refresh')}<span>Refresh</span></button>
       ${closed?'':`<button class="btn outline" id="pause">${c.paused?'Resume':'Pause'} claims</button>
         <button class="btn" id="settings">Setup</button>`}</div></div>
-    <div><p>${esc(c.terms)} · ${c.locations.map(esc).join(' & ')} · Ends ${date(c.ends_at)}</p>
+    <div><p>${esc(c.terms)} ${c.locations.map(esc).join(' & ')} · Ends ${date(c.ends_at)}</p>
       <p class="hint">${demo?'Demo data · Fictional sales · ':''}As of ${date(d.to_at)} · Amounts in CAD</p></div>
     ${notice?`<p role="status" class="callout">${esc(notice)}</p>`:''}
     <div class="grid3">
-      <article class="card dark stack tight"><span class="minor">Available to claim</span>
+      <article class="card dark stack tight"><span class="minor">Remaining allocation</span>
         <div class="big">${c.remaining}<span> / ${c.quantity}</span></div>
         <progress aria-label="Allocation committed" max="${c.quantity}" value="${c.reserved+c.redeemed}"></progress>
         <p>${c.reserved} reserved · ${c.redeemed} redeemed</p></article>

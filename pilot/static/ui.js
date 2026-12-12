@@ -4,7 +4,7 @@ export const $ = selector => document.querySelector(selector)
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, k => ({
   '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
 })[k])
-export const date = value => new Intl.DateTimeFormat('en-CA', {
+export const date = value => new Intl.DateTimeFormat('en-GB', {
   day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit',
   timeZone:'UTC', timeZoneName:'short'
 }).format(new Date(value))
