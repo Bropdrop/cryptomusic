@@ -1,10 +1,11 @@
 """Studio acceptance with four local workers and fresh fictional campaigns."""
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+import csv
 from datetime import datetime, UTC, timedelta
 from hashlib import sha256
 import http.client
-from io import BytesIO
+from io import BytesIO, StringIO
 import json
 from pathlib import Path
 import sqlite3
@@ -337,6 +338,12 @@ class Studio(unittest.TestCase):
         self.assertEqual(exported["sources"], source_totals)
         self.assertNotIn(coupon["code"], json.dumps(exported))
         self.assertNotIn("Side B Coffee", json.dumps(exported))
+        for target, redemptions in ((cid, "4"), (PID, "0")):
+            status, data = exchange(self.manager, "/api/export.csv?id=" + target)
+            self.assertEqual(status, 200)
+            rows = {r["event"]: r for r in csv.DictReader(StringIO(data.decode()))}
+            self.assertEqual(rows["coupon_redeemed"]["events"], redemptions)
+            self.assertNotIn(coupon["code"].encode(), data)
         OBSERVED["sources"] = report["sources"]
 
     def test_retention_is_scoped_to_ended_campaign(self):
