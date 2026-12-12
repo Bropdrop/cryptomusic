@@ -22,6 +22,8 @@ const pair=(k,v)=>`<div class="pair"><span>${k}</span><b>${esc(v)}</b></div>`
 const addr=(title,value,id='')=>`<div class="address"><small>${title}</small><code ${id?'id="'+id+'"':''}>${esc(value)}</code></div>`
 const warning='<p class="bad" role="alert" hidden></p>'
 const tag=lab?'Local EVM · No real funds':'Base Sepolia · Test only'
+const arrow='<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M7 5h12v12"/></svg>'
+const triangle='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M5 3v18l16-9Z"/></svg>'
 const amount=`<div class="amount">1 <span>${unit}</span></div>`
 const dial=`<svg class="dial" viewBox="0 0 320 222" aria-hidden="true">
   <g stroke="currentColor" stroke-width="2.5" fill="none">
@@ -141,12 +143,12 @@ function home(){
     <div class="row"><span id="gas">Checking balances…</span><button id="refresh">Refresh</button></div>
     ${addr('My wallet',address,'address')}<div class="row"><button id="copy">Copy address</button>
     ${lab?'<button id="fund">Add lab funds</button>':'<button id="funding">Get test funds</button>'}</div></div>
-    <div class="twin">${button('send','↗ &nbsp; Send')}${button('receive','↙ &nbsp; Receive','coral')}</div>
+    <div class="twin">${button('send',arrow+'Send')}${button('receive',arrow+'Receive','coral')}</div>
     ${warning}
     ${pending?`<div class="panel stack"><b>Signed payment saved</b><p>Replay or check its status before signing another.</p>${button('resume','Open payment','light')}</div>`:''}
     <div class="stack history"><h2>On this device</h2>${s.history.length?s.history.map((row,i)=>{
       const out=row.direction==='out'
-      return `<button class="historyrow" id="history${i}"><span>${out?'Signed':'Captured'} · 1 ${unit}<small>${clock(row.at)} · ${short(row.hash)}</small></span><b>${row.final&&row.lastState!=='failed'?'Finalized':row.last||'Check'} ↗</b></button>`
+      return `<button class="historyrow" id="history${i}"><span>${out?'Signed':'Captured'} · 1 ${unit}<small>${clock(row.at)} · ${short(row.hash)}</small></span><b>${row.final&&row.lastState!=='failed'?'Finalized':row.last||'Check'} →</b></button>`
     }).join(''):'<p>Signed and captured payments will appear here.</p>'}</div>
     <small>Each wallet belongs to this browser. This is a test system. No real money.</small></section>`)
   copy('copy',address)
@@ -155,8 +157,8 @@ function home(){
   click('resume',()=>receipt(pending))
   s.history.forEach((record,i)=>click('history'+i,()=>receipt(record)))
   click('funding',()=>modal('Get test funds',`<p>On Base Sepolia, the sender needs at least 1 test USDC and some test ETH for fees. Use your public address only.</p>${addr('Sender wallet',address)}
-    <a href="https://faucet.circle.com/" target="_blank" rel="noopener">Circle test USDC faucet ↗</a>
-    <a href="https://portal.cdp.coinbase.com/products/faucet" target="_blank" rel="noopener">Coinbase test ETH faucet ↗</a>
+    <a href="https://faucet.circle.com/" target="_blank" rel="noopener">Circle test USDC faucet →</a>
+    <a href="https://portal.cdp.coinbase.com/products/faucet" target="_blank" rel="noopener">Coinbase test ETH faucet →</a>
     <small>Choose Base Sepolia on each site. Faucet access and sign-in rules are set by the providers. Return and refresh.</small>`))
   click('fund',()=>run('fund','Adding…',async active=>{
     const result=await fetch('/lab/fund',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({address})})
@@ -281,14 +283,14 @@ function receipt(record,repeat=false){
     ${repeat?'<p class="notice">Same transaction hash. Replaying this recording cannot pay twice.</p>':''}
     ${addr(out?'Recipient':'Signed by',out?tx.to:tx.from)}
     ${out?`<p>Have the recipient tap Listen first. Play the full 17.82 seconds with the speaker facing their phone.</p>
-    <div id="player" hidden></div>${button('play','▶ &nbsp; Play payment','coral')}
+    <div id="player" hidden></div>${button('play',triangle+'Play payment','coral')}
     ${button('download','Save signed WAV','light')}`:
     `<p>${record.source==='file'?'WAV file':'Microphone input'} · Signed for this wallet. The sender pays the network fee.</p>
     <button id="submit" class="btn coral" hidden>Submit to network</button>`}
     ${warning}
     <div class="row"><button id="check">Check status</button><button id="back">Wallet home</button></div>
     ${addr('Transaction hash',tx.hash,'hash')}
-    ${lab?'':`<a target="_blank" rel="noopener" href="https://sepolia.basescan.org/tx/${tx.hash}">Check BaseScan ↗</a>`}
+    ${lab?'':`<a target="_blank" rel="noopener" href="https://sepolia.basescan.org/tx/${tx.hash}">Check BaseScan →</a>`}
     <details><summary>Transfer proof &amp; test log</summary>
     ${addr('From',tx.from)}${addr('To',tx.to)}${addr('Token',tx.token)}
     ${pair('Account nonce',tx.nonce)}${pair('Signed bytes',bytes.length)}
@@ -317,7 +319,8 @@ function receipt(record,repeat=false){
     const block=r.blockNumber?'Block '+r.blockNumber+' · '+r.confirmations+' confirmation'+(r.confirmations===1?'':'s'):''
     $('#reason').textContent=r.state==='finalized'?
       (lab?'Local simulation only. ':'Verified USDC transfer. ')+block:
-      r.state==='unknown'?(record.final?'Previously settled. Rechecking. ':'Awaiting network confirmation. ')+(r.reason||''):
+      r.state==='unknown'?(record.final?'Previously settled. Rechecking. ':record.attempted?'Awaiting network confirmation. ':out?'Ready to play. ':'Saved on this device. ')+
+        (r.reason==='This hash is not visible on the network.'&&!record.attempted?'Awaiting network submission.':(r.reason||'')):
       r.reason||block+' · Awaiting finality.'
     $('#proof').innerHTML=(r.blockHash?addr('Block hash',r.blockHash):'')+pair('Initial source',record.source)+pair('Repeated captures',record.replays||0)
     if(!out){
