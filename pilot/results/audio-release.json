@@ -1,0 +1,26 @@
+{
+  "revision": "f1fbe37f898816cbb6dd1217bd4af6e25534de29",
+  "command": "python pilot/audio/check_release.py",
+  "manifest": "8807673724a72e14f2e58cd2bcfb35861d5a07948cc250d0dbafb1c3cb4229ff",
+  "tracks": [
+    {
+      "filename": "side-b-15",
+      "wav_samples": 661500,
+      "mp3_decoded_samples": 661500,
+      "stems_match": true
+    },
+    {
+      "filename": "side-b-30",
+      "wav_samples": 1323000,
+      "mp3_decoded_samples": 1323000,
+      "stems_match": true
+    }
+  ],
+  "engine": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "matching_outputs": 10
+}
