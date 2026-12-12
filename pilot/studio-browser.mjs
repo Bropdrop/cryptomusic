@@ -35,9 +35,12 @@ if (process.argv.includes('--legacy')) {
   process.exit(0)
 }
 
+let commit
+try {commit=execFileSync('git',['rev-parse','HEAD'],{cwd,encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim()}
+catch {commit=null} // A source archive still has the input digests.
 const results={
   category:'Headless Studio UI on loopback with fictional eligibility. Local file return only.',
-  command:cli,commit:execFileSync('git',['rev-parse','HEAD'],{cwd,encoding:'utf8'}).trim(),
+  command:cli,commit,
   started:new Date().toISOString(),node:process.version,axe:axe.version,
   python:execFileSync(python,['--version'],{encoding:'utf8'}).trim(),
   ffmpeg:execFileSync('ffmpeg',['-version'],{encoding:'utf8'}).split('\n')[0],
@@ -47,7 +50,7 @@ const results={
 for (const name of [
   'studio-browser.mjs','app.py','studio.py','studio_audio.py','ledger.py','manage.py','reporting.py',
   'package-lock.json','requirements.lock','migrations/002.sql','migrations/003-studio.sql',
-  'static/studio.html','static/studio.js','static/studio.css','static/style.css','static/ui.js',
+  'static/studio.html','static/studio.js','static/studio.css','static/deck.svg','static/style.css','static/ui.js',
   'static/staff.js','static/app.js','static/receiver.js','static/decoder.mjs','audio/measure.mjs'
 ]) results.sha256['pilot/'+name]=sha(file(name))
 function pass(text){results.passes.push(text);console.log('PASS',text)}
@@ -130,6 +133,7 @@ try {
   pass('Edit a draft in place while the offer is absent from public lookup')
 
   await p.click('#uploadMode')
+  assert.equal(await p.isChecked('#rights'),false)
   await p.setInputFiles('[name=audio]',{name:'broken.wav',mimeType:'audio/wav',buffer:Buffer.from('Invalid WAV')})
   await p.check('#rights')
   const bad=await post('#generate',api+'/generate',400)
@@ -151,11 +155,17 @@ try {
   await p.click('#toTest')
   await p.waitForSelector('#toRelease:enabled',{timeout:60000})
   await audit('Separate test channels','#distribution')
+  await p.click('#phone')
+  await audit('Phone handoff','dialog #copyTest')
+  assert.match(await p.innerText('dialog'),/HTTPS/)
+  await p.click('#close')
   pass('Generate the repeated template, verify both final exports and reach release review')
 
   // The real return channel for this software check is a private loopback
   // HTTP download. No social platform, broadcast chain or re-encoding.
-  const mp3=await (await p.request.get(origin+'/studio/media/'+draft.id+'/ad.mp3?download=1')).body()
+  const pendingDownload=p.waitForEvent('download')
+  await p.click('a[download][href*="ad.mp3"]')
+  const mp3=readFileSync(await (await pendingDownload).path())
   assert.equal(sha(mp3),report.mp3.sha256)
   await p.click('#distribution')
   const channel='Local Studio MP3 download over HTTP loopback'
@@ -172,6 +182,8 @@ try {
   assert.equal(trial.sha256,sha(mp3))
   assert.equal(trial.decoded_id,draft.id)
   results.localReturn=trial
+  await p.locator('.testlist').getByText('1 of 1 matched').waitFor()
+  assert.deepEqual(await p.locator('.testlist .tag').allTextContents(),['Passed','Pending','1 of 1 matched'])
   pass('Submit the actual loopback download separately from any phone measurement')
 
   await p.click('#toRelease')
@@ -182,18 +194,33 @@ try {
   assert.equal(release.remaining,9)
   await audit('Released','#package')
   assert.equal(await p.getAttribute('#results','href'),'/campaign?id='+draft.id)
+  const guest=await browser.newPage({viewport:{width:360,height:800},isMobile:true,hasTouch:true})
+  const claim=await p.locator('main a[href*="source=link"]').getAttribute('href')
+  assert.equal(claim,origin+'/c?id='+draft.id+'&source=link')
   for (const paused of [true,false]) {
     await post('#pause','/api/config')
     await p.waitForSelector('#pause:enabled')
     const current=(await (await p.request.get(origin+'/api/dashboard?id='+draft.id)).json()).campaign
     assert.equal(current.paused,paused)
     assert.equal(current.remaining,9)
+    await guest.goto(claim)
+    if (paused) {
+      await guest.getByText(/New claims are paused/).waitFor()
+      assert.equal(await guest.locator('#claim').count(),0)
+    } else await guest.waitForSelector('#claim')
     await p.locator('#pause').filter({hasText:paused?/resume/i:/pause/i}).waitFor()
   }
   pass('Release with budget limiting stock, pause and resume without changing allocation')
+  await guest.click('#claim')
+  await guest.waitForSelector('.credential')
   await p.click('#results')
   await audit('Campaign report','#campaign-picker')
   assert.equal(await p.inputValue('#campaign-picker'),draft.id)
+  const issued=async source=>p.locator(`[data-source="${source}"] td`).nth(2).innerText()
+  assert.equal(await issued('link'),'1')
+  assert.equal(await issued('audio'),'0')
+  assert.equal(await issued('digital'),'0')
+  pass('Use the direct link after resuming, show one link issuance and zero audio issuances')
   assert.deepEqual(results.issues,[])
   pass('Responsive width checks and axe WCAG 2.0/2.1 A and AA checks on sampled states')
   results.passed=true
