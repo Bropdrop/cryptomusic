@@ -1,0 +1,19 @@
+{
+  "scope": "Public RPC availability only. No transaction, replay, device or settlement evidence.",
+  "started_utc": "2026-12-12T17:15:52.156036+00:00",
+  "rpc": "https://sepolia.base.org",
+  "contract": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+  "queries": [
+    "eth_chainId",
+    "eth_getCode",
+    "eth_call",
+    "eth_getBlockByNumber",
+    "eth_getBlockByNumber"
+  ],
+  "status": "readable",
+  "chain_id": 84532,
+  "code_present": true,
+  "decimals": 6,
+  "head": 70869419,
+  "finalized_height": 70863782
+}

@@ -87,7 +87,7 @@
     <div class="instructions">
       <div><b>01</b><div><h3>One device</h3><p>Play the phrase to check the digital audio on this device. No microphone required.</p></div></div>
       <div><b>02</b><div><h3>Two devices</h3><p>Tap Listen on the receiver. When it’s ready, play the whole sample on the other device.</p></div></div>
-      <div><b>03</b><div><h3>Play it again</h3><p>Compare the transfer IDs. A repeated phrase carries the same signed instruction.</p></div></div>
+      <div><b>03</b><div><h3>Play it again</h3><p>Compare the transfer IDs. The wallet recognizes the same signed transaction. The chain enforces the sender’s nonce.</p></div></div>
     </div>
     <noscript>Open this file in a browser with JavaScript enabled to try Soundcheck.</noscript>
   </main>
@@ -97,11 +97,11 @@
     <h2 id="info-title">How it works</h2>
     <div id="help">
       <h3>What am I hearing?</h3>
-      <p>Four notes at a time carry the complete signature and transfer details from a disposable local rehearsal. It takes 17.82 seconds. Checking it silently runs the same digital decoder.</p>
+      <p>The demo audio is public and unencrypted. Four notes at a time carry the complete signature and transfer details from a disposable local rehearsal. It takes 17.82 seconds. Checking it silently runs the same digital decoder.</p>
       <h3>Can I try it with two phones?</h3>
       <p>Open this demo in Chrome on both phones using a trusted HTTPS address. In a quiet room, put the phones half a metre apart. Tap Listen, grant microphone access and start the other phone within two seconds of the ready signal. Keep both screens active. Retry with the same sample if you miss the opening.</p>
       <h3>What is checked?</h3>
-      <p>The receiver checks the signature, sender, recipient, token, amount, network and exact sample ID. This demo cannot send funds or confirm a balance. A real wallet must verify network settlement separately. Anyone with a signed recording could relay its contents.</p>
+      <p>The receiver checks the signature, sender, recipient, token, amount, network and exact sample ID. This demo cannot send funds or confirm a balance. A wallet checks settlement separately. On-chain, a successful transfer consumes the sender’s nonce, so the same signed transaction cannot execute twice in the canonical history. Anyone with a signed recording could relay its contents.</p>
       <h3>What stays on the device?</h3>
       <p>Listening ends within 25 seconds of capture starting. Audio stays in memory locally. The optional log contains test outcomes and timing, with no audio, keys or wallet addresses. A microphone input could be virtual. A phone test needs a human observer.</p>
     </div>

@@ -62,7 +62,7 @@ async function offline(fn) {
 
 test('CM-PAY-1 public API and immutable profile', async () => {
   const sdk = await import(entry)
-  assert.deepEqual(Object.keys(sdk), ['createHandoff','profile'])
+  assert.deepEqual(Object.keys(sdk), ['createHandoff','profile','reviewCapture'])
   assert.ok(Object.isFrozen(sdk.profile))
   assert.deepEqual(sdk.profile, {
     name:'CM-PAY-1', sampleRate:44100, durationMs:17820, maxSeconds:25, maxBytes:210
@@ -103,6 +103,59 @@ test('PAY-001 WAV recovers the original signed bytes and replays offline without
     assert.equal(sha256(rendered.payment.signedBytes()), signal.sha256)
     assert.equal(receiver.receive(rendered.samples, rendered.rate).hash, receipt.hash)
   })
+})
+
+test('Repeated audio preserves the trusted wallet status without reading or writing history', async () => {
+  const {samples, rate} = recordedPayment()
+  await offline(async () => {
+    const {createHandoff, reviewCapture} = await import(entry + '#review')
+    const first = createHandoff(options).receive(samples, rate)
+    const replay = createHandoff(options).receive(samples, rate)
+    const key = '31337:' + receipt.hash.toLowerCase()
+    const captured = reviewCapture(first)
+    assert.ok(Object.isFrozen(captured))
+    assert.deepEqual(captured, {key, repeated:false, status:'captured'})
+    // Even a recording of a previously mined transfer supplies no settlement evidence.
+    assert.deepEqual(reviewCapture(replay, null), captured)
+    for (const status of ['captured','submitted','included','confirmed','finalized','reverted','unknown']) {
+      const prior = Object.freeze({chainId:first.chainId, hash:first.hash.toUpperCase(), status})
+      const result = reviewCapture(replay, prior)
+      assert.ok(Object.isFrozen(result))
+      assert.deepEqual(result, {key, repeated:true, status})
+    }
+    assert.deepEqual(reviewCapture(first), captured)
+  })
+})
+
+test('Replay review rejects mismatched chains, transaction keys and invalid history', async () => {
+  const {createHandoff, reviewCapture} = await import(entry)
+  const {samples, rate} = recordedPayment()
+  const payment = createHandoff(options).receive(samples, rate)
+  const {key} = reviewCapture(payment)
+  const prior = {chainId:payment.chainId, hash:payment.hash, status:'submitted', key}
+  assert.deepEqual(reviewCapture(payment, prior), {key, repeated:true, status:'submitted'})
+  for (const invalid of [
+    {}, false, [], Object.create(prior), {key, status:'finalized'},
+    {...prior, chainId:84532}, {...prior, chainId:'31337'}, {...prior, key:'84532:' + payment.hash},
+    {...prior, hash:receipt.receipt_block_hash}, {...prior, hash:null}, {...prior, hash:payment.hash.slice(0,-2)},
+    {...prior, status:'pending'}, {...prior, status:'FINALIZED'}, {...prior, status:null}
+  ]) assert.throws(() => reviewCapture(payment, invalid), /wallet record|wallet status/)
+})
+
+test('Only verified SDK payments can be reviewed, including after a module boundary', async () => {
+  const {createHandoff, reviewCapture} = await import(entry)
+  const {samples, rate} = recordedPayment()
+  const adapter = createHandoff(options)
+  const payment = adapter.receive(samples, rate)
+  const copy = JSON.parse(JSON.stringify(payment))
+  for (const invalid of [null, undefined, copy, {...payment}, {...payment, chainId:84532}]) {
+    assert.throws(() => reviewCapture(invalid), /verified/)
+  }
+  const other = await import(entry + '#other-instance')
+  assert.throws(() => other.reviewCapture(payment), /verified/)
+  const inspected = other.createHandoff(options).inspect(payment.signedBytes())
+  assert.deepEqual(other.reviewCapture(inspected), reviewCapture(payment))
+  assert.deepEqual(reviewCapture(adapter.render(payment.signedBytes()).payment), reviewCapture(payment))
 })
 
 test('A valid acoustic frame cannot override independently supplied network or participants', async () => {

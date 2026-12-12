@@ -8,6 +8,37 @@ export const profile = Object.freeze({
   maxSeconds: MAX_SECONDS, maxBytes: MAX_BYTES
 })
 
+// Track object provenance only. Weak references do not retain signed payments
+// or remember captures. A host crossing a worker boundary must inspect again.
+const verified = new WeakSet()
+const statuses = new Set([
+  'captured', 'submitted', 'included', 'confirmed', 'finalized', 'reverted', 'unknown'
+])
+
+// The wallet supplies a trusted record from its own history. Capture alone
+// never establishes a submission or a change in the chain's execution state.
+export function reviewCapture(payment, previous = null) {
+  if (!verified.has(payment)) {
+    throw new TypeError('Use a payment verified by this SDK instance.')
+  }
+  const key = payment.chainId + ':' + payment.hash.toLowerCase()
+  if (previous === null) {
+    return Object.freeze({key, repeated:false, status:'captured'})
+  }
+  if (typeof previous !== 'object' || Array.isArray(previous) ||
+      !['chainId', 'hash', 'status'].every(field => Object.hasOwn(previous, field))) {
+    throw new TypeError('Provide a trusted wallet record with chainId, hash and status.')
+  }
+  const {chainId, hash, status} = previous
+  if (chainId !== payment.chainId || typeof hash !== 'string' ||
+      hash.toLowerCase() !== payment.hash.toLowerCase() ||
+      (Object.hasOwn(previous, 'key') && previous.key !== key)) {
+    throw new RangeError('The wallet record belongs to a different transfer.')
+  }
+  if (!statuses.has(status)) throw new RangeError('Invalid wallet status.')
+  return Object.freeze({key, repeated:true, status})
+}
+
 function participant(value, token) {
   if (!isHexString(value, 20)) throw new TypeError('Provide the full expected wallet address.')
   const address = getAddress(value)
@@ -32,11 +63,13 @@ export function createHandoff({network, sender, recipient}) {
     }
     const {raw, gasLimit, maxFeePerGas, maxPriorityFeePerGas, ...summary} =
       inspectTransfer(chain, new Uint8Array(bytes), to, from)
-    return Object.freeze({
+    const payment = Object.freeze({
       ...summary, gasLimit: String(gasLimit), maxFeePerGas: String(maxFeePerGas),
       maxPriorityFeePerGas: String(maxPriorityFeePerGas),
       signedBytes: () => getBytes(raw)
     })
+    verified.add(payment)
+    return payment
   }
 
   function render(bytes) {

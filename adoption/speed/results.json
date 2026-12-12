@@ -1,0 +1,109 @@
+{
+  "command": "node adoption/speed/bench.mjs",
+  "system": {
+    "node": "v24.22.3",
+    "v8": "13.6.233.17-node.63",
+    "os": "Linux",
+    "kernel": "6.18.64",
+    "arch": "x64",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "availableParallelism": 4
+  },
+  "scope": "One archived local fixture in memory, serial calls. No physical, network or user trials.",
+  "sha256": {
+    "harness": "cbbae8d0ab368f685f210d11a67dcea78d6bc5eeef99698a211b9d0197e59515",
+    "codec": "c787cd7627253e1b6b3b635873f8574d3a69aacc749d26cae5691308e5067c2d",
+    "archive": "49aa0a005e8ca66410059bfc47eb59dadc398ab5628aeba7206af2eb72946bf9",
+    "playedWav": "a592fe3dfe324d00f9e6228484be32a541767740d2e89e36e9b246f153ff9aa3",
+    "payload": "6168c5a2cce1999761034695e91b2988cac97b11afba91cd5fef3a7bca18fdc1"
+  },
+  "payloadBytes": 180,
+  "samples": 785862,
+  "rate": 44100,
+  "mediaSeconds": 17.82,
+  "networkMs": null,
+  "decode": {
+    "warmups": 10,
+    "warmupFailures": 0,
+    "attempts": 100,
+    "failures": 0,
+    "threadCpuMs": {
+      "min": 19.777,
+      "p50": 23.982,
+      "p95": 29.025,
+      "max": 40.461
+    },
+    "wallMs": {
+      "min": 19.685,
+      "p50": 23.697,
+      "p95": 29.082,
+      "max": 48.158
+    }
+  },
+  "encode": {
+    "warmups": 10,
+    "warmupFailures": 0,
+    "attempts": 100,
+    "failures": 0,
+    "threadCpuMs": {
+      "min": 62.211,
+      "p50": 71.888,
+      "p95": 106.821,
+      "max": 115.594
+    },
+    "wallMs": {
+      "min": 63.226,
+      "p50": 71.845,
+      "p95": 110.796,
+      "max": 118.721
+    }
+  },
+  "arithmeticOnly": {
+    "budgets": [
+      {
+        "bytes": 181,
+        "fixed": true,
+        "protectedBytes": 276,
+        "slots": 198,
+        "slotMs": 90,
+        "seconds": 17.82
+      },
+      {
+        "bytes": 210,
+        "fixed": true,
+        "protectedBytes": 276,
+        "slots": 198,
+        "slotMs": 90,
+        "seconds": 17.82
+      },
+      {
+        "bytes": 181,
+        "fixed": false,
+        "protectedBytes": 247,
+        "slots": 179,
+        "slotMs": 90,
+        "seconds": 16.11
+      },
+      {
+        "bytes": 210,
+        "fixed": true,
+        "protectedBytes": 276,
+        "slots": 198,
+        "slotMs": 75,
+        "seconds": 14.85
+      },
+      {
+        "bytes": 181,
+        "fixed": false,
+        "protectedBytes": 247,
+        "slots": 179,
+        "slotMs": 75,
+        "seconds": 13.425
+      }
+    ],
+    "extraBytes": 1088,
+    "baseBytes": 181,
+    "frames": 7,
+    "seconds": 124.74
+  }
+}

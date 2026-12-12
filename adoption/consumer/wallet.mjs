@@ -1,6 +1,5 @@
 // This file runs inside the fresh consumer project. No reference wallet imports.
 import assert from 'node:assert/strict'
-import {createHash} from 'node:crypto'
 import {Worker} from 'node:worker_threads'
 import {createHandoff} from '@cryptomusic/handoff'
 import {
@@ -18,12 +17,15 @@ const abi = new Interface([
 
 // Send a structured clone of the PCM into a new receiver. No JS object or
 // transaction is shared between sender and decoder, even on replay.
-function capture(terms, samples, rate) {
+function capture(terms, samples, rate, history) {
   return new Promise((resolve, reject) => {
     const receiver = new Worker(new URL('./receive.mjs', import.meta.url), {
       workerData: {terms, samples, rate}
     })
-    receiver.once('message', resolve)
+    receiver.on('message', message => {
+      if (message.state === 'lookup') receiver.postMessage(history.get(message.key) ?? null)
+      else resolve(message)
+    })
     receiver.once('error', reject)
     receiver.once('exit', () => reject(new Error('No receiver result')))
   })
@@ -31,12 +33,19 @@ function capture(terms, samples, rate) {
 
 async function exercise(lab) {
   assert.equal(version, '6.17.0')
-  let requestId = 0, broadcasts = 0
-  async function rpc(method, ...params) {
-    if (method === 'eth_sendRawTransaction') broadcasts++
+  const history = new Map()
+  let requestId = 0
+  const attempts = {wallet: 0, harness: 0}
+  async function request(caller, method, params) {
+    if (method === 'eth_sendRawTransaction') attempts[caller]++
     const id = ++requestId
     const response = await lab.rpc({jsonrpc: '2.0', id, method, params})
-    assert.ok(response.id === id && !response.error)
+    assert.equal(response.id, id)
+    return response
+  }
+  async function rpc(method, ...params) {
+    const response = await request('wallet', method, params)
+    assert.ok(!response.error)
     return response.result
   }
   const view = async (name, args) => {
@@ -77,12 +86,8 @@ async function exercise(lab) {
   assert.ok(samples instanceof Float32Array)
   assert.equal(rate, 44100)
   assert.equal(samples.length, 785862)
-  const audio = {
-    sample_rate_hz: rate, mono_samples: samples.length, seconds: samples.length / rate,
-    pcm_sha256: createHash('sha256').update(samples).digest('hex')
-  }
-
-  const captured = await capture(terms, samples, rate)
+  const audio = {sample_rate_hz: rate, mono_samples: samples.length, seconds: samples.length / rate}
+  const reviews = []
   function verify(item) {
     assert.equal(item.state, 'captured')
     assert.equal(item.from, sender)
@@ -107,7 +112,20 @@ async function exercise(lab) {
     assert.equal(item.hash, hash)
     assert.ok(Buffer.from(item.bytes).equals(signed))
   }
-  verify(captured)
+  async function listen(expectedStatus) {
+    const item = await capture(terms, samples, rate, history)
+    verify(item)
+    const {key, repeated, status} = item.review
+    assert.equal(key, item.chainId + ':' + item.hash.toLowerCase())
+    assert.equal(repeated, history.has(key))
+    assert.equal(status, expectedStatus)
+    if (repeated) assert.equal(status, history.get(key).status)
+    else history.set(key, {chainId: item.chainId, hash: item.hash, status})
+    assert.equal(history.size, 1)
+    reviews.push({repeated, status, wallet_broadcasts_so_far: attempts.wallet})
+    return item
+  }
+  const captured = await listen('captured')
   const stranger = Wallet.createRandom().address
   const rejections = {}
   for (const [test, change] of Object.entries({
@@ -116,30 +134,33 @@ async function exercise(lab) {
     const disagree = {...terms, ...change}
     const other = createHandoff(disagree)
     assert.throws(() => other.render(signed))
-    const received = await capture(disagree, samples, rate)
+    const received = await capture(disagree, samples, rate, history)
     assert.equal(received.state, 'rejected')
     rejections[test] = {render: 'rejected', receive: received.state}
   }
-  const silence = await capture(terms, new Float32Array(samples.length), rate)
+  const silence = await capture(terms, new Float32Array(samples.length), rate, history)
   assert.equal(silence.state, 'no_signal')
   assert.deepEqual(await snapshot(), before)
   assert.equal(await rpc('eth_getTransactionReceipt', hash), null)
-  assert.equal(broadcasts, 0)
+  assert.equal(attempts.wallet, 0)
 
-  // The wallet looks up status and obtains an explicit approval before any
-  // broadcast. Replaying the capture with a fresh decoder reuses the receipt.
-  async function settle(item, approved) {
-    verify(item)
-    let receipt = await rpc('eth_getTransactionReceipt', item.hash)
-    const existing = receipt !== null
-    if (!existing) {
-      if (!approved) return {outcome: 'awaiting_approval'}
-      const accepted = await rpc('eth_sendRawTransaction', hexlify(item.bytes))
-      assert.equal(accepted, item.hash)
-      receipt = await rpc('eth_getTransactionReceipt', item.hash)
-    }
-    // This rehearsal mines immediately. A wallet must keep an absent or
-    // ambiguous receipt pending rather than authorize a replacement payment.
+  // Only an explicit approval of the saved payment can authorize its first
+  // submission. Recapture itself always reopens the existing wallet record.
+  async function submit(item, approved) {
+    const record = history.get(item.review.key)
+    if (item.review.repeated || record.status !== 'captured') return 'reopen'
+    if (!approved) return 'awaiting_approval'
+    assert.equal(await rpc('eth_getTransactionReceipt', item.hash), null)
+    record.status = 'unknown'
+    const accepted = await rpc('eth_sendRawTransaction', hexlify(item.bytes))
+    assert.equal(accepted, item.hash)
+    record.status = 'submitted'
+    return record.status
+  }
+
+  // Recheck canonical execution independently from any remembered status.
+  async function checkReceipt(item) {
+    const receipt = await rpc('eth_getTransactionReceipt', item.hash)
     assert.equal(receipt?.transactionHash, item.hash)
     assert.equal(receipt.status, '0x1')
     assert.equal(receipt.logs.length, 1)
@@ -154,12 +175,19 @@ async function exercise(lab) {
     const final = await rpc('eth_getBlockByNumber', 'finalized', false)
     assert.ok(Number(final.number) >= Number(block.number))
     assert.equal((await rpc('eth_getBlockByNumber', final.number, false)).hash, final.hash)
-    return {outcome: existing ? 'already_settled' : 'settled', receipt, finalized: Number(final.number)}
+    return {receipt, finalized: Number(final.number)}
   }
-  assert.equal((await settle(captured, false)).outcome, 'awaiting_approval')
-  assert.equal(broadcasts, 0)
-  const first = await settle(captured, true)
-  assert.equal(first.outcome, 'settled')
+
+  assert.equal(await submit(captured, false), 'awaiting_approval')
+  assert.equal(await submit(await listen('captured'), true), 'reopen')
+  assert.equal(attempts.wallet, 0)
+  assert.equal(await submit(captured, true), 'submitted')
+  // The lab mines immediately. The wallet has the accepted hash here and
+  // deliberately waits to read its receipt until after another capture.
+  assert.equal(await submit(await listen('submitted'), true), 'reopen')
+  assert.equal(attempts.wallet, 1)
+  const first = await checkReceipt(captured)
+  history.get(captured.review.key).status = 'finalized'
   const after = await snapshot()
   assert.equal(after.sender.units, '4000000')
   assert.equal(after.recipient.units, '1000000')
@@ -168,19 +196,38 @@ async function exercise(lab) {
   const fee = BigInt(first.receipt.gasUsed) * BigInt(first.receipt.effectiveGasPrice)
   assert.equal(BigInt(before.sender.wei) - BigInt(after.sender.wei), fee)
   assert.equal(before.recipient.wei, after.recipient.wei)
-  const replay = await settle(await capture(terms, samples, rate), true)
-  assert.equal(replay.outcome, 'already_settled')
-  assert.deepEqual(replay.receipt, first.receipt)
+  const replay = await listen('finalized')
+  assert.equal(await submit(replay, true), 'reopen')
+  assert.deepEqual((await checkReceipt(replay)).receipt, first.receipt)
   const afterReplay = await snapshot()
   assert.deepEqual(afterReplay, after)
-  assert.equal(broadcasts, 1)
+  assert.equal(attempts.wallet, 1)
+
+  // Separate test harness only. Intentionally bypass the wallet's history
+  // and relay the exact same envelope to this local chain. Its sender nonce
+  // has already been consumed, which prevents a second canonical execution.
+  const duplicate = await request('harness', 'eth_sendRawTransaction', [hexlify(signed)])
+  if (duplicate.error) {
+    // Invalid arguments at the fixture boundary would not test the chain.
+    assert.notEqual(duplicate.error.code, -32602)
+    assert.match(duplicate.error.message, /nonce|already known|already imported/i)
+  } else assert.equal(duplicate.result, hash)
+  assert.deepEqual((await checkReceipt(captured)).receipt, first.receipt)
+  const afterProbe = await snapshot()
+  assert.deepEqual(afterProbe, after)
+  assert.equal(attempts.wallet, 1)
+  assert.equal(attempts.harness, 1)
   return {
     ethers: version, chain_id: 31337, audio, silence: silence.state, rejections,
-    payment: {token, amount_units: String(units), signed_length: signed.length, hash, exact_captures: 2},
-    first: first.outcome, replay: replay.outcome, payment_broadcasts: broadcasts,
-    receipt_block: Number(first.receipt.blockNumber), simulated_finalized_block: first.finalized,
-    transfer_events: first.receipt.logs.length,
-    sender_fee_wei: String(fee), before, after, after_replay: afterReplay
+    payment: {amount_units: String(units), signed_length: signed.length, exact_captures: reviews.length},
+    reviews, wallet_history_rows: history.size, wallet_broadcasts: attempts.wallet,
+    harness_resubmissions: attempts.harness, total_raw_submissions: attempts.wallet + attempts.harness,
+    harness_outcome: duplicate.error ? 'rejected_by_local_chain' : 'same_hash',
+    execution_rule: 'A sender nonce can be consumed once on the canonical chain.',
+    canonical_receipt_unchanged: true, receipt_block: Number(first.receipt.blockNumber),
+    simulated_finalized_block: first.finalized, transfer_events: first.receipt.logs.length,
+    sender_fee_wei: String(fee), before, after, after_replay: afterReplay,
+    after_harness_resubmission: afterProbe
   }
 }
 

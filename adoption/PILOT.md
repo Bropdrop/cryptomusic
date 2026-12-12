@@ -4,6 +4,14 @@
 
 **Pending** — physical payment proof, user trials and wallet partnerships. The [SDK](sdk/README.md) encodes and checks a complete signed test transaction. The wallet owns signing and submission. Both parties must independently confirm addresses first. Without a camera, use previously verified contacts or compare the full addresses after copying.
 
+## What changed for SDK 0.1.1
+
+- **Add a comprehension check.** The [local consumer](consumer/result.json) showed four captures with one wallet broadcast. A second, deliberate raw submission by the harness did not change the ledger. After asking the unprompted comprehension question below, ask the receiver to explain a repeated capture before confirmation. Count a belief that capture means payment as a comprehension failure. A replay should reopen the same wallet record while the network enforces the nonce.
+- **Split the clock.** The [CPU benchmark](speed/README.md) found a 29.08 ms p95 wall time to decode one repeated digital file on a cloud host. The song lasts 17.82 seconds. Record setup, permission, wait for start, actual sound duration, decoder delay, review and any network wait separately on each device. Record the first reason for switching before suggesting alternatives. Follow the [decision gates](speed/README.md#proposed-decision-gates) before spending effort on faster tones. A protected-mode comparison would also have to time key authentication and both pairing messages. Keep the current trial on the standard local profile.
+- **Check integrability before recruiting pairs.** First run the [one-engineer exercise](evaluation/README.md). Preserve setup failures and unaided review time. If the integration needs coaching, fix and retest the docs with a fresh engineer before scaling recruitment. If the [phone run](field/README.md) misses a complete frame, address timing and capture reliability before changing payload speed. If either gate is missing, keep the comparison plan provisional.
+
+There are no field observations or outside-developer timings in this release. These changes are based on team-run software results. Do not adjust thresholds retrospectively.
+
 ## Spend in stages
 
 1. **Confirm demand.** With partner permission, count four weeks of eligible nearby reviews, camera-unavailable cases, conventional completions, failures and unknowns. Interview both roles about the last failure. Exclude generic payments and downloads.
@@ -43,7 +51,7 @@ A two-pair gap can arise by chance. Power a confirmatory study using observed co
 
 ## Partner and economics gates
 
-Confirm evaluation rights with the owner before inviting two independent wallet teams. Count invited → accepted → installed → successful two-device review → repeat use at week four. Track elapsed hours, support touches and all dropouts. Require both teams to integrate in ≤16 engineering hours each without maintainer code changes, reject wrong participants and unsupported chains, handle repeat hashes once, and demonstrate a working fallback. Require one team to repeat voluntarily and sponsor a larger test.
+After the first outside evaluation, use the [published terms](sdk/LICENSE) to plan a separate two-team follow-up with owner approval. Count invited → accepted → installed → successful two-device review → repeat use at week four. Track elapsed hours, support touches and all dropouts. Require both teams to integrate in ≤16 engineering hours each without maintainer code changes, reject wrong participants and unsupported chains, handle repeat hashes once, and demonstrate a working fallback. Require one team to repeat voluntarily and sponsor a larger test.
 
 **Illustrative CAD per month.** Assume 50,000 eligible reviews × 10% camera unavailable × 50% choosing audio = 2,500 uses. A 10-point completion lift × CAD 2 of avoided support per additional completion yields CAD 500. Deduct CAD 125 usage support at 5¢ each, CAD 100 operations and CAD 200 setup amortization (16 h × CAD 150 / 12 months). Net CAD 75 before licensing, legal, audit or acquisition costs. At five points the net is −CAD 175. Break-even is 8.5 points before those exclusions. Replace each assumption with partner data and include all costs. Voluntary selection can change the measured lift. Require positive conservative economics before expanding.
 

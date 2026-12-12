@@ -83,6 +83,7 @@ try{
   await local.click('#silent')
   assert.match(await local.innerText('#outcome'),/2 digital matches/)
   assert.match(await local.innerText('#verdict'),/1 distinct/)
+  assert.match(await local.innerText('#sub'),/status is still captured/)
   assert.equal(await local.evaluate(()=>tracks.length),0)
   check('Silent replay with no microphone')
   await local.click('#play')

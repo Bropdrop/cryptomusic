@@ -33,6 +33,7 @@ try {
   }
   const sdk = 'node_modules/@cryptomusic/handoff'
   const entry = lock.packages[sdk]
+  assert.equal(entry.version, '0.1.1')
   assert.equal(entry.resolved, 'file:handoff.tgz')
   assert.deepEqual(Object.keys(lock.packages).sort(), [...Object.keys(pinned), sdk].sort())
   assert.equal(entry.integrity, 'sha512-' + createHash('sha512').update(readFileSync(tarball)).digest('base64'))
@@ -51,7 +52,7 @@ try {
   const fixtureVersions = JSON.parse(readFileSync(new URL('pay/package-lock.json', root))).packages
   const report = {
     passed: true, started, completed: new Date().toISOString(),
-    command: 'node adoption/consumer/check.mjs adoption/dist/cryptomusic-handoff-0.1.0.tgz --record',
+    command: 'node adoption/consumer/check.mjs adoption/dist/cryptomusic-handoff-0.1.1.tgz --record',
     scope: 'A separate npm project run by this team. Digital mono PCM and a simulated local EVM only. No public transaction, hardware measurement or independent adoption.',
     environment: {
       node: process.version, npm: version('npm', ['--version']), platform: process.platform, arch: process.arch,

@@ -4,7 +4,10 @@ export type HandoffOptions = {
   sender: string
   recipient: string
 }
+declare const verified: unique symbol
+/** Keep the original instance. Re-inspect the signed bytes after serialization or a worker handoff. */
 export type Payment = Readonly<{
+  [verified]: true
   hash: string
   from: string
   to: string
@@ -29,3 +32,20 @@ export declare const profile: Readonly<{
   name: 'CM-PAY-1', sampleRate: 44100, durationMs: 17820, maxSeconds: 25, maxBytes: 210
 }>
 export declare function createHandoff(options: HandoffOptions): Handoff
+
+export type CaptureStatus = 'captured' | 'submitted' | 'included' | 'confirmed' | 'finalized' | 'reverted' | 'unknown'
+/** A trusted host wallet record. An optional stored key must match the canonical key. */
+export type CaptureRecord = Readonly<{
+  chainId: Payment['chainId']
+  hash: string
+  status: CaptureStatus
+  key?: string
+}>
+export type CaptureReview = Readonly<{
+  /** Decimal chain ID, a colon, and the lowercase 0x-prefixed transaction hash. */
+  key: string
+  repeated: boolean
+  status: CaptureStatus
+}>
+/** Reflect the host record, or report a capture when absent. No history writes or RPC calls. */
+export declare function reviewCapture(payment: Payment, previous?: CaptureRecord | null): CaptureReview
