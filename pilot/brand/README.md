@@ -36,6 +36,8 @@ node pilot/brand/print.mjs --cards "$CM_ORIGIN" "$END_UTC" .private/side-b-signs
 
 This renders two letter pages from [cards.html](cards.html). Print just the assigned page at each counter. Side A links to `/listen`. Side B links to `/c?id=53B10C0FFEE1`. Both include the public manual code. Use a trusted HTTPS origin without a trailing slash. For a remote operator, substitute the approved origin and the exact UTC timestamp ending in Z. The command does not contact or validate the served campaign. Check the URLs on an actual device and compare the defaults printed on the signs with the campaign before posting. Reprint after any change of host, quantity, time or terms. These are demonstration cards for 100 units and a 30-minute hold. Stock can run out earlier. Obtain brand approval before replacing the fictional terms or demo labels.
 
+Run `node pilot/brand/check_print.mjs` with Poppler's `pdfinfo` and `pdftoppm` on PATH to verify the brief page count and decode both QR codes from a freshly rendered PDF. The check uses a reserved, non-routable example domain and no camera. It does not verify phone scanning, signage legibility at a distance or site access.
+
 ## Rebuild and test the workbook
 
 Excel and LibreOffice users can edit the shipped file without a build. To regenerate the original assumptions, run the following in a separate environment with Python 3.12 and LibreOffice Calc's `soffice` command on PATH. Keep any edited workbook elsewhere first. The build replaces `economics.xlsx`.
