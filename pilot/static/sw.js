@@ -1,5 +1,5 @@
 // Cache only public app files on this origin. No API or credential-bearing response enters CacheStorage.
-const version='cm-shell-1'
+const version='cm-shell-2'
 const files=['index.html','app.js','style.css','mark.svg','sleeve.svg','ui.js','receiver.js','decoder.mjs',
   'decoder-worklet.js','vendor/bricolage-grotesque.woff2','vendor/dm-sans.woff2','vendor/qr.js']
   .map(name=>'/static/'+name)

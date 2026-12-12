@@ -1,15 +1,15 @@
-import {$,esc,date,money,icon,show,modal,confirmAction,pending,api,on,submit,operation,message,problem,scan} from './ui.js'
+import {$,esc,date,money,icon,show,modal,confirmAction,pending,api,on,submit,operation,message,problem,scan,SIDE_B,logo,campaignQuery} from './ui.js'
 
-let demo, role
+let demo, role, campaigns, selected
 const names = {
   listener_opened:'Listener opened',listening_started:'Listening started',candidate_decoded:'Signal candidate',
   campaign_resolved:'Campaign matched',offer_displayed:'Offer shown',claim_requested:'Claim requested',
   coupon_issued:'Coupon reserved',coupon_redeemed:'Coupon redeemed',allocation_released:'Reservation released'
 }
-const sourceNames={digital:'Digital demo',audio:'Microphone',qr:'QR',manual:'Manual',file:'File'}
+const sourceNames={digital:'Digital demo',audio:'Microphone',qr:'QR',manual:'Manual',file:'File',link:'Direct link'}
 const clean = text => text.replace(/[\s-]/g,'').toUpperCase()
 const pair = (name,value)=>`<div class="label-pair"><span>${name}</span><b>${value}</b></div>`
-const staffLabel = ()=>`<div class="row between"><span class="minor">${role==='manager'?'Campaign manager':'Side B Coffee · Till'}</span>
+const staffLabel = ()=>`<div class="row between"><span class="minor">${role==='manager'?'Campaign manager':'Merchant till'}</span>
   <button class="link" id="logout">Sign out</button></div>`
 function logout() {
   on('#logout',async()=>{
@@ -18,14 +18,16 @@ function logout() {
   })
 }
 
-export function staff(session, expected) {
+export function staff(session, expected, entry) {
+  campaigns=session.campaigns
+  selected=entry
   demo=session.demo
   role=expected
   if (session.role!==role) {
     const title=role==='merchant'?'Merchant till':'Campaign manager'
     show(`<section class="panel card ink stack">
       <div class="eyebrow">${icon('lock')} Staff access</div>
-      <h1>${title}</h1><p>${role==='merchant'?'Check a coupon and confirm the coffee purchase.':'Manage the Side B Coffee offer, spending limits and results.'}</p>
+      <h1>${title}</h1><p>${role==='merchant'?'Check a coupon and confirm the purchase meets its terms.':'Review offers, spending limits and results.'}</p>
       <form id="access" class="stack">${demo?`<p class="callout">Demo access · Fictional transactions only. Anyone with this demo can open the staff views.</p>`:
         '<label>One-time staff code<input name="token" type="password" autocomplete="one-time-code" required></label>'}
         <p role="alert" class="bad"></p><button id="login" class="btn">${demo?'Open demo':'Sign in'} ${icon('arrow')}</button>
@@ -59,13 +61,14 @@ function enter() {
   on('#reconcile',()=>manager?configure(prior):redeem(prior))
 }
 
-function till(location='Harbour',reason='') {
+function till(location=selected.locations[0],reason='') {
+  const stores=[...new Set(campaigns.flatMap(c=>c.locations))]
   show(`<section class="panel stack">
     ${staffLabel()}
     <article class="card ink stack">
       <div><h1>Check a coupon</h1><p>Scan the customer’s wallet QR or enter the code shown below it.</p></div>
       <form id="check" class="stack">
-        <label>Counter<select name="location" id="location">${['Harbour','Market'].map(name=>`<option ${name===location?'selected':''}>${name}</option>`).join('')}</select></label>
+        <label>Participating location<select name="location" id="location">${stores.map(name=>`<option value="${esc(name)}" ${name===location?'selected':''}>${esc(name)}</option>`).join('')}</select></label>
         <label>Coupon code<input id="code" required name="code" placeholder="26 letters and digits" maxlength="48" autocapitalize="characters" autocomplete="off" spellcheck="false"></label>
         <button type="button" class="btn outline" id="scan">${icon('scan')} Scan QR</button>
         <p class="bad" role="alert">${reason?message(reason):''}</p>
@@ -95,21 +98,27 @@ function till(location='Harbour',reason='') {
 }
 
 function review(c,location) {
+  const legacy=c.id===SIDE_B
+  const field=legacy?'coffee':'eligible'
+  const confirmation=legacy?'I confirm a regular or large brewed coffee purchase.':
+    'I confirm the purchase meets all the offer conditions above.'
   show(`<section class="panel stack">${staffLabel()}
     <article class="card ink stack">
+      <div class="row">${logo(c)}<b>${esc(c.name)}</b></div>
       <span class="tag">Valid · Reserved</span><div><h1>${esc(c.offer)}</h1><p>${esc(c.terms)}</p></div>
       <div class="stack tight">${pair('Counter',esc(location))}${pair('Coupon','•••• '+esc(c.code.slice(-6)))}
         ${pair('Discount',money(c.face_cents)+' CAD')}${pair('Expires',date(c.expires_at))}</div>
       <hr class="dash">
-      <label class="row check"><input type="checkbox" id="coffee">I confirm a regular or large brewed coffee purchase.</label>
+      <label class="row check"><input type="checkbox" id="${field}">${confirmation}</label>
       <p class="hint">Merchant attestation · ${demo?'Fictional sale. ':''}No cash register connection.</p>
       <button class="btn" disabled id="redeem">Redeem coupon ${icon('check')}</button>
     </article><button class="link" id="back">Cancel check</button>
   </section>`)
   logout()
-  $('#coffee').onchange=()=>{$('#redeem').disabled=!$('#coffee').checked}
+  const consent=$('#'+field)
+  consent.onchange=()=>{$('#redeem').disabled=!consent.checked}
   on('#back',()=>till(location))
-  on('#redeem',()=>redeem({code:c.code,location,coffee:$('#coffee').checked}))
+  on('#redeem',()=>redeem({id:c.id,code:c.code,location,[field]:consent.checked}))
 }
 function redeem(data) {
   return operation('redeem',data,result=>{
@@ -117,7 +126,7 @@ function redeem(data) {
     show(`<section class="panel stack">${staffLabel()}
       <article class="card ink stack">${q?`
         <span class="tag">Recorded online</span>
-        <div><h1>Redeemed</h1><p>One free oatcake for this coffee purchase.</p></div>
+        <div><h1>Redeemed</h1><p>${esc(q.name)} · ${esc(q.offer)}</p></div>
         <div class="callout">${pair('Discount',money(q.face_cents)+' CAD')}${pair('Counter',esc(data.location))}</div>
         ${pair('Coupon','•••• '+esc(q.code.slice(-6)))}${pair('Recorded',date(q.redeemed_at))}`:
         `<h1>Redemption declined</h1><p class="bad" role="alert">${message(result.reason)}</p>`}
@@ -134,7 +143,7 @@ function conversion(row) {
   return `${row.converted}/${row.denominator} · ${Math.round(100*row.ratio)}%`
 }
 function reporting(d) {
-  const sources=Object.entries(d.sources)
+  const sources=['audio','digital','link','qr','manual','file'].map(key=>[key,d.sources[key]||{}])
   const timings=Object.entries(d.latencies)
   const issues=Object.entries(d.errors)
   return `<div class="dashgrid">
@@ -145,9 +154,10 @@ function reporting(d) {
       </tbody></table>
       <p class="hint">* Reported by the browser. Other steps come from service records. Codes can skip listening. Sessions can appear via several paths.</p>
       <h3>Access paths</h3>
-      ${sources.length?`<table><thead><tr><th>Reported source</th><th>Shown</th><th>Issued</th><th>Used</th></tr></thead>
-        <tbody>${sources.map(([k,s])=>`<tr><td>${esc(sourceNames[k])}</td><td>${s.offer_displayed||0}</td><td>${s.coupon_issued||0}</td><td>${s.coupon_redeemed||0}</td></tr>`).join('')}</tbody></table>`:'<p class="hint">No activity yet. Try the listener to see the first results.</p>'}
-      <p class="hint">Event counts by reported source. Shared codes and session changes are possible. These counts don’t prove ad exposure, unique people or additional sales.</p>
+      ${Object.keys(d.sources).length?'':'<p class="hint">No activity yet. Open the listener to see the first results.</p>'}
+      <table id="access-paths"><thead><tr><th>Source</th><th>Shown</th><th>Issued</th><th>Used</th></tr></thead>
+        <tbody>${sources.map(([k,s])=>`<tr data-source="${k}"><td>${esc(sourceNames[k])}</td><td>${s.offer_displayed||0}</td><td>${s.coupon_issued||0}</td><td>${s.coupon_redeemed||0}</td></tr>`).join('')}</tbody></table>
+      <p class="hint">Event counts by access path. Shared codes and session changes are possible. These counts don’t prove ad exposure, unique people or additional sales.</p>
     </section>
     <div class="stack">
       <section class="card stack"><h3>Time to offer</h3>
@@ -165,17 +175,22 @@ function reporting(d) {
 }
 async function dashboard(notice='') {
   let d
-  try {d=await api('dashboard')} catch {return problem()}
+  const params=campaignQuery(selected.id)
+  try {d=await api('dashboard'+params)} catch {return problem()}
   if (!d.campaign) return problem(d.reason)
   const c=d.campaign, closed=c.status==='revoked'
   show(`<section class="dashboard stack">
     ${staffLabel()}
-    <div class="row between"><div class="row"><h1>${esc(c.name)}</h1><span class="tag ${c.status==='active'?'':'grey'}">${esc(c.status)}</span></div>
+    ${demo?`<div class="campaign-switch">
+      <label>Campaign<select id="campaign-picker">${campaigns.map(option=>`<option value="${option.id}" ${option.id===c.id?'selected':''}>${esc(option.name)} · ${esc(option.offer)} · ${option.id.slice(-4)}</option>`).join('')}</select></label>
+      <a href="/studio${params}" class="link">${params?'View in Studio':'Open Studio'} ${icon('arrow')}</a>
+    </div>`:''}
+    <div class="row between"><div class="row">${logo(c)}<h1>${esc(c.name)}</h1><span class="tag ${c.status==='active'?'':'grey'}">${esc(c.status)}</span></div>
       <div class="row"><button class="btn outline" id="reload" aria-label="Refresh">${icon('refresh')}<span>Refresh</span></button>
       ${closed?'':`<button class="btn outline" id="pause">${c.paused?'Resume':'Pause'} claims</button>
         <button class="btn" id="settings">Setup</button>`}</div></div>
-    <div><p>${esc(c.terms)} ${c.locations.map(esc).join(' & ')} · Ends ${date(c.ends_at)}</p>
-      <p class="hint">${demo?'Demo data · Fictional sales · ':''}As of ${date(d.to_at)} · Amounts in CAD</p></div>
+    <div><p><b>${esc(c.offer)}</b> · ${esc(c.terms)} ${c.locations.map(esc).join(' & ')} · Ends ${date(c.ends_at)}</p>
+      <p class="hint">${demo?'Evaluation data · Fictional sales · ':''}As of ${date(d.to_at)} · Amounts in CAD</p></div>
     ${notice?`<p role="status" class="callout">${esc(notice)}</p>`:''}
     <div class="grid3">
       <article class="card dark stack tight"><span class="minor">Remaining allocation</span>
@@ -188,21 +203,39 @@ async function dashboard(notice='') {
         <p class="muted">${money(c.budget_cents)} maximum liability</p></article>
     </div>
     <div class="row between"><p class="hint">Face value ${money(c.face_cents)} each. Fulfilment cost is tracked separately by the merchant.</p>
-      <div class="row"><a class="link" download href="/api/export.csv">Export CSV</a><a class="link" download href="/api/export.json">JSON</a></div></div>
+      <div class="row"><a class="link" download href="/api/export.csv${params}">Export CSV</a><a class="link" download href="/api/export.json${params}">JSON</a></div></div>
     ${reporting(d)}
   </section>`)
   logout()
+  if ($('#campaign-picker')) $('#campaign-picker').onchange=e=>location.assign('/campaign?id='+e.target.value)
   on('#more',()=>{document.querySelectorAll('.older').forEach(el=>el.hidden=false);$('#more').remove()})
   on('#reload',()=>dashboard())
   on('#settings',()=>setup(c))
   on('#pause',()=>configure({action:c.paused?'resume':'pause'}))
 }
 function configure(data) {
-  return operation('config',data,r=>dashboard(r.outcome==='success'?
+  const request=data.key?data:{...data,id:selected.id}
+  return operation('config',request,r=>{
+    const id=request.id||SIDE_B
+    if (id!==selected.id) return location.assign('/campaign?id='+id)
+    return dashboard(r.outcome==='success'?
     ({pause:'Claims paused. Reserved coupons remain valid.',resume:'Pause removed. Dates and limits still apply.',edit:'Campaign settings saved.',revoke:'Campaign withdrawn. All active reservations released.'})[data.action]:
-    message(r.reason)))
+      message(r.reason))
+  })
 }
 function setup(c) {
+  if (c.id!==SIDE_B) {
+    modal('Campaign setup',`<div class="stack">
+      <p>Published terms are fixed. You can pause claims or withdraw the offer here.</p>
+      ${pair('Starts',date(c.starts_at))}
+      ${pair('Ends',date(c.ends_at))}
+      ${pair('Quantity',c.quantity)}
+      ${pair('Reservation',c.lifetime_minutes+' minutes')}
+      ${pair('Liability cap',money(c.budget_cents)+' CAD')}
+      <a class="btn" href="/studio?id=${c.id}">View in Studio ${icon('arrow')}</a>
+      <button class="link" id="revoke">Emergency withdrawal</button></div>`)
+    return bindRevoke()
+  }
   const datetime=(key,label)=>`<label>${label} (UTC)<input type="datetime-local" step="1" required name="${key}" value="${c[key].slice(0,19)}"></label>`
   const dialog=modal('Campaign setup',`<form class="stack" id="edit">
     <p>${esc(c.offer)} · ${money(c.face_cents)} CAD each · ${c.locations.map(esc).join(' & ')}</p>
@@ -228,5 +261,8 @@ function setup(c) {
     dialog.close()
     configure(request)
   })
+  bindRevoke()
+}
+function bindRevoke() {
   on('#revoke',()=>confirmAction('Withdraw this offer?', 'All reserved coupons will be revoked immediately. The service will log the action. This cannot be undone.', 'Withdraw and revoke',()=>configure({action:'revoke'})))
 }

@@ -14,6 +14,14 @@ export const on = (selector, fn) => { if ($(selector)) $(selector).onclick = fn 
 export const submit = (selector, fn) => {
   $(selector).onsubmit = e => { e.preventDefault(); fn(Object.fromEntries(new FormData(e.target))) }
 }
+export const SIDE_B = '53B10C0FFEE1'
+export const validId = id => typeof id==='string' && /^[A-F0-9]{12}$/.test(id)
+export const campaignQuery = id => validId(id) && id!==SIDE_B ? '?id='+id : ''
+export const media = (id, file) => '/studio/media/'+encodeURIComponent(id)+'/'+file
+export function logo(c) {
+  if (!c.has_logo || !validId(c.id)) return ''
+  return `<img class="brand-logo" src="${media(c.id,'logo.png')}" width="48" height="48" alt="">`
+}
 const paths = {
   mic:'M9 5a3 3 0 1 1 6 0v6a3 3 0 1 1-6 0z M5 10v1a7 7 0 1 0 14 0v-1M12 18v4M9 22h6',
   play:'M6 4v16l13-8Z', stop:'M5 5h14v14H5Z', close:'M6 6l12 12M18 6 6 18',
@@ -90,11 +98,14 @@ const errors = {
   paused:'New claims are paused. Existing reservations are still valid.',
   scheduled:'This offer hasn’t started yet.', ended:'This offer has ended.',
   revoked:'This offer has been withdrawn.', cancelled:'This reservation was cancelled.',
-  exhausted:'All available oatcakes are reserved or redeemed. Check back for released spots.',
+  exhausted:'All available coupons are reserved or redeemed. Check back for released spots.',
   already_used:'Already used. This coupon cannot be redeemed again.', expired:'This coupon has expired.',
   wrong_location:'This location is outside the offer.', wrong_merchant:'This coupon belongs to a different merchant.',
   unknown_coupon:'Coupon unavailable. Check the code and participating merchant.',
   rate_limited:'Too many requests. Please wait one minute before retrying.',
+  eligibility_required:'Confirm the eligible purchase and offer conditions before redeeming.',
+  campaign_mismatch:'This code belongs to another campaign. Check the campaign and try again.',
+  frozen_terms:'Published campaign terms are fixed. Create a new version in Studio.',
   coffee_required:'Confirm an eligible coffee purchase before redeeming.',
   unauthorized:'Staff access needed. Sign in again.', session_changed:'Your session changed. Open the wallet to check before trying again.', session_required:'Enable cookies and reopen the listener.',
   frozen_window:'The dates would invalidate a current reservation.',

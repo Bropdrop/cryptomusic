@@ -24,7 +24,8 @@ async function fileBytes(file, signal) {
     // Only the app's own demo tracks are ever requested. A picked file is
     // used directly, and the decoder never supplies a URL.
     const url = new URL(file, location.href);
-    if (url.origin !== location.origin || !url.pathname.startsWith('/audio/')) throw issue('unsupported');
+    const studio = /^\/studio\/media\/[0-9A-F]{12}\/ad\.mp3$/.test(url.pathname);
+    if (url.origin !== location.origin || (!url.pathname.startsWith('/audio/') && !studio)) throw issue('unsupported');
     const response = await fetch(url, {signal, redirect: 'error'});
     if (!response.ok) throw issue('network');
     file = await response.blob();

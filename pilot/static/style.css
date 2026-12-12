@@ -191,3 +191,56 @@ audio{width:100%}
  .dashboard .btn{padding-inline:14px}
  .dashboard .row{gap:9px}
 }
+/* Published evaluation campaigns can have long names and wide or tall art. */
+main.wrap{grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+.hero>*,.track div,.row>div,.row>h2,.label-pair b,.campaign-switch label{min-width:0}
+.brand-title span{color:var(--teal)}
+.brand-title{font-size:clamp(44px,5.6vw,78px);line-height:1}
+.brand-logo{display:block;flex:none;object-fit:contain;width:46px;height:46px;background:var(--white);border-radius:10px;padding:3px}
+.campaign-art{height:auto;max-height:clamp(210px,40vw,440px);background:#efece1;object-fit:contain}
+.ticket-art{display:block;width:100%;height:clamp(110px,26vw,185px);object-fit:contain;background:#efece1}
+.campaign-disc{display:grid;place-items:center;aspect-ratio:4/3;border-bottom:1.7px solid;overflow:hidden;
+ background:repeating-radial-gradient(circle at 92% 135%,var(--orange) 0 7%,#fa774d 7% 8%)}
+.campaign-disc>div{display:grid;place-items:center;aspect-ratio:1;width:65%;border-radius:50%;
+ background:radial-gradient(var(--white) 0 28%,transparent 28.4%),
+ repeating-radial-gradient(var(--ink) 0 1.6%,#31302b 1.9% 2.45%);box-shadow:6px 9px 0 #141a1640}
+.campaign-disc .brand-logo,.campaign-disc svg{width:28%;height:28%;color:var(--teal);padding:0}
+.ticket-top .brand-logo{width:40px;height:40px}
+.campaign-switch{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px}
+.campaign-switch .link{min-height:51px}
+.hero:has(.brand-title){grid-template-columns:minmax(0,1.06fr) minmax(0,1fr)}
+.dashboard .card .big{font-size:clamp(33px,4.3vw,56px)}
+@media(max-width:1060px) and (min-width:761px){
+ .top{gap:22px}.top nav{gap:16px}.top nav a{font-size:14px}.top .logo{font-size:24px}
+ .top .logo img{width:32px;height:32px}
+}
+@media(max-width:860px) and (min-width:761px){
+ .top{gap:12px}.top nav{gap:10px}.top .environment{padding:6px 9px}
+}
+@media(max-width:760px){
+ .hero:has(.brand-title){grid-template-columns:minmax(0,1fr)}
+ .brand-title{font-size:clamp(38px,10.8vw,54px)}
+ .brand-logo{width:38px;height:38px}
+ .campaign-disc{aspect-ratio:1.88}
+ .campaign-disc>div{width:48%}
+ .track:has(.brand-logo){display:grid;grid-template-columns:auto minmax(0,1fr)}
+ .track:has(.brand-logo) .btn{grid-column:1/-1}
+ .ticket-top>.row{gap:9px}
+ .campaign-switch{grid-template-columns:minmax(0,1fr);gap:2px}
+ .campaign-switch .link{justify-self:start}
+ .dashboard .card .big{font-size:clamp(36px,10vw,48px)}
+}
+@media(max-width:404px){
+ nav{gap:5px}
+ nav a{font-size:13px;letter-spacing:-.02em}
+}
+@media(max-width:355px){
+ .wrap{width:92%}
+ nav{gap:4px}
+ nav a{font-size:12px}
+ .top .logo{font-size:22px}
+ .top .environment{font-size:9px;padding:5px 8px}
+ .ticket-top{padding-inline:12px}
+ .live{padding:17px}
+ .dashboard .card{padding-inline:13px}
+}
