@@ -1,20 +1,21 @@
 {
   "profile": "CM-ID-2X",
   "method": "offline fixed clock, synthetic, research only",
-  "revision": "57912a7e3f470f5b591f18f601b6623f7436a943",
+  "revision": "fb1d8c472540ef25b4947a0dfbe01d08b08c4f57",
   "command": "OPENBLAS_NUM_THREADS=1 python pilot/audio/short_research.py",
-  "inputs_manifest": "8807673724a72e14f2e58cd2bcfb35861d5a07948cc250d0dbafb1c3cb4229ff",
+  "inputs_manifest": "5a690336bf5d0f62ddeb4cad48b0e2db154c622b9c5d65f7743ea80c39d09153",
   "seed": 2112,
   "slot_s": 0.15,
   "reserved_s": 6.375,
   "notes": 42,
   "positive_trials": 35,
-  "recovered": 17,
+  "recovered": 15,
   "recovered_per_five": {
-    "clean": 5,
-    "MP3 128k": 5,
+    "clean": 3,
+    "MP3 128k": 3,
     "white SIR 0 dB": 5,
-    "synthetic speech SIR 0 dB": 2
+    "synthetic speech SIR 0 dB": 3,
+    "pitch and speed x1.01": 1
   },
   "incorrect_ids": 0,
   "negative_trials": 3,
@@ -26,8 +27,8 @@
       "start_s": 0.275,
       "id": "53B10C0FFEE1",
       "reason": null,
-      "edits": 1,
-      "sha256_pcm_f32le": "0c0e009fc11495379fe0418de6cf253d6b9316706866eab29bbd91e1a9b55a6c"
+      "edits": 0,
+      "sha256_pcm_f32le": "5ccf11c513c26941dbd2ed83e35fb040aafbd44f92f1dd762ccbf793dd72f572"
     },
     {
       "condition": "MP3 128k",
@@ -35,8 +36,8 @@
       "start_s": 0.275,
       "id": "53B10C0FFEE1",
       "reason": null,
-      "edits": 1,
-      "sha256_pcm_f32le": "baf7d3f3f5a97bce86cbfa6e424a9e601f3639c3aa85d135c84c87d1d014bb1b"
+      "edits": 0,
+      "sha256_pcm_f32le": "2dd921cd283f8f0cb2fc95fb1efbf4d36af6516e91d7fb6cd412b66e14b72bdb"
     },
     {
       "condition": "white SIR 0 dB",
@@ -45,7 +46,7 @@
       "id": "53B10C0FFEE1",
       "reason": null,
       "edits": 1,
-      "sha256_pcm_f32le": "9f6478ca198083e9b6000b5142a126732ae99467c20d4497b69eabd97f997e9f"
+      "sha256_pcm_f32le": "ce0e713ea5e4f8d06f5920777ad75115deb38aab5ef40fc5bdddfb3f579c2901"
     },
     {
       "condition": "synthetic speech SIR 0 dB",
@@ -54,14 +55,14 @@
       "id": "53B10C0FFEE1",
       "reason": null,
       "edits": 3,
-      "sha256_pcm_f32le": "cf4d936db1507468ff63efdd24da63e68059d89e2e196f5b307c8cf9b5010a5f"
+      "sha256_pcm_f32le": "e153351296094473436d211b4f3bd99f39e9548e25e3dfc2a74565c5fb7ca3ca"
     },
     {
       "condition": "in-band music SIR 0 dB",
       "expected": "53B10C0FFEE1",
       "reason": "sync",
       "id": null,
-      "sha256_pcm_f32le": "2410f9d25e906de9d3f7d41ce88edd594ce141736fd7e14db0afcb38c774027c"
+      "sha256_pcm_f32le": "44214a252e3825c4fc57dfcc60a8a446f4276f9ecf4cd1aa77bd46de67cf564b"
     },
     {
       "condition": "pitch and speed x0.99",
@@ -69,7 +70,7 @@
       "start_s": 0.29,
       "id": null,
       "reason": "RS",
-      "sha256_pcm_f32le": "15d7fcfe586cbccbea5e117a274709dea42eb618deea9ba4af44bb69224d5433"
+      "sha256_pcm_f32le": "31e394c6f9711c78ea739b09d215b57debd52b09191c0d78ebe171dc3cee0f37"
     },
     {
       "condition": "pitch and speed x1.01",
@@ -77,7 +78,7 @@
       "start_s": 0.27,
       "id": null,
       "reason": "RS",
-      "sha256_pcm_f32le": "86b16652ceb3c250238392f3d7b950834904269163efd590067f184241984a2b"
+      "sha256_pcm_f32le": "f06e6b3c4935ef20bc4cfe694922c08c1e68efcb2570a31cac0175c6fc51122c"
     },
     {
       "condition": "clean",
@@ -85,8 +86,8 @@
       "start_s": 0.52,
       "id": "927711884541",
       "reason": null,
-      "edits": 1,
-      "sha256_pcm_f32le": "001caab45f2f54ef9237e2c844ae1611889bb718e418683f15ab5502b985109f"
+      "edits": 0,
+      "sha256_pcm_f32le": "d69fb5f61b7f22b46b723b8d6bc288869234d668f5ccd7ee5c40b9cdb6f77ad7"
     },
     {
       "condition": "MP3 128k",
@@ -94,8 +95,8 @@
       "start_s": 0.52,
       "id": "927711884541",
       "reason": null,
-      "edits": 1,
-      "sha256_pcm_f32le": "11ca5800f3cd1f530e5f93f6c57c628b34200710b5e6cd2076a6dd71d4e8a0ab"
+      "edits": 0,
+      "sha256_pcm_f32le": "b885f99640af3f24a6b17be085800f7999af93b97032e0e4588e017045439551"
     },
     {
       "condition": "white SIR 0 dB",
@@ -104,7 +105,7 @@
       "id": "927711884541",
       "reason": null,
       "edits": 0,
-      "sha256_pcm_f32le": "61c034a01ea50593ee05143c46c9ccab475290024d625514a8d6dddc24341599"
+      "sha256_pcm_f32le": "611eb429dd841211c03d79ac2034ea499f5178f8729792fe8317cd6772d0adc6"
     },
     {
       "condition": "synthetic speech SIR 0 dB",
@@ -113,14 +114,14 @@
       "id": "927711884541",
       "reason": null,
       "edits": 4,
-      "sha256_pcm_f32le": "3248dd3e087476ee830ccebf5996a9517d257a35cbdc82c98eaca32319c3b6b4"
+      "sha256_pcm_f32le": "c0f30dc0669abd4da610e5241f637543ca312ec5e2a6ef15f6014b2ded69ab6a"
     },
     {
       "condition": "in-band music SIR 0 dB",
       "expected": "927711884541",
       "reason": "sync",
       "id": null,
-      "sha256_pcm_f32le": "3f2613ab347eaa0576aae0b20f92279be19a43ef7417ea5d0a3db78bd8fdd184"
+      "sha256_pcm_f32le": "554562b4a32361a054b69519927316f17aacd1d30615d9c9be3e72a0a655e4f2"
     },
     {
       "condition": "pitch and speed x0.99",
@@ -128,33 +129,32 @@
       "start_s": 0.54,
       "id": null,
       "reason": "RS",
-      "sha256_pcm_f32le": "5c68081dad0193b8f46d48edac3f0aa9cd84fa1e523e92cf9881d255d50d1381"
+      "sha256_pcm_f32le": "617d411dfa0eed9dbf2583151e281497b52dc48efbe4cfe86163eff4a20375cc"
     },
     {
       "condition": "pitch and speed x1.01",
       "expected": "927711884541",
       "start_s": 0.51,
-      "id": null,
-      "reason": "RS",
-      "sha256_pcm_f32le": "be72b10278e0b6f041b0bbb074bc003375757b3a43a304668fcce9b48748ffad"
+      "id": "927711884541",
+      "reason": null,
+      "edits": 3,
+      "sha256_pcm_f32le": "3077b2e535490ab7f783cf65a27ae1f851a66808909bd3f04779ed8f798da957"
     },
     {
       "condition": "clean",
       "expected": "15857EAABAC8",
       "start_s": 1.3,
-      "id": "15857EAABAC8",
-      "reason": null,
-      "edits": 3,
-      "sha256_pcm_f32le": "3d1c2c95a97f2e8d5c5e9f9ad8a2f0aec701960ddeb26a4fb07beb7d9b876a7b"
+      "id": null,
+      "reason": "RS",
+      "sha256_pcm_f32le": "3fbf88540aa7fbcb28c90f7547a57b64b46f08120d38bb0a33f09d05fbf3458f"
     },
     {
       "condition": "MP3 128k",
       "expected": "15857EAABAC8",
       "start_s": 1.3,
-      "id": "15857EAABAC8",
-      "reason": null,
-      "edits": 3,
-      "sha256_pcm_f32le": "9d48f40eaa29021f9dd3e9f1e90fdec44b577b5d1aeebab4af9f2a8ad30efa6b"
+      "id": null,
+      "reason": "RS",
+      "sha256_pcm_f32le": "6a7f864968d028cdf21806617567acff80f512bb80f2b0a354035e6595d53031"
     },
     {
       "condition": "white SIR 0 dB",
@@ -162,23 +162,23 @@
       "start_s": 1.305,
       "id": "15857EAABAC8",
       "reason": null,
-      "edits": 1,
-      "sha256_pcm_f32le": "1bace7b94d333bf38135a43f58000e17073729ca2ba9c1b247cb7b32b9606da4"
+      "edits": 2,
+      "sha256_pcm_f32le": "05ebf5477ab7b694de019b6dc7aa920607d7a358161303868c87e8047e92b27e"
     },
     {
       "condition": "synthetic speech SIR 0 dB",
       "expected": "15857EAABAC8",
-      "start_s": 1.305,
+      "start_s": 1.3,
       "id": null,
       "reason": "RS",
-      "sha256_pcm_f32le": "1518b9ca6c894bcf1fc956ee1a4aa750c2edabcfa750d40b6f2973c4801b9dc7"
+      "sha256_pcm_f32le": "094b508abfdd6e4d2170179982e0c695b06c63c01db3f2b2fbccf05c1adff138"
     },
     {
       "condition": "in-band music SIR 0 dB",
       "expected": "15857EAABAC8",
       "reason": "sync",
       "id": null,
-      "sha256_pcm_f32le": "b4cf4c8e91669aa6e996d34c04c37f3a2008d5ba5330b7d780b90e10c7d3ac7b"
+      "sha256_pcm_f32le": "4480f78193585ef2407cf322cb18729c174d02f265a1ef4ead3dcf0529ea7332"
     },
     {
       "condition": "pitch and speed x0.99",
@@ -186,7 +186,7 @@
       "start_s": 1.33,
       "id": null,
       "reason": "RS",
-      "sha256_pcm_f32le": "38292a754c51f5c689c975bb5020ecf2267ab4f31a50217307704b51fd622335"
+      "sha256_pcm_f32le": "97b3064fca7445a74340bb05e4781c47e3717d5c2ecf6e8ef259de92f9b7f16b"
     },
     {
       "condition": "pitch and speed x1.01",
@@ -194,25 +194,23 @@
       "start_s": 1.29,
       "id": null,
       "reason": "RS",
-      "sha256_pcm_f32le": "49101f66d6579871f01a68f056d9ca76c4c968ad9c2a30f96fe1104756d41706"
+      "sha256_pcm_f32le": "a1a5ee1c08937c2d1f92675c87dab943c1dba5d444a432d7cce2a64a29702cf4"
     },
     {
       "condition": "clean",
       "expected": "23263DAF1E8C",
       "start_s": 1.17,
-      "id": "23263DAF1E8C",
-      "reason": null,
-      "edits": 2,
-      "sha256_pcm_f32le": "0427534e8118ac5fa458e3e0a636429538047048d77366a50f88dddcb2c43565"
+      "id": null,
+      "reason": "RS",
+      "sha256_pcm_f32le": "eda8beca31798bd78ba34f52c144bc6eb685084ff1ab7325f5b7523fb1635242"
     },
     {
       "condition": "MP3 128k",
       "expected": "23263DAF1E8C",
       "start_s": 1.17,
-      "id": "23263DAF1E8C",
-      "reason": null,
-      "edits": 2,
-      "sha256_pcm_f32le": "1e064e2e9fdb8ecfeced7900a483cf2445b3d08b6fa24dc1c3e5a70aefc0993b"
+      "id": null,
+      "reason": "RS",
+      "sha256_pcm_f32le": "2b082d961229ee8aa478a1671d1619f6025dc3ff870d780fa32bc7b3d98a4143"
     },
     {
       "condition": "white SIR 0 dB",
@@ -220,8 +218,8 @@
       "start_s": 1.175,
       "id": "23263DAF1E8C",
       "reason": null,
-      "edits": 1,
-      "sha256_pcm_f32le": "4f7a2167650767d6bd19142e6960b4dc0865169b1db2c2f6aed07af45b443f1f"
+      "edits": 0,
+      "sha256_pcm_f32le": "d78c7a1a656319e956bfc5eba4452f3f83505a01fb68a5eced79b338002d60cd"
     },
     {
       "condition": "synthetic speech SIR 0 dB",
@@ -229,14 +227,14 @@
       "start_s": 1.185,
       "id": null,
       "reason": "RS",
-      "sha256_pcm_f32le": "1ef3ac26b6c8a9d8c7d29c96f7bb8d3734ff61463d644813fc46842d530fc847"
+      "sha256_pcm_f32le": "01d12315d1f9c504e22328dd98a897e4b7e1bd808f65dd6c724da99c89b77a14"
     },
     {
       "condition": "in-band music SIR 0 dB",
       "expected": "23263DAF1E8C",
       "reason": "sync",
       "id": null,
-      "sha256_pcm_f32le": "bb3fb3744b8f6383aaca4cc1e23ea67caa9cc9e708020cc3c3f28fec25ea84e2"
+      "sha256_pcm_f32le": "8ec78ef5e5b7ee44c2c9357b3948d0c3259b76680a24b8b96fe2b89ea1a72a9f"
     },
     {
       "condition": "pitch and speed x0.99",
@@ -244,7 +242,7 @@
       "start_s": 1.2,
       "id": null,
       "reason": "RS",
-      "sha256_pcm_f32le": "83276293297687258f2a754ffac1f6893d99ace92219ea71855fcc28fedc35c6"
+      "sha256_pcm_f32le": "06fa12f2d3322448ca912aad9874ab59f3c10cdf70bcfabd46331dc03a4f0ebd"
     },
     {
       "condition": "pitch and speed x1.01",
@@ -252,7 +250,7 @@
       "start_s": 1.16,
       "id": null,
       "reason": "RS",
-      "sha256_pcm_f32le": "1c731a14adb7164200d26ddb4f633dc3f1136b3f0541dbf619bc270a5828ebc9"
+      "sha256_pcm_f32le": "522e85cdab3733ef6df2814f56c70e8022be520666320689d6d935dea7d16144"
     },
     {
       "condition": "clean",
@@ -261,7 +259,7 @@
       "id": "1986A433E114",
       "reason": null,
       "edits": 1,
-      "sha256_pcm_f32le": "1458ae70873eee99516dc75cbd809706907766f5d2249603c3795bd16ba7f96a"
+      "sha256_pcm_f32le": "6c50a7de92bc39472df78d5311b8a7b40c13a2e9cff29c6862b43e4011aec2fe"
     },
     {
       "condition": "MP3 128k",
@@ -270,7 +268,7 @@
       "id": "1986A433E114",
       "reason": null,
       "edits": 1,
-      "sha256_pcm_f32le": "8165765a28bd1e743ab027e0debe959454df0109f7fbfe87203dff04cb5c072c"
+      "sha256_pcm_f32le": "83b427ff2d61780fd3212dd3e2dddb5859183d9c93a4597c328461c4521490f9"
     },
     {
       "condition": "white SIR 0 dB",
@@ -279,30 +277,31 @@
       "id": "1986A433E114",
       "reason": null,
       "edits": 1,
-      "sha256_pcm_f32le": "ce88c79637f0449a85bce2afbd83fafb0b63fc5ace4d608363047dbb3aeffe59"
+      "sha256_pcm_f32le": "a52ab1db8e4b03c9a659c0797cca3b88c8ed739df4bbf748f039435f94336a1f"
     },
     {
       "condition": "synthetic speech SIR 0 dB",
       "expected": "1986A433E114",
       "start_s": 0.74,
-      "id": null,
-      "reason": "profile/padding/CRC",
-      "sha256_pcm_f32le": "31cb47735939e15c98b8ce6af9999fb174394e0d488861e40bcef4b84e8d49b8"
+      "id": "1986A433E114",
+      "reason": null,
+      "edits": 4,
+      "sha256_pcm_f32le": "2c47bd20e369726f3011a6adca8f3806abc8ce93ceb017e99071e98e291e9a78"
     },
     {
       "condition": "in-band music SIR 0 dB",
       "expected": "1986A433E114",
       "reason": "sync",
       "id": null,
-      "sha256_pcm_f32le": "ab92cd4492abbd49a0dd90a87a6a79fd31a446a917f08c8f4856f362ff045e08"
+      "sha256_pcm_f32le": "c8e54912ef4404397b153640949637bbdc4d1ca7e252f6bbbf19f0adc113038f"
     },
     {
       "condition": "pitch and speed x0.99",
       "expected": "1986A433E114",
       "start_s": 0.75,
       "id": null,
-      "reason": "RS",
-      "sha256_pcm_f32le": "8d4d8544ef1aa2e2561c49073618cfa195ba841919543c4a63588fd506950031"
+      "reason": "profile/padding/CRC",
+      "sha256_pcm_f32le": "de5976dd65dc387aa590ff35edfc5773e905102918da3eebd175d5dc83af5a66"
     },
     {
       "condition": "pitch and speed x1.01",
@@ -310,7 +309,7 @@
       "start_s": 0.725,
       "id": null,
       "reason": "RS",
-      "sha256_pcm_f32le": "2b9c7851d683402bc65277941e15557785bd625c5a408b1626845eb3d0a8fb15"
+      "sha256_pcm_f32le": "76032c64709f194f10fe3afedafcff989076f8162acddf702c0047ef73ca2f62"
     },
     {
       "condition": "silence",
@@ -331,7 +330,7 @@
       "expected": null,
       "reason": "sync",
       "id": null,
-      "sha256_pcm_f32le": "62c0053fa9694d07f0c7d281fdc0359374dc83ec6ee8d7b6bd780c08798a4e10"
+      "sha256_pcm_f32le": "2faac9cd61b50bf4edf52586666390a628a03fa3fcef82bf6b39776841af3871"
     }
   ]
 }

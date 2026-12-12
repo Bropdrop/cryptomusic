@@ -1,7 +1,7 @@
 {
-  "revision": "f1fbe37f898816cbb6dd1217bd4af6e25534de29",
+  "revision": "c5d57978cfa824c199f7cee66a49c30b35820c7d",
   "command": "python pilot/audio/check_release.py",
-  "manifest": "8807673724a72e14f2e58cd2bcfb35861d5a07948cc250d0dbafb1c3cb4229ff",
+  "manifest": "5a690336bf5d0f62ddeb4cad48b0e2db154c622b9c5d65f7743ea80c39d09153",
   "tracks": [
     {
       "filename": "side-b-15",

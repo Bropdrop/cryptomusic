@@ -1,7 +1,7 @@
 {
   "method": "Headless Chromium WAV virtual microphones, localhost. No physical captures.",
   "command": "node pilot/audio/customer_path.mjs",
-  "revision": "f1fbe37f898816cbb6dd1217bd4af6e25534de29",
+  "revision": "5c224ef8e7676022a7aa80c42ba0d06e8edddd8a",
   "node": "v24.22.3",
   "permission": "automatically granted",
   "viewport": {
@@ -16,10 +16,10 @@
       "outcome": "unknown_campaign"
     },
     {
-      "wav": "2da597fcb5a372166ffabef56a83b9a56b970dbea8f984ec7dd1caa9d420c116",
+      "wav": "8863308be6f93af0cdb32ce8a6553b1bc44fe6afbc7e3b7c797bfd70fc41b2a3",
       "id": "53B10C0FFEE1",
       "response": 200,
-      "tap_to_offer_ms": 15025,
+      "tap_to_offer_ms": 15299,
       "merchant": "Side B Coffee",
       "offer": "Free oatcake",
       "outcome": "Redeemed"
@@ -28,12 +28,12 @@
   "sha256": {
     "app.py": "84eb3fbe61309b4f0e5c73f05d77c07c7ab3c82582528837905b66b65d2c27dd",
     "ledger.py": "e13340bb719818c0fce112fcaae07a35c4dac06b8c3a73259d6422bf35c0dfb0",
-    "static/app.js": "18e6246bb22cb2803a4c3c74d50a8eadf3059d3f5276a2794e4ba1b629718db9",
-    "static/receiver.js": "037b6f4ad5e1a3cdead339f69ee73004c6cf7f7c4a11ca14a15c703d7bb84da6",
+    "static/app.js": "cb2c9cdd2552b1cc271942b6c70e0d825c93b997f9c291f8aee0f1b30bb03dc1",
+    "static/receiver.js": "7c6ece01f91a7f08c402d55beb70284eb1dd6a2e76ed033811f3a92a312b5a44",
     "static/decoder-worklet.js": "f4c2859b610182e2ac75b025ccbd3d7d68767c70d7890b9491005587e12f318a",
     "static/decoder.mjs": "77f94cdc5b1c1234dd4bd413b1754bc50bec60564009bd81aa80c1a0962d845c",
-    "static/staff.js": "9b7b97c2d5633c1fd3a3ead7862c28ad8ef39a60da64266e2f8388f372246b4f",
-    "static/ui.js": "c2511369458f37b67ec3706c84163a7645f3d9e7e663468e1663a134fb27e15b"
+    "static/staff.js": "9647ddcc9efd71aaa170512c7e6b4d2f2de58e6cf3aeea9e678821bdb84dc3d8",
+    "static/ui.js": "559a4843ac758c1f251128b9b9e985206d1d8c95a419ed64cf8743cc90ca09e5"
   },
   "browser": "156.0.8078.79",
   "report": {
@@ -51,13 +51,13 @@
     "latencies": {
       "candidate_decoded": {
         "n": 2,
-        "p50": 14540,
-        "p95": 14734
+        "p50": 14682,
+        "p95": 15838
       },
       "offer_displayed": {
         "n": 1,
-        "p50": 14583,
-        "p95": 14583
+        "p50": 14724,
+        "p95": 14724
       }
     },
     "settled_cents": 350

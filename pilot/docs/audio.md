@@ -7,6 +7,7 @@ Play the [30-second invitation](../audio/side-b-30.mp3) over a separate speaker.
 From the repository root in the activated Python 3.12 environment with `pilot/requirements.lock`, Node 24 and FFmpeg with libmp3lame, AAC and libopus installed, run
 
 ```sh
+python pilot/audio/check_release.py
 python pilot/audio/render.py
 python pilot/audio/transport.py pilot/audio/side-b-15.wav pilot/audio/side-b-30.wav
 OPENBLAS_NUM_THREADS=1 python pilot/audio/trials.py
@@ -18,7 +19,7 @@ The [manifest](../audio/manifest.json) records SHA-256 for every take and master
 
 An original electric-piano groove at 100 BPM moves through Dm9, G13, Cmaj9, Am9, Fmaj9 and G13. The high wooden chime plays the public packet. Its attack and release encode part of each note. A bass answer, staggered keys and brushed offbeats sit below or above the chime band. The arrangement leaves a midrange opening in the voice and ducks the backing under each line. This is a mono counter mix. Original synthesis in [render.py](../audio/render.py) uses no sampled songs, third-party instrument loops or customer recordings.
 
-Original English ad copy and unrelated test speech were rendered locally using the [Kokoro ONNX model and af_heart voice](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) distributed under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). The model weights are external. Included generated takes allow offline rendering without a speech model. The [offline transcription check](../results/audio-copy.json) recovered the listen instruction and the coffee/oatcake offer on both MP3s, with brand spelling and phrasing errors including “SideBeakoffee”. Human comprehension remains unmeasured.
+Original English ad copy and unrelated test speech were rendered locally using the [Kokoro ONNX model and af_heart voice](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) distributed under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). The model weights are external. Included generated takes allow offline rendering without a speech model. The [offline transcription check](../results/audio-copy.json) recovered the listen instruction and the coffee/oatcake offer on both MP3s, with the brand transcribed as “Sidebeat Coffee” and “brewed” rendered as the homophone “brood”. Human comprehension remains unmeasured.
 
 To repeat the optional voice synthesis and speech check separately, use these commands from the project root. Downloads are checked against fixed SHA-256 values in the scripts before inference. No audio is transmitted. The generator writes new takes, so work in a clean scratch checkout. CPU kernels can change samples across machines.
 
@@ -61,35 +62,35 @@ The separate Python-only [CM-HMAC-R1 experiment](../audio/bearer_research.py) re
 
 ## Measured results
 
-The [machine-readable trials](../results/audio.json) include 262 distinct test cases grouped by purpose at commit `5f1ccd0`. Decode before scoring. The Node harness feeds the production streaming decoder float PCM in 2,048-sample blocks and continues after the first valid frame to count duplicates. It receives no expected answer. A fresh decoder starts each case. The Python cross-check uses the original adaptive DSP on the legacy arranger render and all four exports. It returns one recovery per file and may lock on either repetition. None needed RS edits.
+The [machine-readable trials](../results/audio.json) include 262 distinct test cases grouped by purpose at commit `c5d5797`. This revision states “regular or large brewed coffee” in both masters. The prior trial run remains in branch history at `09fbb3f` with all earlier failures. Results below use only the new masters. Decode before scoring. The Node harness feeds the production streaming decoder float PCM in 2,048-sample blocks and continues after the first valid frame to count duplicates. It receives no expected answer. A fresh decoder starts each case. The Python cross-check uses the original adaptive DSP on the legacy arranger render and all four exports. It returns one recovery per file and may lock on either repetition. None needed RS edits.
 
 | Synthetic stimulus | Correct windows / attempted | Observation |
 |---|---:|---|
 | 15 s reference arrangement with CM-ID-1 | 1/1 | Preamble at 0.30 s |
-| Final WAV and MP3, both lengths | 4/4 | 6/6 frames, first valid ID at 14.49 s |
-| 15 s transformed | 18/21 | Two overlapping melody failures, one speech failure |
+| Final WAV and MP3, both lengths | 4/4 | 6/6 frames, first valid ID at 14.72 s |
+| 15 s transformed | 19/21 | Both failures with overlapping melody |
 | 30 s transformed | 19/21 | Both failures with overlapping melody |
 | 15 s offset grid | 6/11 | Latest successful tested start 1.85 s |
 | 30 s offset grid | 15/21 | Latest successful tested start 16.25 s |
-| Uniform random offsets, 15 s | 6/40 | All six with a full frame remaining recovered |
+| Uniform random offsets, 15 s | 7/40 | All six with a full frame plus one clipped preamble |
 | Uniform random offsets, 30 s | 27/40 | All 27 with a full frame remaining recovered |
 | Same 40 offsets with second 30 s lead muted | 3/40 | Repetition enabled 24 additional recoveries |
 | Synthetic negative windows | 60/60 quiet rejections | 1,800 s, zero candidates, zero accepted |
 | Deliberate packet controls | 3/3 expected outcomes | One CRC reject, one profile reject, one unregistered ID recovered |
 
-Counts are per window, with expected outcomes for controls. Across all groups there were 134 frame candidates. Three failed correction, one failed CRC and one failed profile. All 129 accepted frames matched the expected packet ID, including the unrelated test identifier. Incorrect IDs and wrong matches to the single registered ID were both zero. This runner has no display or service. Wrong offers shown are explicitly unmeasured here. See [browser evidence](../results/receiver-browser.json) for a separate virtual microphone run measuring actual display latency on localhost. Physical wrong offers are pending.
+Counts are per window, with expected outcomes for controls. Across all groups there were 134 frame candidates. One failed correction, one failed CRC and one failed profile. All 131 accepted frames matched the expected packet ID, including the unrelated test identifier. Incorrect IDs and wrong matches to the single registered ID were both zero. This runner has no display or service. Wrong offers shown are explicitly unmeasured here. See [browser evidence](../results/receiver-browser.json) for a separate virtual microphone run measuring actual display latency on localhost. Physical wrong offers are pending.
 
 ### When to listen
 
-Request microphone access **before** pressing play. On a 35 s listening clock, aiming for 0–2 seconds before the opening line leaves time for both frames. Starting two seconds before playback produced an ID after 16.49 s of input. Starting at the opening produced one after 14.49 s. At +2 s the short cut missed, and the 30 s ad required another 26.89 s. At +10 s the 30 s ad required another 18.90 s. At +16.20 s it required another 12.68 s. The grid missed at +1.90 s for the short cut and +16.30 s for the long cut and later. A few missing opening samples were tolerated in clean tests. Plan around the complete frame boundaries of +1.80 and +16.20 s.
+Request microphone access **before** pressing play. On a 35 s listening clock, aiming for 0–2 seconds before the opening line leaves time for both frames. Starting two seconds before playback produced an ID after 16.72 s of input. Starting at the opening produced one after 14.72 s. At +2 s the short cut missed, and the 30 s ad required another 26.89 s. At +10 s the 30 s ad required another 18.90 s. At +16.20 s it required another 12.68 s. The grid missed at +1.90 s for the short cut and +16.30 s for the long cut and later. A few missing opening samples were tolerated in clean tests. Plan around the complete frame boundaries of +1.80 and +16.20 s.
 
-On successful random starts, median input to first ID was 13.54 s for the short spot and 20.11 s for the long one. Those quantities describe samples consumed, excluding permission, processing backlog, network, resolution and display time. The random draws are seeded, uniform over each entire master and intentionally include starts too late to succeed. The clean full-frame opportunity by timing alone is 1.8/15 or 16.2/30. A run of 40 draws need not match those fractions. No percentages here predict customer behaviour.
+On successful random starts, median input to first ID was 13.65 s for the short spot and 20.11 s for the long one. Those quantities describe samples consumed, excluding permission, processing backlog, network, resolution and display time. The random draws are seeded, uniform over each entire master and intentionally include starts too late to succeed. The clean full-frame opportunity by timing alone is 1.8/15 or 16.2/30. A run of 40 draws need not match those fractions. No percentages here predict customer behaviour.
 
 ### What the stress tests mean
 
 For each master, gain −40 dB, +12 dB with hard clipping, a linear amplitude ramp to 0.08, polyphase conversion to 48 or 16 kHz, pitch-changing speed factors 0.96, 0.99, 1.01 and 1.04, FFmpeg AAC 96 kb/s, Opus 48 kb/s and three successive MP3 encodes at 96 kb/s all recovered. These are local codec paths. No social platform, broadcast chain, physical room or handset was tested by this script.
 
-Additive beds used whole-signal standard deviation ratios of +12, 0 and −6 dB before peak normalization. White noise passed all six. Synthetic conversation at −6 dB defeated the short version. The repeated mix lost the first frame but recovered the second with two edits at 29.12 s. An intentional competing melody in the carrier octave defeated both lengths at 0 and −6 dB. Avoid playing over another music bed.
+Additive beds used whole-signal standard deviation ratios of +12, 0 and −6 dB before peak normalization. White noise and synthetic conversation each passed all six windows. At −6 dB speech interference, both cuts needed four corrections in the first frame. In the 30 s cut the second frame failed correction. An intentional competing melody in the carrier octave defeated both lengths at 0 and −6 dB. Avoid playing over another music bed.
 
 Negative controls comprise 15 thirty-second windows each of silence, white noise, rotated synthetic speech and non-carrier instrumental mixes. They reuse source material and include identical silence, so they are neither independent field observations nor a basis for a false-positive guarantee. Preserve the separate field protocol and count late starts and negative windows independently.
 
@@ -97,7 +98,7 @@ Negative controls comprise 15 thirty-second windows each of silence, white noise
 
 Run `python pilot/audio/check_release.py` for a non-destructive [isolated rebuild](../results/audio-release.json) against the committed release, then `node pilot/audio/customer_path.mjs` after installing the pilot web dependencies. Set `PYTHON` to the application's Python interpreter and `CHROMIUM` to the browser binary if they differ from `.venv/bin/python` and `/usr/bin/chromium`.
 
-The [two virtual inputs](../results/audio-browser.json) went through Listen and the microphone API on a headless 360 × 800 Chromium viewport. The program supplied digital WAVs to the fake device and granted permission automatically. An unregistered, CRC-valid ID reached the registry and displayed no offer. The full 30-second master produced the correct Side B offer in about 15 seconds from initiating the automated tap. The app recorded about 14.6 seconds from starting input to showing terms. The operator then attested to the fictional coffee purchase. The demo dashboard and export recorded one redemption and CAD 3.50 settled. Zero wrong offers appeared across the two cases. These timings omit human entry and permission friction.
+The [two virtual inputs](../results/audio-browser.json) went through Listen and the microphone API on a headless 360 × 800 Chromium viewport. The program supplied digital WAVs to the fake device and granted permission automatically. An unregistered, CRC-valid ID reached the registry and displayed no offer. The full 30-second master produced the correct Side B offer in 15.299 seconds from initiating the automated tap. The app recorded 14.724 seconds from starting input to showing terms. The operator then attested to the fictional coffee purchase. The demo dashboard and export recorded one redemption and CAD 3.50 settled. Zero wrong offers appeared across the two cases. These timings omit human entry and permission friction.
 
 ### Separate short-format experiment
 
@@ -105,4 +106,4 @@ The 20.11 s median among successful random starts on the repeated ad justified a
 
 Run `OPENBLAS_NUM_THREADS=1 python pilot/audio/short_research.py`. The [research-only test](../results/audio-short.json) mixes the opening eight seconds of the ad's backing and voice with the faster lead. Five identifiers include four seeded alternatives with randomized lead start. This offline receiver uses 40 ms Hann projections, a 5 ms search grid and a fixed nominal pitch and clock. It has no payload hint. There is no support in the production listener.
 
-Across 35 positive synthetic inputs it recovered 17. Clean PCM, 128 kb/s MP3 and 0 dB white interference each recovered 5/5. Synthetic conversation recovered 2/5 and competing music 0/5, both at 0 dB. Speed shifts of ±1% recovered 0/10. There were no wrong IDs and no accepts on three negatives. Timing and receiver strategy both changed, so this cannot isolate the effect of slot length alone. **Keep CM-ID-1.** No short bearer capability follows from these measurements.
+Across 35 positive synthetic inputs it recovered 15. Clean PCM and 128 kb/s MP3 each recovered 3/5. White interference yielded 5/5, synthetic conversation 3/5 and competing music 0/5, all at 0 dB. The five white-noise successes despite two clean misses indicate unstable acquisition in this small set. Speed shifts of ±1% recovered 1/10. There were no wrong IDs and no accepts on three negatives. Timing and receiver strategy both changed, so this cannot isolate the effect of slot length alone. **Keep CM-ID-1.** No short bearer capability follows from these measurements.

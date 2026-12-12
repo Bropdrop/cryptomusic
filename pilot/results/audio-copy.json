@@ -1,31 +1,31 @@
 {
   "method": "offline machine transcription without supplied copy or prompts",
   "command": "python pilot/audio/check_copy.py base.en.bin",
-  "revision": "77ac9a0592dfe2bdbc029c2f4ba418f5c2611871",
+  "revision": "fb1d8c472540ef25b4947a0dfbe01d08b08c4f57",
   "model": "whisper.cpp base.en",
   "sha256_model": "a03779c86df3323075f5e796cb2ce5029f00ec8869eee3fdfb897afe36c6d002",
   "pywhispercpp": "1.4.1",
   "files": [
     {
       "file": "side-b-15.mp3",
-      "sha256": "2bcb605129695d2f800025e9c903c1650db22fa680cd638c9b0664ff9edb8de1",
+      "sha256": "36d530d96b70d5d910ef488cf9d1f788e230750f88a4b790a84b4631d1280c45",
       "segments": [
         "Open crypto music, tap listen.",
-        "At SideBe Coffee, buy a coffee and get a free oat cake.",
+        "At Sidebeat Coffee, buy a regular or large brood coffee and get a free oat cake.",
         "Claim your coupon while supplies last."
       ]
     },
     {
       "file": "side-b-30.mp3",
-      "sha256": "947ea058358d29acd17be5bb08c0b6968e66d43865ed47f9627ee1722de81531",
+      "sha256": "64dcec4a2bfedee087f1b38a8b3372d2bbaf670d0f909bcd3d21e2c7bcfdfab4",
       "segments": [
         "Open crypto music, tap listen.",
-        "At SideBeakoffee, buy a coffee and get a free oat cake.",
+        "At Sidebeat Coffee, buy a regular or large brood coffee and get a free oat cake.",
         "Claim your coupon while supplies last.",
         "Miss the tune, tap listen now.",
         "Check the terms then tap claim.",
         "Show your coupon at checkout.",
-        "SideBeakoffee"
+        "Sidebeat Coffee"
       ]
     }
   ]
