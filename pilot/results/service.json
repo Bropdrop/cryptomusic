@@ -1,0 +1,129 @@
+{
+  "evidence_class": "local software tests on fictional data",
+  "timestamp": "2026-12-12T15:00:51.175Z",
+  "command": ".venv/bin/python -m pilot.tests.test_service",
+  "commit": "545181efe37319f14b17f44cf2185261caadbe56",
+  "sha256": {
+    "pilot/app.py": "84eb3fbe61309b4f0e5c73f05d77c07c7ab3c82582528837905b66b65d2c27dd",
+    "pilot/dev_https.py": "409d7f19befedf758f85482f938a1d590987c149129334233794877fc681218d",
+    "pilot/examples/till.py": "37d35bcc683e579412322e3372c047396b87b647cf0ad1bf2ae80966cd7ccca2",
+    "pilot/ledger.py": "e13340bb719818c0fce112fcaae07a35c4dac06b8c3a73259d6422bf35c0dfb0",
+    "pilot/manage.py": "de80cbabc428a63268efd8061f509caca26bf615e1ff0c35ae0033d4243e1a8f",
+    "pilot/migrations/001.sql": "00cbbd153c5d5a7e4667d2f78d893b611de022d50f29604a5d7f230655f0b35c",
+    "pilot/reporting.py": "ad4f849c888d8337e6551040ad08187684eddd849f4ab1784fcdb2feeaae5701",
+    "pilot/requirements.lock": "7029251d001363c5a97b0622e5895aa83b7d315f512fa7e04e0283bcf5951026",
+    "pilot/tests/load.py": "1670e0bdf2571f290a9ec3bce394280bf07b9a2713ca26b0b16cbcf32ab09c4c",
+    "pilot/tests/support.py": "334856b291b0d6bd8e5f8351ca59f95e4b2bf5e4919536ea8cec18164be50823",
+    "pilot/tests/test_service.py": "c2a3cba75a3cc2052a3820ee11565aff3c5dd388dbe9877f7c9f5032bd1ac489"
+  },
+  "config": {
+    "CM_MODE": "test",
+    "CM_NETWORK_LIMIT": 1000,
+    "gunicorn_workers": 4,
+    "db": "isolated local SQLite",
+    "client": "Python http.client over loopback HTTP"
+  },
+  "host": {
+    "kernel": "6.18.64",
+    "machine": "x86_64",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "visible_cores": 5,
+    "cpu.max": "400000 100000",
+    "memory.max": "17179869184",
+    "python": "3.12.14",
+    "sqlite": "3.53.1",
+    "flask": "3.1.2",
+    "gunicorn": "23.0.0"
+  },
+  "total": 19,
+  "failures": 0,
+  "errors": 0,
+  "tests": {
+    "test_backup_restore_and_idempotency": "passed",
+    "test_cancellation_ownership_budget_and_failed_retry": "passed",
+    "test_concurrent_allocation_and_budget": "passed",
+    "test_concurrent_claims_same_session": "passed",
+    "test_concurrent_consumption": "passed",
+    "test_db_constraints_and_config_lower_bounds": "passed",
+    "test_deploy_mode_isolation": "passed",
+    "test_input_and_role_boundaries": "passed",
+    "test_lost_response_same_key_after_restart": "passed",
+    "test_observation_deduplication_and_exports": "passed",
+    "test_pause_resume_revoke_and_audit": "passed",
+    "test_pending_claim_cannot_move_to_replacement_session": "passed",
+    "test_retention_preserves_obligations_then_closes_campaign": "passed",
+    "test_retry_repeated_capture_and_frozen_terms": "passed",
+    "test_scheduling_and_earlier_campaign_end": "passed",
+    "test_session_rate_limit": "passed",
+    "test_shared_network_limit_and_recorded_result": "passed",
+    "test_till_adapter": "passed",
+    "test_timing_and_release_at_exact_boundary": "passed"
+  },
+  "observations": {
+    "stock_cap": {
+      "requests_per_worker": {
+        "5231": 12,
+        "5230": 6,
+        "5232": 5,
+        "5233": 1
+      },
+      "outcomes": {
+        "unavailable": 20,
+        "success": 4
+      }
+    },
+    "budget_cap": {
+      "requests_per_worker": {
+        "5232": 11,
+        "5233": 7,
+        "5231": 5,
+        "5230": 1
+      },
+      "outcomes": {
+        "unavailable": 21,
+        "success": 3
+      }
+    },
+    "one_session": {
+      "requests_per_worker": {
+        "5307": 4,
+        "5305": 1,
+        "5306": 1,
+        "5294": 2
+      },
+      "outcomes": {
+        "success": 8
+      }
+    },
+    "one_coupon": {
+      "requests_per_worker": {
+        "5325": 11,
+        "5323": 2,
+        "5324": 7,
+        "5322": 4
+      },
+      "outcomes": {
+        "already_used": 23,
+        "success": 1
+      },
+      "committed_redemptions": 1
+    },
+    "lost_response": {
+      "client": "injected timeout on first reply byte",
+      "adapter_pending": true,
+      "confirmed_before_restart": "redeemed",
+      "same_key_after_restart": "success",
+      "final_redeemed": 1
+    },
+    "till": {
+      "preview": "success",
+      "without_coffee": "not_eligible",
+      "payment": "success",
+      "different_order": "already_used",
+      "past_expiry": "expired",
+      "revoked": "unavailable",
+      "connection_down": "temporary_error"
+    }
+  },
+  "limits": "Test mode, HTTP loopback with generated authority. Only the deployment check uses Flask HTTPS test client. Injected dates exercise validity boundaries. No physical devices."
+}

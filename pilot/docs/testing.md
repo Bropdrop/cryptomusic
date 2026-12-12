@@ -9,6 +9,18 @@ python3 -m venv .venv
 .venv/bin/python -m pilot.tests.load
 ```
 
+## Recorded run on 12 December 2026
+
+At commit `545181efe37319f14b17f44cf2185261caadbe56`, all 19 acceptance tests passed. Twenty-four simultaneous attempts across four workers committed one redemption. The post-commit timeout recovered that order without a second charge to allocation. The separate load test completed 500 claims and 500 redemptions with zero errors. All CAD 1,750 of test liability settled. No active reservations remained.
+
+| Request sample | Count | Service p50 | Service p95 | Local HTTP p50 | Local HTTP p95 |
+|---|---:|---:|---:|---:|---:|
+| Claim | 500 | 3.5 ms | 56.6 ms | 195.4 ms | 547.6 ms |
+| Redeem | 500 | 2.8 ms | 35.7 ms | 249.8 ms | 366.1 ms |
+| Combined | 1,000 | 3.1 ms | 55.2 ms | 239.8 ms | 500.5 ms |
+
+The slowest service call took 653.0 ms. The provisional 750 ms service p95 target was met on this host. SQLite serializes writes, and the client times include waiting for a worker. This run used a shared Linux x86-64 environment with Intel Xeon Platinum 8573C, a four-CPU quota and 16 GiB memory limit. Python 3.12.14, SQLite 3.53.1, Flask 3.1.2 and Gunicorn 23.0.0 were installed. Recheck the target on the pilot host with representative store connectivity before opening enrollment.
+
 ## What the tests measure
 
 The [acceptance record](../results/service.json) includes named tests, observed worker IDs for each race, the number of committed redemptions and the adapter outcomes. The tests exercise four Gunicorn workers sharing a local SQLite database through the HTTP API. The harness waits for a reply from each worker before admitting races and checks that each race crosses process boundaries. It also attempts invalid database transitions directly, checks a snapshot restore with workers stopped, and runs the deployment-mode login check via Flask's HTTPS test client. Dates in boundary tests come from a test-mode clock. The network-limit test sets a two-claim quota.
