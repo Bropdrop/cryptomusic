@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 438" role="img" aria-label="A smiling coffee cup with headphones dancing in front of a vinyl record">
+<defs>
+  <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><circle cx="1" cy="1" r=".95" fill="#141611" /></pattern>
+  <pattern id="lines" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M1 0v8" stroke="#171914" stroke-width="2"/></pattern>
+  <path id="star" d="M0-29Q2-3 22 0Q2 3 0 29Q-2 3-22 0Q-2-3 0-29"/>
+  <path id="note" fill="#191a16" d="M0-43v41c-21-5-27 16-13 17q19 2 19-14v-26c11 4 18 6 15 19q13-15-3-23Q8-33 6-43Z"/>
+</defs>
+<rect width="600" height="438" fill="#ff6037"/>
+<path d="M-5 73L240 212 -5 108M615 25L383 169 615 72M-5 325L203 270 -5 356M620 410L409 300 620 365" fill="url(#dots)" opacity=".6"/>
+<g transform="translate(304 210)" fill="none" stroke="#4d5048" stroke-width="1.3">
+  <circle r="182" fill="#191a16" stroke="#191a16" stroke-width="5"/>
+  <path d="M-169-66A182 182 0 0 1-99-153L0 0L169 66A182 182 0 0 1 99 153L0 0Z" fill="#33352e" stroke="none"/>
+  <circle r="175"/><circle r="170"/><circle r="165"/><circle r="160"/><circle r="151"/><circle r="145"/><circle r="140"/><circle r="135"/><circle r="130"/><circle r="120"/><circle r="115"/><circle r="109"/>
+  <path d="M-169-28A171 171 0 0 1-92-144m-66 103a163 163 0 0 1 46-78m-4 31a146 146 0 0 1 45-39M164 49a171 171 0 0 1-47 76m30-68a158 158 0 0 1-37 56M94-134a163 163 0 0 1 59 80" stroke="#f9efda" stroke-width="2.5" stroke-linecap="round"/>
+  <circle r="98" fill="#ffc459" stroke="#ffc459"/>
+</g>
+<g fill="#fff4d8" stroke="#191a16" stroke-width="3.5" stroke-linejoin="round">
+  <use href="#star" transform="translate(94 84) scale(1.16)"/><use href="#star" transform="translate(50 113) scale(.56)"/>
+  <use href="#star" transform="translate(516 322) scale(1.16)"/><use href="#star" transform="translate(553 282) scale(.7)"/>
+</g>
+<use href="#note" transform="translate(504 100) rotate(16) scale(1.3)"/>
+<use href="#note" transform="translate(94 258) rotate(-15) scale(1.3)"/>
+<path fill="#191a16" d="M495 183l4 46c-22-2-22 20-5 16q13-3 11-17l-2-27 29-12 3 26c-22 0-21 20-6 17q14-2 12-16l-5-49Z"/>
+<g stroke="#191a16" fill="none" stroke-linecap="round" stroke-width="4">
+  <path d="M43 173q10-19 24 0t24 0M43 188q10-19 24 0t24 0M124 338l-28 5m34 8-17 7M460 45l9-15m-1 23 18-9"/>
+</g>
+<ellipse cx="306" cy="402" rx="153" ry="9" fill="#191a16"/>
+<g stroke="#191a16" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="#fff4d8">
+  <!-- Kicking feet and bent knees -->
+  <path d="M263 290q-2 40-43 67M335 289q-1 32 55 60" fill="none" stroke-width="23"/>
+  <g transform="translate(216 358) rotate(21)">
+    <path d="M-15-8h33v30h-33z"/><path d="M-16 4h35" stroke="#047366"/>
+    <path d="M-19 14q-2 9 38 1l7 24q-29 12-73 1-14-5-9-16 5-10 37-10" fill="#81cabb"/>
+    <path d="M-58 30Q-30 43 26 29l1 11q-27 15-73 4-14-3-12-14Z" stroke-width="4"/>
+  </g>
+  <g transform="translate(390 350) rotate(-24)">
+    <path d="M-16-7h32v30h-32z"/><path d="M-15 4h32" stroke="#047366"/>
+    <path d="M-22 10q13 11 36 0Q30-14 49-9q19 7 14 38Q32 43-23 41Z" fill="#81cabb"/>
+    <path d="M-24 30q45 1 88-15v14Q35 45-23 42Z" stroke-width="4"/>
+    <path d="M18 6l7 6m3-14 7 6" stroke-width="4"/>
+  </g>
+  <!-- Dancing diner mug -->
+  <g transform="rotate(-9 300 207)">
+    <path d="M360 199q98-32 82 32-10 38-85 41l3-24q62-1 59-25 0-14-56 0Z" stroke-width="7"/>
+    <path d="M202 152q-2 158 62 165h65q63-6 66-165Z"/>
+    <path d="M210 173q0 126 59 139h27q-48-24-49-131Z" fill="url(#dots)" stroke="none"/>
+    <ellipse cx="298.5" cy="152" rx="96.5" ry="25"/>
+    <path d="M219 165q63-43 158 0-89 25-158 0Z" fill="#593728" stroke-width="4"/>
+    <path d="M252 162q31-11 56-6" fill="none" stroke="#fff4d8" stroke-width="3"/>
+    <!-- Steam -->
+    <path d="M276 130q-26-18-5-36t2-29q32 10 15 33t-12 32M309 135q-16-14-1-24t9-25q24 15 6 29t-14 20" stroke="none"/>
+    <!-- Headphones -->
+    <path d="M181 216q-2-141 103-149 126-13 132 151" stroke-width="27" fill="none"/>
+    <path d="M181 216q-2-141 103-149 126-13 132 151" stroke-width="15" stroke="#80cfb9" fill="none"/>
+    <path d="M181 190q-28 5-21 45 5 30 35 21m221-66q27 5 19 43-6 23-25 22" fill="#fbc556"/>
+    <rect x="181" y="173" width="42" height="100" rx="19" fill="#78c9b3" transform="rotate(-8 202 223)"/>
+    <rect x="376" y="173" width="42" height="100" rx="19" fill="#78c9b3" transform="rotate(8 397 223)"/>
+    <path d="M199 183q-13 6-8 28m209-26q11 4 5 33" stroke="#faf4dc" stroke-width="4" fill="none"/>
+    <!-- Face -->
+    <g fill="#191a16" stroke="none"><ellipse cx="262" cy="220" rx="8" ry="19"/><ellipse cx="320" cy="220" rx="8" ry="19"/></g>
+    <path d="M257 248q34 17 74-2-14 45-41 38-22-3-33-36Z" fill="#191a16"/>
+    <path d="M277 275q14-17 36-4-14 21-36 4Z" fill="#ff6238" stroke="none"/>
+    <path d="M249 252l12-9m62-3 12 7" stroke-width="5"/>
+    <g stroke="#ed5332" stroke-width="4"><path d="M235 237l6-7m1 10 6-7m94 4 6-7m1 10 6-7"/></g>
+  </g>
+</g>
+<path d="M56 301l8 5m-3-10 7 6m383 90 8-11m2 12 6-8" stroke="#191a16" stroke-width="3" stroke-linecap="round"/>
+</svg>

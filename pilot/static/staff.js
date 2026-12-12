@@ -1,0 +1,220 @@
+import {$,esc,date,money,icon,show,modal,confirmAction,read,save,api,on,submit,operation,message,problem,scan} from './ui.js'
+
+let demo, role
+const names = {
+  listener_opened:'Listener opened',listening_started:'Listening started',candidate_decoded:'Signal candidate',
+  campaign_resolved:'Campaign matched',offer_displayed:'Offer shown',claim_requested:'Claim requested',
+  coupon_issued:'Coupon reserved',coupon_redeemed:'Coupon redeemed',allocation_released:'Reservation released'
+}
+const sourceNames={digital:'Digital demo',audio:'Microphone',qr:'QR',manual:'Manual',file:'File'}
+const clean = text => text.replace(/[\s-]/g,'').toUpperCase()
+const pair = (name,value)=>`<div class="label-pair"><span>${name}</span><b>${value}</b></div>`
+const staffLabel = ()=>`<div class="row between"><span class="minor">${role==='manager'?'Campaign manager':'Side B Coffee · Till'}</span>
+  <button class="link" id="logout">Sign out</button></div>`
+function logout() {
+  on('#logout',async()=>{
+    try { await api('logout',{}); location.reload() }
+    catch { problem('network',()=>location.reload()) }
+  })
+}
+
+export function staff(session, expected) {
+  demo=session.demo
+  role=expected
+  if (session.role!==role) {
+    const title=role==='merchant'?'Merchant till':'Campaign manager'
+    show(`<section class="panel card ink stack">
+      <div class="eyebrow">${icon('lock')} Staff access</div>
+      <h1>${title}</h1><p>${role==='merchant'?'Check a coupon and confirm the coffee purchase.':'Manage the Side B Coffee offer, spending limits and results.'}</p>
+      <form id="access" class="stack">${demo?`<p class="callout">Demo access · Fictional transactions only. Anyone with this demo can open the staff views.</p>`:
+        '<label>One-time staff code<input name="token" type="password" autocomplete="one-time-code" required></label>'}
+        <p role="alert" class="bad"></p><button id="login" class="btn">${demo?'Open demo':'Sign in'} ${icon('arrow')}</button>
+      </form></section>`)
+    submit('#access',async data=>{
+      $('#login').disabled=true
+      try {
+        const result=await api('login',{role,...data})
+        if (result.outcome==='success') return enter()
+        $('.bad').textContent=message(result.reason)
+      } catch { $('.bad').textContent=message('network') }
+      $('#login').disabled=false
+    })
+  } else return enter()
+}
+
+function enter() {
+  if (role==='manager') {
+    const pending=read('pending:config')
+    return pending?configure(pending):dashboard()
+  }
+  const pending=read('pending:redeem')
+  return pending?redeem(pending):till()
+}
+
+function till(location='Harbour',reason='') {
+  show(`<section class="panel stack">
+    ${staffLabel()}
+    <article class="card ink stack">
+      <div><h1>Check a coupon</h1><p>Scan the customer’s wallet QR or enter the code shown below it.</p></div>
+      <form id="check" class="stack">
+        <label>Counter<select name="location" id="location">${['Harbour','Market'].map(name=>`<option ${name===location?'selected':''}>${name}</option>`).join('')}</select></label>
+        <label>Coupon code<input id="code" required name="code" placeholder="26 letters and digits" maxlength="48" autocapitalize="characters" autocomplete="off" spellcheck="false"></label>
+        <button type="button" class="btn outline" id="scan">${icon('scan')} Scan QR</button>
+        <p class="bad" role="alert">${reason?message(reason):''}</p>
+        <button class="btn" id="validate">Validate coupon ${icon('arrow')}</button>
+      </form>
+    </article>
+    <p class="hint">Checking a coupon doesn’t spend it. The till must be online for redemption.</p>
+  </section>`)
+  logout()
+  on('#scan',()=>scan(value=>/^[A-Z2-7]{26}$/.test(value)?value:null,value=>{$('#code').value=value;$('#check').requestSubmit()}))
+  submit('#check',async data=>{
+    const code=clean(data.code)
+    if (!/^[A-Z2-7]{26}$/.test(code)) {
+      $('.bad').textContent='Enter all 26 characters, using letters A–Z and digits 2–7.'
+      return
+    }
+    const location=data.location
+    $('#validate').disabled=true
+    try {
+      const result=await api('validate',{code,location})
+      if (result.outcome==='success') return review(result.coupon,location)
+      if (result.reason==='unauthorized') return problem(result.reason)
+      $('.bad').textContent=message(result.reason)
+    } catch { $('.bad').textContent=message('network') }
+    $('#validate').disabled=false
+  })
+}
+
+function review(c,location) {
+  show(`<section class="panel stack">${staffLabel()}
+    <article class="card ink stack">
+      <span class="tag">Valid · Reserved</span><div><h1>${esc(c.offer)}</h1><p>${esc(c.terms)}</p></div>
+      <div class="stack tight">${pair('Counter',esc(location))}${pair('Coupon','•••• '+esc(c.code.slice(-6)))}
+        ${pair('Discount',money(c.face_cents)+' CAD')}${pair('Expires',date(c.expires_at))}</div>
+      <hr class="dash">
+      <label class="row check"><input type="checkbox" id="coffee">I confirm a regular or large brewed coffee purchase.</label>
+      <p class="hint">Merchant attestation · ${demo?'Fictional sale. ':''}No cash register connection.</p>
+      <button class="btn" disabled id="redeem">Redeem coupon ${icon('check')}</button>
+    </article><button class="link" id="back">Cancel check</button>
+  </section>`)
+  logout()
+  $('#coffee').onchange=()=>{$('#redeem').disabled=!$('#coffee').checked}
+  on('#back',()=>till(location))
+  on('#redeem',()=>redeem({code:c.code,location,coffee:$('#coffee').checked}))
+}
+function redeem(data) {
+  return operation('redeem',data,result=>{
+    const q=result.coupon
+    show(`<section class="panel stack">${staffLabel()}
+      <article class="card ink stack">${q?`
+        <span class="tag">Recorded online</span>
+        <div><h1>Redeemed</h1><p>One free oatcake for this coffee purchase.</p></div>
+        <div class="callout">${pair('Discount',money(q.face_cents)+' CAD')}${pair('Counter',esc(data.location))}</div>
+        ${pair('Coupon','•••• '+esc(q.code.slice(-6)))}${pair('Recorded',date(q.redeemed_at))}`:
+        `<h1>Redemption declined</h1><p class="bad" role="alert">${message(result.reason)}</p>`}
+        <button class="btn" id="next">Check next coupon ${icon('arrow')}</button>
+      </article>
+    </section>`)
+    logout()
+    on('#next',()=>till(data.location))
+  })
+}
+
+function conversion(row) {
+  if (!row || !row.denominator) return '—'
+  return `${row.converted}/${row.denominator} · ${Math.round(100*row.ratio)}%`
+}
+function reporting(d) {
+  const sources=Object.entries(d.sources)
+  const timings=Object.entries(d.latencies)
+  const issues=Object.entries(d.errors)
+  return `<div class="dashgrid">
+    <section class="card stack"><h2>From listen to till</h2>
+      <p class="hint">Browser sessions since ${date(d.from_at)}. Each step shows how many of the previous step’s sessions also reached it. Releases use issued sessions as the base.</p>
+      <table><thead><tr><th>Stage</th><th>Sessions</th><th>Conversion</th></tr></thead><tbody>
+        ${Object.entries(names).map(([k,name])=>`<tr><td>${name}${d.origins[k]==='client'?' *':''}</td><td>${d.counts[k]}</td><td>${conversion(d.conversions[k])}</td></tr>`).join('')}
+      </tbody></table>
+      <p class="hint">* Reported by the browser. Other steps come from service records. Codes can skip listening. Sessions can appear via several paths.</p>
+      <h3>Access paths</h3>
+      ${sources.length?`<table><thead><tr><th>Reported source</th><th>Shown</th><th>Issued</th><th>Used</th></tr></thead>
+        <tbody>${sources.map(([k,s])=>`<tr><td>${esc(sourceNames[k])}</td><td>${s.offer_displayed||0}</td><td>${s.coupon_issued||0}</td><td>${s.coupon_redeemed||0}</td></tr>`).join('')}</tbody></table>`:'<p class="hint">No activity yet. Try the listener to see the first results.</p>'}
+      <p class="hint">Event counts by reported source. Shared codes and session changes are possible. These counts don’t prove ad exposure, unique people or additional sales.</p>
+    </section>
+    <div class="stack">
+      <section class="card stack"><h3>Time to offer</h3>
+        ${timings.length?`<table><thead><tr><th>Client stage</th><th>Events</th><th>Median</th><th>95th</th></tr></thead><tbody>
+          ${timings.map(([k,t])=>`<tr><td>${esc(names[k])}</td><td>${t.n}</td><td>${(t.p50/1000).toFixed(2)}s</td><td>${(t.p95/1000).toFixed(2)}s</td></tr>`).join('')}</tbody></table>`:'<p class="hint">No timed events yet.</p>'}
+        <p class="hint">Measured from listening start or code entry. Offer time includes service lookup and mixes access paths.</p>
+        <hr><h3>Issues</h3>
+        ${issues.length?issues.map(([k,count])=>pair(esc(k.replaceAll('_',' ')),count)).join(''):'<p class="hint">No issues reported.</p>'}
+      </section>
+      <section class="card stack"><h3>Activity log</h3>
+        ${d.audit.map((a,i)=>`<div ${i>3?'class="older" hidden':''}><b>${esc(a.actor)} · ${esc(a.action)}</b><p>${esc(a.detail)}</p><small>${date(a.at)}</small></div>`).join('')}
+        ${d.audit.length>4?'<button id="more" class="link">Show recent history</button>':''}
+      </section>
+    </div></div>`
+}
+async function dashboard(notice='') {
+  let d
+  try {d=await api('dashboard')} catch {return problem()}
+  if (!d.campaign) return problem(d.reason)
+  const c=d.campaign, closed=c.status==='revoked'
+  show(`<section class="dashboard stack">
+    ${staffLabel()}
+    <div class="row between"><div class="row"><h1>${esc(c.name)}</h1><span class="tag ${c.status==='active'?'':'grey'}">${esc(c.status)}</span></div>
+      <div class="row"><button class="btn outline" id="reload">${icon('refresh')} Refresh</button>
+      ${closed?'':`<button class="btn outline" id="pause">${c.paused?'Resume':'Pause'} claims</button>
+        <button class="btn" id="settings">Setup</button>`}</div></div>
+    <div><p>${esc(c.terms)} · ${c.locations.map(esc).join(' & ')} · Ends ${date(c.ends_at)}</p>
+      <p class="hint">${demo?'Demo data · Fictional sales · ':''}As of ${date(d.to_at)} · Amounts in CAD</p></div>
+    ${notice?`<p role="status" class="callout">${esc(notice)}</p>`:''}
+    <div class="grid3">
+      <article class="card dark stack tight"><span class="minor">Available to claim</span>
+        <div class="big">${c.remaining}<span> / ${c.quantity}</span></div>
+        <progress aria-label="Allocation committed" max="${c.quantity}" value="${c.reserved+c.redeemed}"></progress>
+        <p>${c.reserved} reserved · ${c.redeemed} redeemed</p></article>
+      <article class="card stack tight"><span class="minor">Discounts settled</span><div class="big">${money(c.settled_cents)}</div>
+        <p class="muted">${money(c.reserved_cents)} held for reservations</p></article>
+      <article class="card stack tight"><span class="minor">Budget left</span><div class="big">${money(c.remaining_cents)}</div>
+        <p class="muted">${money(c.budget_cents)} maximum liability</p></article>
+    </div>
+    <div class="row between"><p class="hint">Face value ${money(c.face_cents)} each. Fulfilment cost is tracked separately by the merchant.</p>
+      <div class="row"><a class="link" download href="/api/export.csv">Export CSV</a><a class="link" download href="/api/export.json">JSON</a></div></div>
+    ${reporting(d)}
+  </section>`)
+  logout()
+  on('#more',()=>{document.querySelectorAll('.older').forEach(el=>el.hidden=false);$('#more').remove()})
+  on('#reload',()=>dashboard())
+  on('#settings',()=>setup(c))
+  on('#pause',()=>configure({action:c.paused?'resume':'pause'}))
+}
+function configure(data) {
+  return operation('config',data,r=>dashboard(r.outcome==='success'?
+    ({pause:'Claims paused. Reserved coupons remain valid.',resume:'Pause removed. Dates and limits still apply.',edit:'Campaign settings saved.',revoke:'Campaign withdrawn. All active reservations released.'})[data.action]:
+    message(r.reason)))
+}
+function setup(c) {
+  const datetime=(key,label)=>`<label>${label} (UTC)<input type="datetime-local" step="1" required name="${key}" value="${c[key].slice(0,19)}"></label>`
+  const dialog=modal('Campaign setup',`<form class="stack" id="edit">
+    <p>${esc(c.offer)} · ${money(c.face_cents)} CAD each · ${c.locations.map(esc).join(' & ')}</p>
+    <div class="grid2">
+      <label>Quantity<input type="number" name="quantity" min="1" max="100000000" required value="${c.quantity}"></label>
+      <label>Cap in CAD<input type="number" name="cap" step="0.01" min="0" max="1000000" required value="${(c.budget_cents/100).toFixed(2)}"></label>
+    </div>
+    <label>Reservation length in minutes<input type="number" name="duration" min="1" max="43200" required value="${c.lifetime_minutes}"></label>
+    ${datetime('starts_at','Start')}${datetime('ends_at','End')}
+    <p class="hint">Pausing stops new claims. Existing reservations keep their original expiry.</p>
+    <button class="btn" id="save">Save changes</button></form>
+    <hr><button class="link" id="revoke">Emergency withdrawal</button>`)
+  submit('#edit',data=>{
+    const request={action:'edit',quantity:Number(data.quantity),budget_cents:Math.round(Number(data.cap)*100),lifetime_minutes:Number(data.duration)}
+    for (const key of ['starts_at','ends_at']) {
+      const value=new Date(data[key]+'Z').toISOString()
+      if (value.slice(0,19)!==c[key].slice(0,19)) request[key]=value
+    }
+    dialog.close()
+    configure(request)
+  })
+  on('#revoke',()=>confirmAction('Withdraw this offer?', 'All reserved coupons will be revoked immediately. The service will log the action. This cannot be undone.', 'Withdraw and revoke',()=>configure({action:'revoke'})))
+}
