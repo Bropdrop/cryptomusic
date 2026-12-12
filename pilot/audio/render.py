@@ -18,7 +18,7 @@ SR = w.SR
 TAU = 2 * np.pi
 TAKES = {
     'start': (0.04, 'Open Cryptomusic. Tap Listen.'),
-    'offer': (3.85, 'At Side B Coffee, buy a coffee and get a free oatcake.'),
+    'offer': (3.85, 'At Side B Coffee, buy a regular or large brewed coffee and get a free oatcake.'),
     'claim': (9.45, 'Claim your coupon. While supplies last.'),
     'repeat': (13.55, 'Missed the tune? Tap Listen now!'),
     'terms': (19.15, 'Check the terms, then tap Claim.'),

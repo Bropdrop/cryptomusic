@@ -26,7 +26,7 @@
         ],
         "offer": [
           3.85,
-          "At Side B Coffee, buy a coffee and get a free oatcake."
+          "At Side B Coffee, buy a regular or large brewed coffee and get a free oatcake."
         ],
         "claim": [
           9.45,
@@ -51,7 +51,7 @@
         ],
         "offer": [
           3.85,
-          "At Side B Coffee, buy a coffee and get a free oatcake."
+          "At Side B Coffee, buy a regular or large brewed coffee and get a free oatcake."
         ],
         "claim": [
           9.45,
@@ -84,20 +84,20 @@
     "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
   },
   "sha256": {
-    "side-b-15-data.wav": "6e7ebf5d9d86eb7e367d92a15a17729fa3b1967877a0d5636e851b36db5005ad",
-    "side-b-15-music.wav": "a6247b9a4cdb747ec3051ab3223eb6e17b2fc891d536d94ebc35ea7384d35d30",
-    "side-b-15-voice.wav": "f18f13fd93ec11d2106e0515c7a7ce6602bfd616eba8075fc5635409bd157990",
-    "side-b-15.mp3": "2bcb605129695d2f800025e9c903c1650db22fa680cd638c9b0664ff9edb8de1",
-    "side-b-15.wav": "36cbfec4280f4ce6568e9412e6eb67e22d4d7616c64950edc0a7b503844d3bea",
-    "side-b-30-data.wav": "766cf4aa97e53ec712aeafb1f133a0a16b1b25ff36f6bc9da3e1c115851912b7",
-    "side-b-30-music.wav": "f6c5694d254d5ad455b784327ea7711f0910947ff83aae7ec7ac178685a206ca",
-    "side-b-30-voice.wav": "acac112c57abc32f8b4ae24426c603392776894868c06d35cfc9b42d177da566",
-    "side-b-30.mp3": "947ea058358d29acd17be5bb08c0b6968e66d43865ed47f9627ee1722de81531",
-    "side-b-30.wav": "2da597fcb5a372166ffabef56a83b9a56b970dbea8f984ec7dd1caa9d420c116",
+    "side-b-15-data.wav": "d331d8250516c8fa5fa9d9dd021f2597d4678e0d0b9055b3ddb020e51aec2f7a",
+    "side-b-15-music.wav": "3313921afb69f810237fda106a1c3bc4ad239f3d388ee202023b541ddccc1f7c",
+    "side-b-15-voice.wav": "79f60f2b935b2562e186c99130a22425eed6fe1cd0aab758fe8e600df1fc2684",
+    "side-b-15.mp3": "36d530d96b70d5d910ef488cf9d1f788e230750f88a4b790a84b4631d1280c45",
+    "side-b-15.wav": "cf0fd449bb0739c2d67668d2018bbc54bc3ddf569cf55347f097e4cb71e0d1b4",
+    "side-b-30-data.wav": "bdc5082f37469029dfb325f488b093c2038584368da8ef7ee91dc5ac0fe15948",
+    "side-b-30-music.wav": "a19286f0b4a9b4f6e4edf0e69090a7060ce7855fc6d078cd4ec3546be9584f97",
+    "side-b-30-voice.wav": "f790d11b66d56c4251f6cf41d283bb5c097257cc6f3c3435e859146a373c8bcd",
+    "side-b-30.mp3": "64dcec4a2bfedee087f1b38a8b3372d2bbaf670d0f909bcd3d21e2c7bcfdfab4",
+    "side-b-30.wav": "8863308be6f93af0cdb32ce8a6553b1bc44fe6afbc7e3b7c797bfd70fc41b2a3",
     "voices/brand.wav": "82a2f184fbe92c725b4620d0c30b8175c8f4e5a2be6c3ae18656536bcc2dce94",
     "voices/claim.wav": "e94bce448b25ee781f7792ba385f7e10d2112cb5852b5c6b6d067e51dacb1479",
     "voices/conversation.wav": "e174f69f7f1da1a5bc93ea7f624b3fd5bd5c244276412838dc9a755dcaab70cb",
-    "voices/offer.wav": "862e170c21ae7657f813d31853eee2e9b47563cc851f35ced136a16eeaa07dfd",
+    "voices/offer.wav": "0f9f4f0e75554b3389d84ee2f8ee5af3a1466cfb4e7d57177b9ff4772bcea0ab",
     "voices/repeat.wav": "fd93cd61ed4a4a29629dfc3e71c91e66eb9d77b509cd89539d7d11dad3e0fefc",
     "voices/show.wav": "60da281af9ff7fd571fc43e776d1a403e37495f9ef8f3f5bd4cea11584cb2946",
     "voices/start.wav": "f49f389f2b3b816956fb1430340b08e94693c00ce342ced654aaa8b561f7c51c",

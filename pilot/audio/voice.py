@@ -18,7 +18,7 @@ WEIGHTS = {
 # Hand-timed English copy in the model's phonetic alphabet. No cloud speech service.
 LINES = {
     'start': 'ˈOpən kɹˈɪptO mjˈuzɪk. tˈæp lˈɪsən.',
-    'offer': 'æt sˈId bˈi kˈɔfi, bˈI ə kˈɔfi ænd ɡɛt ə fɹˈi ˈOt kˌAk.',
+    'offer': 'æt sˈId bˈi kˈɔfi, bˈI ə ɹˈɛɡjəlɚ ɔɹ lˈɑɹʤ bɹˈud kˈɔfi ænd ɡɛt ə fɹˈi ˈOʊt kˌAk.',
     'claim': 'klˈAm jʊɹ kˈupɑn. wˌIl səplˈIz lˈæst.',
     'repeat': 'mˈɪst ðə tˈun? tˈæp lˈɪsən nˈW!',
     'terms': 'ʧˈɛk ðə tˈɜɹmz, ðɛn tˈæp klˈAm.',
