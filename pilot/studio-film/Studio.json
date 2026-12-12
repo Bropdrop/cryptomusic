@@ -1,0 +1,47 @@
+{
+  "movie_sha256": "154bc6173bbffea2f14e81e844a3a85e16503f4e1b3185bf643dca3c6d63bf1e",
+  "ad_segment_seconds": [
+    42,
+    65.4
+  ],
+  "extracted_ad_check": {
+    "codec": "wav",
+    "sha256": "f1cfd365c38f1896ef130b6c551c496a28cf29067a55acc905d5706e88ccbb07",
+    "bytes": 2064000,
+    "sample_rate": 44100,
+    "samples": 1031940,
+    "seconds": 23.4,
+    "source_rate": 44100,
+    "source_channels": 1,
+    "passed": true,
+    "candidates": 1,
+    "frames": [
+      {
+        "startSec": 10.49,
+        "endSec": 23.09,
+        "speed": 1,
+        "id": "6C9D01B324C2",
+        "corrected": 0,
+        "reason": null,
+        "detectedAt": 23.26639455782313
+      }
+    ],
+    "recovered_id": "6C9D01B324C2",
+    "acquisition_s": 23.26639455782313,
+    "reason": null
+  },
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "duration": "97.800000",
+      "nb_frames": "1956"
+    },
+    {
+      "codec_name": "aac",
+      "duration": "97.800000",
+      "nb_frames": "4213"
+    }
+  ]
+}
