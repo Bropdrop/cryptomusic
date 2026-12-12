@@ -1,0 +1,54 @@
+{
+  "scope": "Chromium digital samples and virtual microphone only. No physical or wallet trial.",
+  "utc": "2026-12-12T16:46:05.248Z",
+  "node": "v24.22.3",
+  "html_sha256": "3f22bedb39a500481f647245f3544cf90579d6b1eb0d77e51d78f72c87731700",
+  "virtual_wav_sha256": "ad8322a7ccd8eea39ffe949b52080333351c322032e1d8c824c35b183ade80de",
+  "command": "node adoption/tests/browser.mjs",
+  "checks": [
+    "Local server at widths 320, 360, 390, 768 and 1280",
+    "Offline signature and original transaction hash",
+    "Silent replay with no microphone",
+    "Playback cancellation",
+    "Simulated microphone denial and recovery",
+    "Virtual microphone match and track release",
+    "Microphone cancellation and track release",
+    "Page exit cleanup",
+    "Export retains success and cancellation without addresses or raw media",
+    "Full playback and digital review"
+  ],
+  "errors": [],
+  "externalRequests": 0,
+  "browser": "156.0.8078.79",
+  "virtualMicLog": {
+    "format": "Cryptomusic Soundcheck 1",
+    "scope": "Local demo only. Microphone may be virtual. No chain submission.",
+    "attempts": [
+      {
+        "source": "mic",
+        "started": "2026-12-12T16:46:08.997Z",
+        "sampleRate": 44100,
+        "readyMs": 29,
+        "outcome": "verified",
+        "elapsedMs": 19410
+      },
+      {
+        "source": "mic",
+        "started": "2026-12-12T16:46:28.659Z",
+        "sampleRate": 44100,
+        "readyMs": 24,
+        "outcome": "stopped",
+        "elapsedMs": 68
+      },
+      {
+        "source": "mic",
+        "started": "2026-12-12T16:46:28.773Z",
+        "sampleRate": 44100,
+        "readyMs": 25,
+        "outcome": "background",
+        "elapsedMs": 41
+      }
+    ]
+  },
+  "passed": true
+}

@@ -1,0 +1,85 @@
+{
+  "scope": "Aligned digital PCM only. Four synthetic vectors plus archived local audio.",
+  "command": "python3 -B adoption/interop/test_interop.py --json",
+  "python": "3.12.14",
+  "node": "v24.22.3",
+  "inputs_sha256": {
+    "adoption/interop/test_interop.py": "2a9d1299870dfd63372d0d97e62905bec98bc40bf9bde49ea66992e1b0b9ceaf",
+    "adoption/interop/cm_pay.py": "d164292c73bd82e3149b98413d1502656e5d2fce7155dbbd6b517688798714b3",
+    "adoption/interop/js_peer.mjs": "6e904481949037be9bbf7b4f10feb937c82924d582e82bf149e534d4da5324fd",
+    "adoption/interop/vectors.json": "5889ca18198cc975967285748d841aed42a8356b9f7de963cb18c86ed44d8850",
+    "pay/src/sound.js": "c787cd7627253e1b6b3b635873f8574d3a69aacc749d26cae5691308e5067c2d",
+    "pay/journey/played.wav": "a592fe3dfe324d00f9e6228484be32a541767740d2e89e36e9b246f153ff9aa3",
+    "pay/journey/journey.json": "49aa0a005e8ca66410059bfc47eb59dadc398ab5628aeba7206af2eb72946bf9"
+  },
+  "tests_passed": 7,
+  "failed": 0,
+  "digests_matched": [
+    {
+      "source": "pay/journey/played.wav",
+      "receiver": "Python",
+      "size": 180,
+      "sha256": "6168c5a2cce1999761034695e91b2988cac97b11afba91cd5fef3a7bca18fdc1"
+    },
+    {
+      "source": "JS",
+      "receiver": "Python",
+      "vector": "one-zero",
+      "matched_chords": 196,
+      "size": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "source": "JS",
+      "receiver": "Python",
+      "vector": "text",
+      "matched_chords": 196,
+      "size": 19,
+      "sha256": "98f901ed79649bf37dddb17235ba613f818d8a6612bf06848d15c957732dd902"
+    },
+    {
+      "source": "JS",
+      "receiver": "Python",
+      "vector": "split",
+      "matched_chords": 196,
+      "size": 105,
+      "sha256": "98545371a3d9981abe5ab4a32a1d7b2fadd9801d89da52a94a4f78a42740d21c"
+    },
+    {
+      "source": "JS",
+      "receiver": "Python",
+      "vector": "maximum",
+      "matched_chords": 196,
+      "size": 210,
+      "sha256": "02d53b4529c38363c1ddc9053e3e58bcb6e3001f01c26aa7c4a9e17884cc71e5"
+    },
+    {
+      "source": "Python",
+      "receiver": "JS",
+      "vector": "one-zero",
+      "size": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "source": "Python",
+      "receiver": "JS",
+      "vector": "text",
+      "size": 19,
+      "sha256": "98f901ed79649bf37dddb17235ba613f818d8a6612bf06848d15c957732dd902"
+    },
+    {
+      "source": "Python",
+      "receiver": "JS",
+      "vector": "split",
+      "size": 105,
+      "sha256": "98545371a3d9981abe5ab4a32a1d7b2fadd9801d89da52a94a4f78a42740d21c"
+    },
+    {
+      "source": "Python",
+      "receiver": "JS",
+      "vector": "maximum",
+      "size": 210,
+      "sha256": "02d53b4529c38363c1ddc9053e3e58bcb6e3001f01c26aa7c4a9e17884cc71e5"
+    }
+  ]
+}

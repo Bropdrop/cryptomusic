@@ -1,0 +1,111 @@
+@font-face{font-family:DM;src:url(font:dm-sans.woff2);font-weight:100 1000}
+@font-face{font-family:Display;src:url(font:bricolage-grotesque.woff2);font-weight:200 800}
+:root{--paper:#f8f6ef;--panel:#fffdf7;--ink:#15211b;--muted:#505a54;--green:#005647;--orange:#ff7247;--line:#c8cdc2;font:16px/1.5 DM,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p,dl,dd{margin:0}
+.limit{width:min(90%,1080px);margin-inline:auto}
+header{border-bottom:1px solid var(--line)}
+nav,footer,.row,.buttons,.word,button,.tag{display:flex;align-items:center;gap:10px}
+nav,footer,.row{justify-content:space-between}
+nav{height:80px}
+.word{font:800 27px Display,sans-serif;letter-spacing:-1.2px;gap:8px}
+.word svg{width:35px;height:35px}
+button{font:750 17px/1.2 DM,sans-serif;justify-content:center;min-height:54px;border:1.6px solid var(--ink);border-radius:99px;cursor:pointer;background:transparent;color:inherit;padding:13px 24px}
+button svg{width:21px;height:21px;flex-shrink:0}
+button:hover{background:#efecdf}
+button:focus-visible,summary:focus-visible{outline:3px solid #2671ae;outline-offset:4px}
+button.solid{background:var(--ink);color:white;border-color:transparent}
+button.solid:hover{background:var(--green)}
+button.link{min-height:44px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;border:none;padding:0;font-size:15px;gap:6px;color:var(--green)}
+button.link:hover{background:none;text-decoration-thickness:2px}
+nav button.link,footer button.link{text-decoration:none}
+button.link svg{width:16px;height:16px}
+.hero{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:7%;padding:clamp(36px,5vw,70px) 0}
+.tag{font-size:12px;font-weight:850;letter-spacing:1.7px;text-transform:uppercase;color:var(--green)}
+.tag span{width:10px;height:10px;background:var(--orange);border-radius:50%}
+h1,h2,h3,.track b{font-family:Display,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.04em}
+h1{font-size:clamp(66px,7.95vw,100px);line-height:.92;letter-spacing:-.065em;margin:18px 0 21px}
+.intro{font-size:clamp(18px,1.7vw,21px);max-width:37ch;margin-bottom:26px;line-height:1.45}
+#silent{margin-top:4px}
+.note{font-size:15px;color:var(--muted);margin-top:5px;min-height:23px;max-width:43ch}
+.note.error{color:#992c0c;font-weight:650}
+#stop i{width:15px;height:15px;border-radius:2px;background:white}
+#busy{margin:14px 0 20px}
+.deck{border:2px solid var(--ink);border-radius:26px;background:var(--panel);overflow:hidden;box-shadow:5px 6px var(--ink);transform:rotate(1.6deg);margin-right:7px}
+.art{background:#f6c755;border-bottom:2px solid var(--ink)}
+.art svg,#bars{display:block;width:100%}
+#disc{transform-origin:0 0}
+.playing #disc{animation:spin 2.2s infinite linear}
+#arm{transition:transform .5s}
+.playing #arm{transform:rotate(15deg)}
+.playing #light,.listening #light{fill:#ff7048;stroke:#142019;stroke-width:1.5}
+.listening .art{background:#9dd9bc}
+@keyframes spin{to{transform:rotate(360deg)}}
+.track{padding:19px 24px 17px}
+.track b{font-size:24px}
+#clock{font-weight:650;font-variant-numeric:tabular-nums}
+#bars{height:38px;margin:12px 0 9px;color:#aab6ab}
+.caption{font-size:14px;color:var(--muted);font-weight:550}
+h2{font-size:29px}
+h3{font-size:21px}
+.instructions{padding:34px 0 39px;display:grid;grid-template-columns:repeat(3,1fr);gap:4%;border-top:1px solid var(--line)}
+.instructions>div{display:flex;gap:13px;align-items:baseline}
+.instructions b{color:var(--green);font-size:13px;font-weight:850}
+.instructions p{font-size:15px;color:var(--muted);margin-top:9px}
+.record{padding:20px 24px;margin-bottom:32px;border:1px solid #aac8af;border-radius:18px;background:#e4efdf}
+.record .row{flex-wrap:wrap;gap:1px 18px}
+.record p{margin:5px 0}
+.record h2{font-size:24px}
+summary{cursor:pointer;font-weight:700;padding:12px 0;color:var(--green)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;padding-bottom:8px}
+dd{overflow-wrap:anywhere;font:14px/1.55 monospace}
+dt{font-weight:700;font-size:14px}
+footer{min-height:70px;color:var(--muted);border-top:1px solid var(--line);font-size:14px}
+footer button.link{font-size:14px}
+dialog{padding:30px;border:2px solid;border-radius:22px;color:var(--ink);max-width:min(92%,570px);background:var(--panel);max-height:85svh}
+dialog::backdrop{background:#0e201e99}
+dialog form{display:flex;justify-content:flex-end;float:right;margin-left:10px}
+dialog button{width:44px;min-height:44px;padding:0;font-size:24px}
+dialog h3{font-size:19px;margin:24px 0 6px}
+dialog p{color:var(--muted)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+@media(max-width:900px){
+  .hero{gap:4%}button{padding-inline:18px}
+  .intro{font-size:18px}
+  .track{padding:16px 18px}
+}
+@media(max-width:735px){
+  .limit{width:min(89%,480px)}
+  nav{height:65px}
+  .word{font-size:22px;gap:6px}
+  .word svg{width:29px;height:29px}
+  nav button.link,footer button.link{font-size:13px}
+  .hero{display:flex;flex-direction:column;align-items:stretch;gap:24px;padding:28px 0 34px}
+  .tag{font-size:11px}
+  h1{font-size:clamp(35px,10.6vw,57px);line-height:1;margin:11px 0 12px;letter-spacing:-.055em}
+  h1 br{display:none}
+  .intro{font-size:17px;margin-bottom:18px;max-width:100%}
+  .buttons button{padding-inline:10px;font-size:16px;gap:7px}
+  #play{flex:1.3}#listen{flex:1}
+  #silent{margin-top:2px}
+  .note{margin-top:1px;font-size:14px}
+  .deck{margin:0 4px 0 0;border-radius:19px;transform:none;box-shadow:3px 4px}
+  .art svg{max-height:230px}
+  .track{padding:15px 18px}
+  .track b{font-size:21px}
+  #bars{height:30px;margin:10px 0 6px}
+  .caption{font-size:13px}
+  .instructions{grid-template-columns:1fr;gap:24px;padding:26px 0}
+  footer{flex-wrap:wrap;gap:0 12px;font-size:12px}
+  .record{padding:16px}
+  dl{grid-template-columns:1fr;gap:3px}dd{margin-bottom:9px}
+}
+@media(max-width:365px){
+  .word{font-size:20px}
+  .word svg{width:24px;height:24px}
+  .buttons button{font-size:15px;padding-inline:6px}
+  .buttons{gap:7px}
+  .intro{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.playing #disc{animation:none}#arm{transition:none}}

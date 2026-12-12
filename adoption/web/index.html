@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; font-src data:; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#f8f6ef">
+  <title>Cryptomusic · Soundcheck</title>
+  <style>/* STYLE */</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="wave" viewBox="0 0 36 36"><rect width="36" height="36" fill="#ff7247" rx="18"/><path d="M7 16v4m5.5-10v16M18 7v22m5.5-17v12m5.5-8v4" fill="none" stroke="#191e1b" stroke-linecap="round" stroke-width="3.4"/></symbol>
+    <symbol id="triangle" viewBox="0 0 24 24"><path fill="currentColor" d="M5 4q0-2.8 2.7-1.2L21 11q1.5 1 0 2L7.7 21.2Q5 22.8 5 20z"/></symbol>
+    <symbol id="mic" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M4.5 11a7.5 7.5 0 0 0 15 0M12 19v3m-3 0h6"/></g></symbol>
+  </defs></svg>
+  <header><nav class="limit"><div class="word"><svg aria-hidden="true"><use href="#wave"/></svg>Cryptomusic</div><button id="guide" class="link">How it works <svg width="16" height="16" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4H6m10 0v10" stroke="currentColor" stroke-width="2" fill="none"/></svg></button></nav></header>
+  <main class="limit">
+    <section class="hero">
+      <div class="copy">
+        <p class="tag"><span></span>Soundcheck &nbsp; / &nbsp; Local demo</p>
+        <h1 id="heading">Hear a <br>payment.</h1>
+        <p class="intro" id="sub">Play a signed test transfer as music. Use a second phone to catch it, or check it here.</p>
+        <div id="actions">
+          <div class="buttons">
+            <button class="solid" id="play"><svg aria-hidden="true"><use href="#triangle"/></svg><span id="play-label">Play sample</span></button>
+            <button id="listen"><svg aria-hidden="true"><use href="#mic"/></svg>Listen</button>
+          </div>
+          <button class="link" id="silent">Check silently on this device</button>
+        </div>
+        <div id="busy" hidden><button class="solid" id="stop"><i></i> Stop</button></div>
+        <p class="note" id="status" role="status">No account needed. No funds move.</p>
+      </div>
+      <div class="deck">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 526 370">
+            <defs>
+              <radialGradient id="vinyl"><stop offset=".48" stop-color="#131b19"/><stop offset=".92" stop-color="#172421"/><stop offset="1" stop-color="#0c1412"/></radialGradient>
+              <linearGradient id="shine" x1="0" y1="1" x2=".9" y2="0"><stop offset=".17" stop-color="#fff" stop-opacity="0"/><stop offset=".32" stop-color="#fff" stop-opacity=".18"/><stop offset=".41" stop-color="#fff" stop-opacity="0"/><stop offset=".66" stop-color="#fff" stop-opacity="0"/><stop offset=".76" stop-color="#fff" stop-opacity=".12"/><stop offset=".9" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <path id="arc" d="M-54 0a54 54 0 1 1 108 0a54 54 0 1 1-108 0"/>
+            </defs>
+            <g transform="translate(244 185)">
+              <circle r="166" cy="5" fill="#133e32" opacity=".38"/>
+              <circle r="166" fill="url(#vinyl)" stroke="#141b17" stroke-width="3"/>
+              <g id="grooves" fill="none" stroke="#c5dbbf"/>
+              <circle r="164" fill="url(#shine)"/>
+              <g id="disc">
+                <circle r="72" fill="#ff794f" stroke="#111a16" stroke-width="3"/>
+                <circle r="45" fill="none" stroke="#15251d" stroke-width="1.5"/>
+                <text font-size="11.7" font-weight="850" letter-spacing="2.35" fill="#17221c"><textPath href="#arc" startOffset="0%">CRYPTOMUSIC • SOUND CHECK • VOL. 01 • </textPath></text>
+                <path fill="#17221c" d="M-40 0a40 40 0 0 1 80 0z"/>
+                <circle r="7" fill="#f8f6ef" stroke="#131b19" stroke-width="3"/>
+                <text text-anchor="middle" y="24" font-weight="900" font-size="15">A1</text>
+              </g>
+            </g>
+            <g transform="translate(442 56)" stroke="#142019" stroke-linejoin="round">
+              <circle r="26" fill="#efbc54" stroke-width="3"/>
+              <circle r="16" fill="#f6eccd" stroke-width="2"/>
+              <g id="arm">
+                <path d="M0 0v159l-40 45" fill="none" stroke-width="13"/>
+                <path d="M0 0v159l-40 45" fill="none" stroke-width="7" stroke="#fff6dc"/>
+                <rect x="-13" y="-7" width="26" height="48" rx="4" fill="#ff7345" stroke-width="3" transform="translate(-32 196) rotate(42)"/>
+              </g>
+              <circle r="7" fill="#17221c"/>
+            </g>
+            <circle cx="55" cy="313" r="16" fill="#fff5d8" stroke="#142019" stroke-width="3"/>
+            <path d="M55 301v10" stroke="#142019" stroke-width="3"/>
+            <circle id="light" cx="55" cy="278" r="5" fill="#18362b"/>
+          </svg>
+        </div>
+        <div class="track">
+          <div class="row"><b id="track-title">1 LAB-USDC</b><span id="clock">17.82 s</span></div>
+          <svg id="bars" viewBox="0 0 450 40" preserveAspectRatio="none" aria-hidden="true">
+            <defs><clipPath id="past"><rect id="elapsed" width="0" height="40"/></clipPath></defs>
+            <path id="pattern" stroke="currentColor" stroke-width="3.3" stroke-linecap="round"/>
+            <use href="#pattern" clip-path="url(#past)" style="color:#005647"/>
+          </svg>
+          <div class="row caption"><span id="mode">Signed local sample</span><span id="meter">CM-PAY-1</span></div>
+        </div>
+      </div>
+    </section>
+    <aside class="record" id="record" hidden>
+      <div class="row"><h2 id="verdict">Test log</h2><button class="link" id="export">Save test log <svg width="18" height="18" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></button></div>
+      <p id="outcome"></p>
+      <details id="proof" hidden><summary>See verified transfer details</summary><dl id="terms"></dl></details>
+    </aside>
+    <div class="instructions">
+      <div><b>01</b><div><h3>One device</h3><p>Play the phrase to check the digital audio on this device. No microphone required.</p></div></div>
+      <div><b>02</b><div><h3>Two devices</h3><p>Tap Listen on the receiver. When it’s ready, play the whole sample on the other device.</p></div></div>
+      <div><b>03</b><div><h3>Play it again</h3><p>Compare the transfer IDs. A repeated phrase carries the same signed instruction.</p></div></div>
+    </div>
+    <noscript>Open this file in a browser with JavaScript enabled to try Soundcheck.</noscript>
+  </main>
+  <footer class="limit"><span>Cryptomusic &nbsp; / &nbsp; Evaluation only</span><button class="link" id="notices">Credits &amp; licenses</button></footer>
+  <dialog id="info" aria-labelledby="info-title">
+    <form method="dialog"><button autofocus aria-label="Close">×</button></form>
+    <h2 id="info-title">How it works</h2>
+    <div id="help">
+      <h3>What am I hearing?</h3>
+      <p>Four notes at a time carry the complete signature and transfer details from a disposable local rehearsal. It takes 17.82 seconds. Checking it silently runs the same digital decoder.</p>
+      <h3>Can I try it with two phones?</h3>
+      <p>Open this demo in Chrome on both phones using a trusted HTTPS address. In a quiet room, put the phones half a metre apart. Tap Listen, grant microphone access and start the other phone within two seconds of the ready signal. Keep both screens active. Retry with the same sample if you miss the opening.</p>
+      <h3>What is checked?</h3>
+      <p>The receiver checks the signature, sender, recipient, token, amount, network and exact sample ID. This demo cannot send funds or confirm a balance. A real wallet must verify network settlement separately. Anyone with a signed recording could relay its contents.</p>
+      <h3>What stays on the device?</h3>
+      <p>Listening ends within 25 seconds of capture starting. Audio stays in memory locally. The optional log contains test outcomes and timing, with no audio, keys or wallet addresses. A microphone input could be virtual. A phone test needs a human observer.</p>
+    </div>
+    <pre hidden id="credits"><!-- LICENSES --></pre>
+  </dialog>
+  <script>/* PROGRAM */</script>
+</body>
+</html>

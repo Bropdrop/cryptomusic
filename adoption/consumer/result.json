@@ -1,0 +1,104 @@
+{
+  "passed": true,
+  "started": "2026-12-12T16:41:40.182Z",
+  "completed": "2026-12-12T16:41:45.200Z",
+  "command": "node adoption/consumer/check.mjs adoption/dist/cryptomusic-handoff-0.1.0.tgz --record",
+  "scope": "A separate npm project run by this team. Digital mono PCM and a simulated local EVM only. No public transaction, hardware measurement or independent adoption.",
+  "environment": {
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "platform": "linux",
+    "arch": "x64",
+    "locked_anvil": "1.7.1",
+    "locked_solc": "0.8.30"
+  },
+  "package": {
+    "name": "@cryptomusic/handoff",
+    "version": "0.1.0",
+    "sha256": "a2a1e3cbcffdb64475aa00d2fdce4ad7c59e2cded647622e3afbbbb6e3514fda",
+    "install": "npm install --offline --ignore-scripts --no-fund --no-audit ./handoff.tgz"
+  },
+  "input_sha256": {
+    "pay/package-lock.json": "42208647ab551eb527fdfdaf3e488b453cedec1745b6aec5d53fad2d276fddf6",
+    "pay/lab.mjs": "ad5f5fb3af54dd399743ad1b5a41c126464d606fe4ef3e06e74e556c5b84b952",
+    "pay/lab/LabUSD.sol": "e8b89f116e3de6756f031710e92166af75387b9e3c7a7f85cf7f1a74fa5f3140",
+    "adoption/consumer/package.json": "a01251bcdcf1f0978dfea64ab53489c23ee91d2b61b3333cc2f4a1562bfdbe15",
+    "adoption/consumer/package-lock.json": "e0776e310943904ce810505aea86a4b2ea5f03acfad6612a06735660814c5f0b",
+    "adoption/consumer/wallet.mjs": "97a5fa71b7d32f52d9bd507a4c1f0476e5992b2a7c69d0797fba018b3d53f4c8",
+    "adoption/consumer/receive.mjs": "aae92845afcae50d35fe244cb74f5548b6b3971f84abd07c4a77911511f61db4",
+    "adoption/consumer/check.mjs": "901de6fe25be98fa1cfee17cafb4f414001818864fce8129ef7d84ecb7498f29"
+  },
+  "ethers": "6.17.0",
+  "chain_id": 31337,
+  "audio": {
+    "sample_rate_hz": 44100,
+    "mono_samples": 785862,
+    "seconds": 17.82,
+    "pcm_sha256": "fa42417cdca4e88b23ce60c7516d50217e32b6cf16a426c71267e908ea525f3d"
+  },
+  "silence": "no_signal",
+  "rejections": {
+    "recipient": {
+      "render": "rejected",
+      "receive": "rejected"
+    },
+    "signer": {
+      "render": "rejected",
+      "receive": "rejected"
+    },
+    "network": {
+      "render": "rejected",
+      "receive": "rejected"
+    }
+  },
+  "payment": {
+    "token": "0x1000000000000000000000000000000000000001",
+    "amount_units": "1000000",
+    "signed_length": 181,
+    "hash": "0x6b5c179ef2e51cd465cfb4e5081f3e3dbe0604b50ffbcc31585a84a6e1690f61",
+    "exact_captures": 2
+  },
+  "first": "settled",
+  "replay": "already_settled",
+  "payment_broadcasts": 1,
+  "receipt_block": 4,
+  "simulated_finalized_block": 4,
+  "transfer_events": 1,
+  "sender_fee_wei": "86181480845859",
+  "before": {
+    "sender": {
+      "units": "5000000",
+      "nonce": 0,
+      "wei": "10000000000000000"
+    },
+    "recipient": {
+      "units": "0",
+      "nonce": 0,
+      "wei": "0"
+    }
+  },
+  "after": {
+    "sender": {
+      "units": "4000000",
+      "nonce": 1,
+      "wei": "9913818519154141"
+    },
+    "recipient": {
+      "units": "1000000",
+      "nonce": 0,
+      "wei": "0"
+    }
+  },
+  "after_replay": {
+    "sender": {
+      "units": "4000000",
+      "nonce": 1,
+      "wei": "9913818519154141"
+    },
+    "recipient": {
+      "units": "1000000",
+      "nonce": 0,
+      "wei": "0"
+    }
+  }
+}

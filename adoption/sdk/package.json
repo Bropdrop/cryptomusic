@@ -1,0 +1,16 @@
+{
+  "name": "@cryptomusic/handoff",
+  "version": "0.1.0",
+  "description": "CM-PAY-1 offline test payment handoff for wallet evaluation",
+  "type": "module",
+  "private": true,
+  "license": "UNLICENSED",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    }
+  },
+  "files": ["index.js", "index.d.ts", "README.md"],
+  "dependencies": { "ethers": "6.17.0" }
+}

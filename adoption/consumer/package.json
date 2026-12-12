@@ -1,0 +1,10 @@
+{
+  "name": "handoff-wallet-smoke",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "dependencies": {
+    "ethers": "6.17.0"
+  }
+}
