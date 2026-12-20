@@ -1,0 +1,27 @@
+{
+  "name": "cryptomusic-pocket",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "lab": "node server.mjs --lab",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "ethers": "6.17.0",
+    "jsqr": "1.4.0",
+    "qrcode-generator": "2.0.4"
+  },
+  "devDependencies": {
+    "@foundry-rs/anvil-linux-amd64": "1.7.1",
+    "@openzeppelin/contracts": "5.4.0",
+    "axe-core": "4.14.1",
+    "playwright": "1.66.0",
+    "pngjs": "7.0.0",
+    "solc": "0.8.30"
+  }
+}
