@@ -1,0 +1,1034 @@
+{
+  "scope": "Fresh local Anvil. Two separate Chromium profiles. Payer offline emulation. Real wallet signatures. File-backed virtual input. No physical devices, public transaction or participants.",
+  "command": "node pocket/test/journey.mjs --record --qr-first",
+  "started": "2026-12-20T02:26:17.075Z",
+  "node": "v24.22.3",
+  "platform": "linux",
+  "firstCompletedAuthorization": "QR image following interrupted playback",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "deviceScaleFactor": 2,
+  "playwright": "1.66.0",
+  "axe": "4.14.1",
+  "chainId": 31337,
+  "sha256": {
+    "../pay/lab/LabUSD.sol": "e8b89f116e3de6756f031710e92166af75387b9e3c7a7f85cf7f1a74fa5f3140",
+    "../pay/src/input-worklet.js": "20d8f8498fa9de57e039cbf6e8f78658ee81f05d9a8b76c0b4c2092d2b5393b5",
+    "../pay/src/listen-worker.js": "b873552c5f9ed5f6c6ab5ad767440f498b522bc3f6c0800cd1a4850920fe7166",
+    "../pay/src/sound.js": "c787cd7627253e1b6b3b635873f8574d3a69aacc749d26cae5691308e5067c2d",
+    "../pilot/static/vendor/bricolage-grotesque.woff2": "183c5d98c55eca732194a0ed8ffa9c41621d573e6ffc95a0117953c9f981ced4",
+    "../pilot/static/vendor/dm-sans.woff2": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543",
+    "lab/Receive.sol": "23e505ca9d3c378a0e4e529edd50fa1ecb4c891c591cd844d1b04679f1d349e4",
+    "lab/start.mjs": "b91dd4e8fca65c422f286ae5e010f9ad472b526089b84eef0b3341ce9bb87955",
+    "package-lock.json": "4a235fe5f2cff9df85a22c04306288e9370250f31c691aaedd602f67e18b4145",
+    "package.json": "13eef2869929ad5e6c9d4d1947b4a276b6d62155e84cb8dd9324a92a4f132273",
+    "server.mjs": "e6643a3a2ceacdb44383e277631c60312003e97392f688def030df5a23359fae",
+    "src/app.js": "8822c9d7f8185ee1b53cd38cbe23fa1ef6d1b2c29571b85eb150cfedc003035a",
+    "src/checkout.js": "f6c73357f3708e916d0b29f5052715cefb0dbb70e1e1441748aae9108c8fcff1",
+    "src/icon-192.png": "0cd03797fd114a64f66ed016eeafde432cb035d6b1cedbc9a968a20a6b49a909",
+    "src/icon-512.png": "5c4a2879a26144462d371cdfb7095caa577b8706ea7497ad9c83008aecf35625",
+    "src/index.html": "4ff5e32db265ab60f2715b57a1b589d037ed947c008f3b24302b9b074558c746",
+    "src/input-worklet.js": "4693d92d75f9c4dd95077d1ef83a671085f8507e84971d04aa58c73f376a5aa5",
+    "src/listen-worker.js": "2ed1d453f01340ad139afe8cfc74a16b0f3a83aebd77e3e4cea608e228587fa4",
+    "src/rail.js": "ab58c60d97b565ffeeb38cfd0e866f64bfd8875cac517f26d747d3a570c296ab",
+    "src/style.css": "be5b755e30db9fe3e9e9e566e7cde7b3aa3dd07e8f08e7ec16ea3691d0427b87",
+    "src/sw.js": "6b7a86fed3ccdc7a04453e9dedfe9642007faa721d987c5e6539097b90e08074",
+    "src/transport.js": "b997776dab50c1eb3729c561fc1f21165aa2c5c548146919c0466ab5aaff91f9",
+    "src/wallet.js": "290219a45237881b81fd21ba99429385128ed03b64fb411a35b3af6a4ae52cf8",
+    "src/wire.js": "2c78472f153b79a2b8c2383122a66a2d5c3a45dba1c6b6bf64d63e55567dba88",
+    "test/journey.mjs": "03a9180369bbeaa5b25924c092fce4b89a0485e615b26f649973fa59b26784d2",
+    "test/journey/media.mjs": "91837202562df7fbcec6dd6c6c569296733f11090f06a60951d8a91387391347",
+    "test/journey/observe.mjs": "3404f72d7151c20e554e2ecc6cd67659e9954795c69d4bf7dec90f176c28f741"
+  },
+  "screens": [
+    {
+      "name": "welcome",
+      "ms": 4118,
+      "stage": "locked",
+      "widths": {
+        "320": 320,
+        "360": 360,
+        "390": 390,
+        "412": 412
+      },
+      "axeViolations": []
+    },
+    {
+      "name": "payer-home",
+      "ms": 5229,
+      "stage": "home",
+      "widths": {
+        "320": 320,
+        "360": 360,
+        "390": 390,
+        "412": 412
+      },
+      "axeViolations": []
+    },
+    {
+      "name": "merchant-home",
+      "ms": 5607,
+      "stage": "home"
+    },
+    {
+      "name": "payer-offline",
+      "ms": 6184,
+      "stage": "home",
+      "widths": {
+        "320": 320,
+        "360": 360,
+        "390": 390,
+        "412": 412
+      },
+      "axeViolations": []
+    },
+    {
+      "name": "merchant-request",
+      "ms": 6606,
+      "stage": "requested",
+      "widths": {
+        "320": 320,
+        "360": 360,
+        "390": 390,
+        "412": 412
+      },
+      "axeViolations": []
+    },
+    {
+      "name": "payer-receive",
+      "ms": 7601,
+      "stage": "receiving",
+      "widths": {
+        "320": 320,
+        "360": 360,
+        "390": 390,
+        "412": 412
+      },
+      "axeViolations": []
+    },
+    {
+      "name": "payer-review",
+      "ms": 8104,
+      "stage": "review",
+      "widths": {
+        "320": 320,
+        "360": 360,
+        "390": 390,
+        "412": 412
+      },
+      "axeViolations": []
+    },
+    {
+      "name": "payer-approve",
+      "ms": 9072,
+      "stage": "review"
+    },
+    {
+      "name": "payer-signed",
+      "ms": 9429,
+      "stage": "signed",
+      "widths": {
+        "320": 320,
+        "360": 360,
+        "390": 390,
+        "412": 412
+      },
+      "axeViolations": []
+    },
+    {
+      "name": "payer-stopping",
+      "ms": 10940,
+      "stage": "signed"
+    },
+    {
+      "name": "merchant-receive",
+      "ms": 12032,
+      "stage": "receiving",
+      "widths": {
+        "320": 320,
+        "360": 360,
+        "390": 390,
+        "412": 412
+      },
+      "axeViolations": []
+    },
+    {
+      "name": "merchant-captured",
+      "ms": 12493,
+      "stage": "captured",
+      "widths": {
+        "320": 320,
+        "360": 360,
+        "390": 390,
+        "412": 412
+      },
+      "axeViolations": []
+    },
+    {
+      "name": "merchant-listening",
+      "ms": 15652,
+      "stage": "receiving"
+    },
+    {
+      "name": "payer-playing",
+      "ms": 15870,
+      "stage": "signed"
+    },
+    {
+      "name": "merchant-listening-1",
+      "ms": 18907,
+      "stage": "receiving"
+    },
+    {
+      "name": "payer-playing-1",
+      "ms": 18907,
+      "stage": "signed"
+    },
+    {
+      "name": "payer-playing-2",
+      "ms": 22309,
+      "stage": "signed"
+    },
+    {
+      "name": "merchant-listening-2",
+      "ms": 22308,
+      "stage": "receiving"
+    },
+    {
+      "name": "merchant-listening-3",
+      "ms": 25707,
+      "stage": "receiving"
+    },
+    {
+      "name": "payer-playing-3",
+      "ms": 25709,
+      "stage": "signed"
+    },
+    {
+      "name": "merchant-listening-4",
+      "ms": 29108,
+      "stage": "receiving"
+    },
+    {
+      "name": "payer-playing-4",
+      "ms": 29108,
+      "stage": "signed"
+    },
+    {
+      "name": "merchant-quote",
+      "ms": 33287,
+      "stage": "captured",
+      "widths": {
+        "320": 320,
+        "360": 360,
+        "390": 390,
+        "412": 412
+      },
+      "axeViolations": []
+    },
+    {
+      "name": "merchant-uncertain",
+      "ms": 34047,
+      "stage": "unresolved",
+      "widths": {
+        "320": 320,
+        "360": 360,
+        "390": 390,
+        "412": 412
+      },
+      "axeViolations": []
+    },
+    {
+      "name": "merchant-finalized",
+      "ms": 35142,
+      "stage": "finalized",
+      "widths": {
+        "320": 320,
+        "360": 360,
+        "390": 390,
+        "412": 412
+      },
+      "axeViolations": []
+    },
+    {
+      "name": "merchant-replayed",
+      "ms": 35989,
+      "stage": "finalized"
+    },
+    {
+      "name": "merchant-status",
+      "ms": 36656,
+      "stage": "finalized",
+      "widths": {
+        "320": 320,
+        "360": 360,
+        "390": 390,
+        "412": 412
+      },
+      "axeViolations": []
+    },
+    {
+      "name": "payer-reported",
+      "ms": 37547,
+      "stage": "reported",
+      "widths": {
+        "320": 320,
+        "360": 360,
+        "390": 390,
+        "412": 412
+      },
+      "axeViolations": []
+    },
+    {
+      "name": "payer-offline-reloaded",
+      "ms": 38602,
+      "stage": "reported"
+    },
+    {
+      "name": "payer-verified",
+      "ms": 38985,
+      "stage": "finalized",
+      "widths": {
+        "320": 320,
+        "360": 360,
+        "390": 390,
+        "412": 412
+      },
+      "axeViolations": []
+    },
+    {
+      "name": "payer-activity",
+      "ms": 39397,
+      "stage": "activity",
+      "widths": {
+        "320": 320,
+        "360": 360,
+        "390": 390,
+        "412": 412
+      },
+      "axeViolations": []
+    },
+    {
+      "name": "settings",
+      "ms": 39730,
+      "stage": "settings",
+      "widths": {
+        "320": 320,
+        "360": 360,
+        "390": 390,
+        "412": 412
+      },
+      "axeViolations": []
+    },
+    {
+      "name": "field",
+      "ms": 40084,
+      "stage": "field",
+      "widths": {
+        "320": 320,
+        "360": 360,
+        "390": 390,
+        "412": 412
+      },
+      "axeViolations": []
+    }
+  ],
+  "sequence": [
+    {
+      "step": "Provision two disposable local accounts",
+      "ms": 2878,
+      "utc": "2026-12-20T02:26:19.953Z",
+      "payerOffline": false
+    },
+    {
+      "step": "Disconnect payer before creating invoice",
+      "ms": 6063,
+      "utc": "2026-12-20T02:26:23.138Z",
+      "payerOffline": false
+    },
+    {
+      "step": "Merchant creates signed request",
+      "ms": 6418,
+      "utc": "2026-12-20T02:26:23.493Z",
+      "payerOffline": true
+    },
+    {
+      "step": "Receive merchant request while offline",
+      "ms": 7460,
+      "utc": "2026-12-20T02:26:24.535Z",
+      "payerOffline": true
+    },
+    {
+      "step": "Explicitly approve the exact amount with the device signer",
+      "ms": 8925,
+      "utc": "2026-12-20T02:26:26.000Z",
+      "payerOffline": true
+    },
+    {
+      "step": "Interrupt playback and reopen offline",
+      "ms": 10092,
+      "utc": "2026-12-20T02:26:27.167Z",
+      "payerOffline": true
+    },
+    {
+      "step": "Continue interrupted delivery using the displayed authorization QR",
+      "ms": 11900,
+      "utc": "2026-12-20T02:26:28.975Z",
+      "payerOffline": true
+    },
+    {
+      "step": "Deliver the saved approval through a file-backed Chromium microphone",
+      "ms": 12842,
+      "utc": "2026-12-20T02:26:29.917Z",
+      "payerOffline": true
+    },
+    {
+      "step": "Review merchant gas terms and submit with a lost response",
+      "ms": 32874,
+      "utc": "2026-12-20T02:26:49.949Z",
+      "payerOffline": true
+    },
+    {
+      "step": "Reconnect merchant UI to its saved operation and reconcile",
+      "ms": 34343,
+      "utc": "2026-12-20T02:26:51.418Z",
+      "payerOffline": true
+    },
+    {
+      "step": "Replay the same WAV after settlement",
+      "ms": 35436,
+      "utc": "2026-12-20T02:26:52.511Z",
+      "payerOffline": true
+    },
+    {
+      "step": "Merchant signs a return status while the payer is still offline",
+      "ms": 36094,
+      "utc": "2026-12-20T02:26:53.169Z",
+      "payerOffline": true
+    },
+    {
+      "step": "Import return status offline and retain merchant provenance",
+      "ms": 36922,
+      "utc": "2026-12-20T02:26:53.997Z",
+      "payerOffline": true
+    },
+    {
+      "step": "Reconnect payer and check actual network state",
+      "ms": 38712,
+      "utc": "2026-12-20T02:26:55.787Z",
+      "payerOffline": true
+    },
+    {
+      "step": "Independent observer checks canonical transfer, replay and merchant fee",
+      "ms": 39216,
+      "utc": "2026-12-20T02:26:56.291Z",
+      "payerOffline": false
+    },
+    {
+      "step": "Separate post-checkout test of two simultaneous outgoing approvals",
+      "ms": 40321,
+      "utc": "2026-12-20T02:26:57.396Z",
+      "payerOffline": false
+    }
+  ],
+  "probes": [
+    {
+      "phase": "Provision two disposable local accounts",
+      "utc": "2026-12-20T02:26:22.192Z",
+      "navigatorOnline": true,
+      "reachable": true,
+      "controlled": true
+    },
+    {
+      "phase": "Disconnect payer before creating invoice",
+      "utc": "2026-12-20T02:26:23.148Z",
+      "navigatorOnline": false,
+      "reachable": false,
+      "controlled": true
+    },
+    {
+      "phase": "Receive merchant request while offline",
+      "utc": "2026-12-20T02:26:26.000Z",
+      "navigatorOnline": false,
+      "reachable": false,
+      "controlled": true
+    },
+    {
+      "phase": "Interrupt playback and reopen offline",
+      "utc": "2026-12-20T02:26:28.661Z",
+      "navigatorOnline": false,
+      "reachable": false,
+      "controlled": true
+    },
+    {
+      "phase": "Deliver the saved approval through a file-backed Chromium microphone",
+      "utc": "2026-12-20T02:26:49.949Z",
+      "navigatorOnline": false,
+      "reachable": false,
+      "controlled": true
+    },
+    {
+      "phase": "Import return status offline and retain merchant provenance",
+      "utc": "2026-12-20T02:26:54.002Z",
+      "navigatorOnline": false,
+      "reachable": false,
+      "controlled": true
+    },
+    {
+      "phase": "Import return status offline and retain merchant provenance",
+      "utc": "2026-12-20T02:26:55.525Z",
+      "navigatorOnline": false,
+      "reachable": false,
+      "controlled": true
+    },
+    {
+      "phase": "Reconnect payer and check actual network state",
+      "utc": "2026-12-20T02:26:55.795Z",
+      "navigatorOnline": true,
+      "reachable": true,
+      "controlled": true
+    }
+  ],
+  "media": {
+    "request": {
+      "bytes": 142,
+      "seconds": 17.82,
+      "rate": 44100,
+      "sha256": "c0681c59051bf905dfa3133312376719fcaf64b427bed190d8ba26939e24ae2d",
+      "wavSha256": "e34a89c75c6686c6a79df42674cf52b4d813620beceba4d6f66e9db01802bb86",
+      "qrPngSha256": "307ab72d39298583377cc07658e29b16309c6a3063ebced383b8a901fba2fad5",
+      "qrTextBytes": 194,
+      "samePacket": true
+    },
+    "authorization": {
+      "bytes": 121,
+      "seconds": 17.82,
+      "rate": 44100,
+      "sha256": "b54cd766027084ad73a6459362411af8d48d0f3111d2e0b5c81c98de1ef258f8",
+      "wavSha256": "f75d4db17bf0200cccff4f2293421e4d1b10a5d5bda7c0db9524da89fffdd344",
+      "qrPngSha256": "9131cda25c4d6e6caf9af37a25b7686942355c1ed5830602e1eaefaf937f952e",
+      "qrTextBytes": 166,
+      "samePacket": true
+    },
+    "status": {
+      "bytes": 182,
+      "seconds": 17.82,
+      "rate": 44100,
+      "sha256": "7dda9ff9a4039937a19bfef89c6695b821bc1bc6d0bd4c39ce57bf1bbfb0009b",
+      "wavSha256": "0fee25ec58ad5939a87a582b40fbebb78b30de44e1025510b190fb78aa9a8223",
+      "qrPngSha256": "ab2f02e19c4cac8aaf62cb08d5eb59159d6f79dc66ce550772ce1b8655aa835b",
+      "qrTextBytes": 247,
+      "samePacket": true
+    }
+  },
+  "durationsMs": {
+    "provision": 2238,
+    "createRequest": 75,
+    "requestQrImage": 98,
+    "requestWavFile": 498,
+    "signAndRender": 161,
+    "authorizationQrImage": 88,
+    "microphoneStart": 73,
+    "payerPlayback": 18343,
+    "merchantMicrophone": 19571,
+    "merchantQuote": 274,
+    "localRpcAccept": 30,
+    "signSubmitLostReply": 333,
+    "merchantReconcile": 121,
+    "authorizationWavFile": 358,
+    "merchantReport": 95,
+    "statusWavFile": 479,
+    "statusQrImage": 98,
+    "disconnectedIncludingTests": 32645,
+    "payerReconcile": 127
+  },
+  "rpc": {
+    "broadcasts": [
+      {
+        "time": "2026-12-20T02:26:50.914Z",
+        "hash": "0xd476831a70d5b0a773246f3d8d91af7fa747f9c25297fe6dd236a727b127e324",
+        "savedBeforeSending": true,
+        "accepted": true,
+        "droppedReply": true
+      }
+    ],
+    "payerOfflineMethods": [],
+    "payerReconnectMethods": [
+      "eth_chainId",
+      "eth_getCode",
+      "eth_call",
+      "eth_call",
+      "eth_call",
+      "eth_getTransactionByHash",
+      "eth_getTransactionReceipt",
+      "eth_getBlockByNumber",
+      "eth_getBlockByNumber",
+      "eth_getBlockByNumber",
+      "eth_getBlockByNumber"
+    ]
+  },
+  "checks": [
+    "Offline reload, unlock and Activity restored the exact approved WAV and QR without another signature.",
+    "Merchant paid the measured execution fee. Payer token balance fell by exactly 1,000,000 units and native balance did not change.",
+    "One verified Transfer, one consumed authorization and one merchant nonce increment across QR, virtual microphone and WAV delivery.",
+    "Payer received and persisted a signed merchant report before reconnecting and subsequently verified network observations separately."
+  ],
+  "failures": [],
+  "checkout": "1be0c2be3b1f5bc092d2ac414c1f0bd49ae9fc54",
+  "inputChanges": [],
+  "chromium": "156.0.8078.79",
+  "before": {
+    "payer": {
+      "address": "0x209EE8A7c6A7E3C37E1693B69869391235dd306A",
+      "units": "5000000",
+      "wei": "10000000000000000",
+      "nonce": 0
+    },
+    "merchant": {
+      "address": "0x9e49b2f6D1B38694d776221d78513Af81ceCEe04",
+      "units": "5000000",
+      "wei": "10000000000000000",
+      "nonce": 0
+    }
+  },
+  "cache": {
+    "name": "cm-pocket-0afb40beea47b913",
+    "paths": [
+      "/pocket",
+      "/pocket/app.js",
+      "/pocket/body.woff2",
+      "/pocket/icon-192.png",
+      "/pocket/icon-512.png",
+      "/pocket/input-worklet.js",
+      "/pocket/lab",
+      "/pocket/lab.webmanifest",
+      "/pocket/listen-worker.js",
+      "/pocket/pay.webmanifest",
+      "/pocket/style.css",
+      "/pocket/title.woff2"
+    ]
+  },
+  "installation": {
+    "secure": true,
+    "display": "standalone",
+    "start": "/pocket/lab",
+    "icons": [
+      "192x192",
+      "512x512"
+    ],
+    "manifest": "/pocket/lab.webmanifest"
+  },
+  "invoice": {
+    "request": "0x250c22e2e691269e555432469d9fa1344c1f04f32c93487276854962c2eb3f74",
+    "invoice": "0x293749acb35d97a3c80a856f3e5b906e",
+    "to": "0x9e49b2f6D1B38694d776221d78513Af81ceCEe04",
+    "issuedAt": 1797733583,
+    "expiresAt": 1797734483,
+    "units": 1000000
+  },
+  "authorization": {
+    "id": "0xf162c59db83f001f7a33376b39c4dabdd4d648e0dc43cfce2f785a552b1f3c91",
+    "nonce": "0xd06859059002b54fd57efc297680cbf5a1b911381becd7e3d84e7ae509c7e22a",
+    "calldataDigest": "0x238cc38169ce1132266229fec28673c2548168e2693281f1b48baa246b77dac1",
+    "signer": "0x209EE8A7c6A7E3C37E1693B69869391235dd306A"
+  },
+  "storedSigningTime": 1797733586368,
+  "virtual": {
+    "inputSha256": "1733e440d1c4a23e896f9f8450ac7323b409f6ac5b977e09d0e299afbcee7efe",
+    "sourceSha256": "f75d4db17bf0200cccff4f2293421e4d1b10a5d5bda7c0db9524da89fffdd344",
+    "leadSeconds": 1,
+    "tailSeconds": 3,
+    "tracks": [
+      {
+        "state": "ended",
+        "settings": {
+          "sampleRate": 44100,
+          "channelCount": 2,
+          "echoCancellation": false,
+          "autoGainControl": false,
+          "noiseSuppression": false
+        }
+      }
+    ],
+    "player": [
+      {
+        "rate": 44100,
+        "samples": 785862
+      }
+    ],
+    "recovered": true,
+    "explicitOptIn": {
+      "fieldLog": true,
+      "wavMatched": true,
+      "discarded": true,
+      "sha256": "81779cb56e6aa350560509f815b2101cdf930beb922285732ebc5f21b07f60f9"
+    }
+  },
+  "after": {
+    "payer": {
+      "address": "0x209EE8A7c6A7E3C37E1693B69869391235dd306A",
+      "units": "4000000",
+      "wei": "10000000000000000",
+      "nonce": 0
+    },
+    "merchant": {
+      "address": "0x9e49b2f6D1B38694d776221d78513Af81ceCEe04",
+      "units": "6000000",
+      "wei": "9914472140411626",
+      "nonce": 1
+    }
+  },
+  "replay": {
+    "sameAuthorization": true,
+    "sameInvoice": true,
+    "sameSubmission": true,
+    "deliveryCount": 3,
+    "unchangedBalancesAndNonces": true
+  },
+  "report": {
+    "id": "0x97b7f497af6ebf9908fd5bfb7a1c573b30be7b4bea3703c77249908fd67beca2",
+    "request": "0x250c22e2e691269e555432469d9fa1344c1f04f32c93487276854962c2eb3f74",
+    "authorization": "0xf162c59db83f001f7a33376b39c4dabdd4d648e0dc43cfce2f785a552b1f3c91",
+    "hash": "0xd476831a70d5b0a773246f3d8d91af7fa747f9c25297fe6dd236a727b127e324",
+    "feeWei": "85527859588374",
+    "status": "finalized",
+    "observedAt": 1797733612
+  },
+  "firstStatusSource": "WAV",
+  "offlineReceipt": {
+    "format": "CM-PC-1 receipt",
+    "testOnly": true,
+    "stage": "reported",
+    "direction": "out",
+    "request": {
+      "id": "0x250c22e2e691269e555432469d9fa1344c1f04f32c93487276854962c2eb3f74",
+      "invoice": "0x293749acb35d97a3c80a856f3e5b906e",
+      "chainId": 31337,
+      "token": "0x1000000000000000000000000000000000000001",
+      "recipient": "0x9e49b2f6D1B38694d776221d78513Af81ceCEe04",
+      "amountUnits": 1000000,
+      "decimals": 6,
+      "issuedAt": 1797733583,
+      "expiresAt": 1797734483,
+      "feePayer": "merchant"
+    },
+    "authorization": {
+      "id": "0xf162c59db83f001f7a33376b39c4dabdd4d648e0dc43cfce2f785a552b1f3c91",
+      "from": "0x209EE8A7c6A7E3C37E1693B69869391235dd306A",
+      "nonce": "0xd06859059002b54fd57efc297680cbf5a1b911381becd7e3d84e7ae509c7e22a",
+      "validAfter": 1797733523,
+      "validBefore": 1797734483
+    },
+    "transactionHash": "0xd476831a70d5b0a773246f3d8d91af7fa747f9c25297fe6dd236a727b127e324",
+    "submission": null,
+    "merchantReported": [
+      {
+        "id": "0x97b7f497af6ebf9908fd5bfb7a1c573b30be7b4bea3703c77249908fd67beca2",
+        "status": "finalized",
+        "hash": "0xd476831a70d5b0a773246f3d8d91af7fa747f9c25297fe6dd236a727b127e324",
+        "executionFeeWei": "85527859588374",
+        "observedAt": 1797733612
+      }
+    ],
+    "networkObservations": [],
+    "provenance": "merchant report only",
+    "deliveryCount": 4,
+    "transportAttempts": [
+      {
+        "id": "defdcd8e-016e-4417-b29e-168951e225f5",
+        "started": 1797733584977,
+        "channel": "image",
+        "message": "request",
+        "direction": "receive",
+        "requestId": "0x250c22e2e691269e555432469d9fa1344c1f04f32c93487276854962c2eb3f74",
+        "outcome": "accepted",
+        "progress": 100,
+        "digest": "0x386d9469ae2c81870bb8d1c33ef12519f47f0b94c0f0721849b8499cc7c9e29c",
+        "durationMs": 74
+      },
+      {
+        "id": "50f9aac9-797b-41a9-be9c-32ecdf7e96a0",
+        "started": 1797733585861,
+        "channel": "wav",
+        "message": "request",
+        "direction": "receive",
+        "requestId": "0x250c22e2e691269e555432469d9fa1344c1f04f32c93487276854962c2eb3f74",
+        "outcome": "accepted",
+        "progress": 100,
+        "digest": "0x386d9469ae2c81870bb8d1c33ef12519f47f0b94c0f0721849b8499cc7c9e29c",
+        "durationMs": 122
+      },
+      {
+        "id": "b3da5ffb-41f5-4cd9-b9e7-ea0fea11f3b3",
+        "started": 1797733586973,
+        "channel": "download",
+        "message": "authorization",
+        "direction": "send",
+        "requestId": "0x250c22e2e691269e555432469d9fa1344c1f04f32c93487276854962c2eb3f74",
+        "outcome": "saved",
+        "progress": 100,
+        "digest": "0xc2e69609d83ecfd875563f383d95961613ab7b62071c1e6578470f0226d6dc47",
+        "durationMs": 121
+      },
+      {
+        "id": "eae3a1fc-5495-451a-bf04-0a02b7c2a05c",
+        "started": 1797733587189,
+        "channel": "sound",
+        "message": "authorization",
+        "direction": "send",
+        "requestId": "0x250c22e2e691269e555432469d9fa1344c1f04f32c93487276854962c2eb3f74",
+        "outcome": "stopped",
+        "progress": 4,
+        "settings": {},
+        "rate": 44100,
+        "windowSeconds": 17.82,
+        "durationMs": 957
+      },
+      {
+        "id": "5f6e04f4-89e4-458b-ad1f-42fca6cf7082",
+        "started": 1797733588810,
+        "channel": "download",
+        "message": "authorization",
+        "direction": "send",
+        "requestId": "0x250c22e2e691269e555432469d9fa1344c1f04f32c93487276854962c2eb3f74",
+        "outcome": "saved",
+        "progress": 100,
+        "digest": "0xc2e69609d83ecfd875563f383d95961613ab7b62071c1e6578470f0226d6dc47",
+        "durationMs": 121
+      },
+      {
+        "id": "835a9092-4e04-43f8-806a-2f9242501445",
+        "started": 1797733590692,
+        "channel": "sound",
+        "message": "authorization",
+        "direction": "send",
+        "requestId": "0x250c22e2e691269e555432469d9fa1344c1f04f32c93487276854962c2eb3f74",
+        "outcome": "played",
+        "progress": 100,
+        "settings": {},
+        "rate": 44100,
+        "windowSeconds": 17.82,
+        "digest": "0xc2e69609d83ecfd875563f383d95961613ab7b62071c1e6578470f0226d6dc47",
+        "durationMs": 17973
+      },
+      {
+        "id": "6a48872d-f6aa-4336-ac7e-60139d0e30f6",
+        "started": 1797733614383,
+        "channel": "wav",
+        "message": "status",
+        "direction": "receive",
+        "requestId": "0x250c22e2e691269e555432469d9fa1344c1f04f32c93487276854962c2eb3f74",
+        "outcome": "accepted",
+        "progress": 100,
+        "digest": "0xf5a79c2a48fc1d9566cb19647a51391918816121f3862d2ca3a973204bd43ac6",
+        "durationMs": 113
+      },
+      {
+        "id": "65032196-4c30-4519-942c-0acc01fb9d60",
+        "started": 1797733614953,
+        "channel": "image",
+        "message": "status",
+        "direction": "receive",
+        "requestId": "0x250c22e2e691269e555432469d9fa1344c1f04f32c93487276854962c2eb3f74",
+        "outcome": "accepted",
+        "progress": 100,
+        "digest": "0xf5a79c2a48fc1d9566cb19647a51391918816121f3862d2ca3a973204bd43ac6",
+        "durationMs": 79
+      }
+    ]
+  },
+  "verifiedReceipt": {
+    "format": "CM-PC-1 receipt",
+    "testOnly": true,
+    "stage": "finalized",
+    "direction": "out",
+    "request": {
+      "id": "0x250c22e2e691269e555432469d9fa1344c1f04f32c93487276854962c2eb3f74",
+      "invoice": "0x293749acb35d97a3c80a856f3e5b906e",
+      "chainId": 31337,
+      "token": "0x1000000000000000000000000000000000000001",
+      "recipient": "0x9e49b2f6D1B38694d776221d78513Af81ceCEe04",
+      "amountUnits": 1000000,
+      "decimals": 6,
+      "issuedAt": 1797733583,
+      "expiresAt": 1797734483,
+      "feePayer": "merchant"
+    },
+    "authorization": {
+      "id": "0xf162c59db83f001f7a33376b39c4dabdd4d648e0dc43cfce2f785a552b1f3c91",
+      "from": "0x209EE8A7c6A7E3C37E1693B69869391235dd306A",
+      "nonce": "0xd06859059002b54fd57efc297680cbf5a1b911381becd7e3d84e7ae509c7e22a",
+      "validAfter": 1797733523,
+      "validBefore": 1797734483
+    },
+    "transactionHash": "0xd476831a70d5b0a773246f3d8d91af7fa747f9c25297fe6dd236a727b127e324",
+    "submission": null,
+    "merchantReported": [
+      {
+        "id": "0x97b7f497af6ebf9908fd5bfb7a1c573b30be7b4bea3703c77249908fd67beca2",
+        "status": "finalized",
+        "hash": "0xd476831a70d5b0a773246f3d8d91af7fa747f9c25297fe6dd236a727b127e324",
+        "executionFeeWei": "85527859588374",
+        "observedAt": 1797733612
+      }
+    ],
+    "networkObservations": [
+      {
+        "status": "finalized",
+        "hash": "0xd476831a70d5b0a773246f3d8d91af7fa747f9c25297fe6dd236a727b127e324",
+        "executionFeeWei": "85527859588374",
+        "observedAt": 1797733615,
+        "source": "/pocket/rpc",
+        "blockNumber": 10,
+        "blockHash": "0x0b2218fee2c10d071326bff8c0aa8e22d5a50f8df147c55aa40c180e3c4a8c66",
+        "l1FeeWei": null,
+        "confirmations": 3,
+        "blockTimestamp": 1797733610
+      }
+    ],
+    "provenance": "local network check",
+    "deliveryCount": 4,
+    "transportAttempts": [
+      {
+        "id": "defdcd8e-016e-4417-b29e-168951e225f5",
+        "started": 1797733584977,
+        "channel": "image",
+        "message": "request",
+        "direction": "receive",
+        "requestId": "0x250c22e2e691269e555432469d9fa1344c1f04f32c93487276854962c2eb3f74",
+        "outcome": "accepted",
+        "progress": 100,
+        "digest": "0x386d9469ae2c81870bb8d1c33ef12519f47f0b94c0f0721849b8499cc7c9e29c",
+        "durationMs": 74
+      },
+      {
+        "id": "50f9aac9-797b-41a9-be9c-32ecdf7e96a0",
+        "started": 1797733585861,
+        "channel": "wav",
+        "message": "request",
+        "direction": "receive",
+        "requestId": "0x250c22e2e691269e555432469d9fa1344c1f04f32c93487276854962c2eb3f74",
+        "outcome": "accepted",
+        "progress": 100,
+        "digest": "0x386d9469ae2c81870bb8d1c33ef12519f47f0b94c0f0721849b8499cc7c9e29c",
+        "durationMs": 122
+      },
+      {
+        "id": "b3da5ffb-41f5-4cd9-b9e7-ea0fea11f3b3",
+        "started": 1797733586973,
+        "channel": "download",
+        "message": "authorization",
+        "direction": "send",
+        "requestId": "0x250c22e2e691269e555432469d9fa1344c1f04f32c93487276854962c2eb3f74",
+        "outcome": "saved",
+        "progress": 100,
+        "digest": "0xc2e69609d83ecfd875563f383d95961613ab7b62071c1e6578470f0226d6dc47",
+        "durationMs": 121
+      },
+      {
+        "id": "eae3a1fc-5495-451a-bf04-0a02b7c2a05c",
+        "started": 1797733587189,
+        "channel": "sound",
+        "message": "authorization",
+        "direction": "send",
+        "requestId": "0x250c22e2e691269e555432469d9fa1344c1f04f32c93487276854962c2eb3f74",
+        "outcome": "stopped",
+        "progress": 4,
+        "settings": {},
+        "rate": 44100,
+        "windowSeconds": 17.82,
+        "durationMs": 957
+      },
+      {
+        "id": "5f6e04f4-89e4-458b-ad1f-42fca6cf7082",
+        "started": 1797733588810,
+        "channel": "download",
+        "message": "authorization",
+        "direction": "send",
+        "requestId": "0x250c22e2e691269e555432469d9fa1344c1f04f32c93487276854962c2eb3f74",
+        "outcome": "saved",
+        "progress": 100,
+        "digest": "0xc2e69609d83ecfd875563f383d95961613ab7b62071c1e6578470f0226d6dc47",
+        "durationMs": 121
+      },
+      {
+        "id": "835a9092-4e04-43f8-806a-2f9242501445",
+        "started": 1797733590692,
+        "channel": "sound",
+        "message": "authorization",
+        "direction": "send",
+        "requestId": "0x250c22e2e691269e555432469d9fa1344c1f04f32c93487276854962c2eb3f74",
+        "outcome": "played",
+        "progress": 100,
+        "settings": {},
+        "rate": 44100,
+        "windowSeconds": 17.82,
+        "digest": "0xc2e69609d83ecfd875563f383d95961613ab7b62071c1e6578470f0226d6dc47",
+        "durationMs": 17973
+      },
+      {
+        "id": "6a48872d-f6aa-4336-ac7e-60139d0e30f6",
+        "started": 1797733614383,
+        "channel": "wav",
+        "message": "status",
+        "direction": "receive",
+        "requestId": "0x250c22e2e691269e555432469d9fa1344c1f04f32c93487276854962c2eb3f74",
+        "outcome": "accepted",
+        "progress": 100,
+        "digest": "0xf5a79c2a48fc1d9566cb19647a51391918816121f3862d2ca3a973204bd43ac6",
+        "durationMs": 113
+      },
+      {
+        "id": "65032196-4c30-4519-942c-0acc01fb9d60",
+        "started": 1797733614953,
+        "channel": "image",
+        "message": "status",
+        "direction": "receive",
+        "requestId": "0x250c22e2e691269e555432469d9fa1344c1f04f32c93487276854962c2eb3f74",
+        "outcome": "accepted",
+        "progress": 100,
+        "digest": "0xf5a79c2a48fc1d9566cb19647a51391918816121f3862d2ca3a973204bd43ac6",
+        "durationMs": 79
+      }
+    ]
+  },
+  "observer": {
+    "chainId": 31337,
+    "token": "0x1000000000000000000000000000000000000001",
+    "hash": "0xd476831a70d5b0a773246f3d8d91af7fa747f9c25297fe6dd236a727b127e324",
+    "target": "0x1000000000000000000000000000000000000001",
+    "submitter": "0x9e49b2f6D1B38694d776221d78513Af81ceCEe04",
+    "payer": "0x209EE8A7c6A7E3C37E1693B69869391235dd306A",
+    "merchant": "0x9e49b2f6D1B38694d776221d78513Af81ceCEe04",
+    "amount": "1000000",
+    "receiptStatus": 1,
+    "block": 10,
+    "blockHash": "0x0b2218fee2c10d071326bff8c0aa8e22d5a50f8df147c55aa40c180e3c4a8c66",
+    "finalizedBlock": 10,
+    "finalizedHash": "0x0b2218fee2c10d071326bff8c0aa8e22d5a50f8df147c55aa40c180e3c4a8c66",
+    "gasUnits": 65723,
+    "feeWei": "85527859588374",
+    "authorizationUsed": true,
+    "transferEvents": 1,
+    "calldataMatches": true,
+    "canonical": true,
+    "domain": "0x8a40728c092f8318f765a406721ad374db3bed3c21f7498036cec3e78cc55105",
+    "observedAt": "2026-12-20T02:26:56.333Z"
+  },
+  "fieldAttemptCount": 8,
+  "sameOriginRace": {
+    "trials": 1,
+    "tabs": 2,
+    "freshInvoices": 2,
+    "approved": 1,
+    "blocked": 1,
+    "additionalBroadcasts": 0,
+    "balancesAndNoncesUnchanged": true
+  },
+  "noExternalHttp": true,
+  "uiIssues": [],
+  "passed": true,
+  "finished": "2026-12-20T02:27:08.202Z"
+}

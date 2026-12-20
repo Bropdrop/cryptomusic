@@ -1,0 +1,119 @@
+{
+  "scope": "Fresh isolated EVM, simulated token and accelerated finality. No live public chain, audio or phones.",
+  "command": "node pocket/test/rail.test.mjs --record",
+  "node": "v24.22.3",
+  "ethers": "6.17.0",
+  "solc": "0.8.30+commit.73712a01.Emscripten.clang",
+  "anvil": "anvil Version: 1.7.1",
+  "sourceSha256RelativeToTest": {
+    "../package-lock.json": "4a235fe5f2cff9df85a22c04306288e9370250f31c691aaedd602f67e18b4145",
+    "../src/wire.js": "2c78472f153b79a2b8c2383122a66a2d5c3a45dba1c6b6bf64d63e55567dba88",
+    "../src/rail.js": "ab58c60d97b565ffeeb38cfd0e866f64bfd8875cac517f26d747d3a570c296ab",
+    "../lab/start.mjs": "b91dd4e8fca65c422f286ae5e010f9ad472b526089b84eef0b3341ce9bb87955",
+    "../lab/Receive.sol": "23e505ca9d3c378a0e4e529edd50fa1ecb4c891c591cd844d1b04679f1d349e4",
+    "../../pay/lab/LabUSD.sol": "e8b89f116e3de6756f031710e92166af75387b9e3c7a7f85cf7f1a74fa5f3140",
+    "rail.test.mjs": "976263f9814d96207568829d9488439fbf11b02a0d19b75e730b79e6d4080f56"
+  },
+  "completedAt": "2026-12-20T02:17:51.365Z",
+  "chainId": 31337,
+  "token": "0x1000000000000000000000000000000000000001",
+  "from": "0x27C62Eb14A4643dA8af2f766D7991263aeF23441",
+  "to": "0xB337c8b666c488820c663904b948467c78db82C1",
+  "passed": [
+    "local faucet and network scope stay bounded",
+    "exact fee review, exact account and one preparation before any broadcast",
+    "drop after real commit, query saved hash, retry original without a second send",
+    "a different invoice for the same parties, token and value fails to match",
+    "controlled RPC inconsistencies and earlier observation stages cannot imply finality",
+    "the EVM enforces nonce use even in a separately signed second merchant wrapper",
+    "expiry release requires unused authorization and a canonical finalized timestamp"
+  ],
+  "requestId": "0xe484c5dbbda2025eb60e20966ce6b253ffa6e6e2869dc602f69b58bcb1a203e5",
+  "authorizationId": "0x11cd31dc7a3380cb455ca427ce32a0c033d464fd5ae62b2b6d3177fadca833f9",
+  "before": {
+    "payer": {
+      "address": "0x27C62Eb14A4643dA8af2f766D7991263aeF23441",
+      "units": "5000000",
+      "wei": "10000000000000000",
+      "observedAt": 1797733070
+    },
+    "merchant": {
+      "address": "0xB337c8b666c488820c663904b948467c78db82C1",
+      "units": "5000000",
+      "wei": "10000000000000000",
+      "observedAt": 1797733070
+    }
+  },
+  "maximumExecutionFeeWei": "166650218897524",
+  "after": {
+    "payer": {
+      "address": "0x27C62Eb14A4643dA8af2f766D7991263aeF23441",
+      "units": "4000000",
+      "wei": "10000000000000000",
+      "observedAt": 1797733070
+    },
+    "merchant": {
+      "address": "0xB337c8b666c488820c663904b948467c78db82C1",
+      "units": "6000000",
+      "wei": "9904696663331665",
+      "observedAt": 1797733070
+    }
+  },
+  "submissionsBeforeReplayTest": 1,
+  "recovered": {
+    "status": "finalized",
+    "hash": "0xde64361208102042cbb0a9b1446e100c404ed0a905aeac794d1f21f7f8196c45",
+    "feeWei": "95303336668335",
+    "observedAt": 1797733070,
+    "source": "direct loopback Anvil",
+    "blockHash": "0x6e278a67eb22b70afc0d360990a1712395be71161d95afb46abcc50a6f05db37",
+    "blockNumber": 7,
+    "blockTimestamp": 1797733070,
+    "confirmations": 3,
+    "finalizedHeight": 7,
+    "feeScope": "execution",
+    "l1FeeWei": null
+  },
+  "negativeObservationControls": 11,
+  "deliberateSecondMerchantWrapper": {
+    "status": "failed",
+    "hash": "0x350bac20df883ace699789223a401f25fc49bf052ac9fd33c8911c0b013bf29e",
+    "feeWei": "35380709668976",
+    "observedAt": 1797733071,
+    "source": "direct loopback Anvil",
+    "blockHash": "0x0637b399bc053ef4af7104337d5ccc538e228ac9e304be283684e50313bba196",
+    "blockNumber": 10,
+    "blockTimestamp": 1797733071,
+    "confirmations": 3,
+    "finalizedHeight": 10,
+    "feeScope": "execution",
+    "l1FeeWei": null,
+    "reverted": true,
+    "reason": "Finalized revert. Gas spent, no payment.",
+    "after": {
+      "payer": {
+        "address": "0x27C62Eb14A4643dA8af2f766D7991263aeF23441",
+        "units": "4000000",
+        "wei": "10000000000000000",
+        "observedAt": 1797733071
+      },
+      "merchant": {
+        "address": "0xB337c8b666c488820c663904b948467c78db82C1",
+        "units": "6000000",
+        "wei": "9869315953662689",
+        "observedAt": 1797733071
+      }
+    }
+  },
+  "expiry": {
+    "status": "expired",
+    "hash": null,
+    "feeWei": null,
+    "observedAt": 1797733071,
+    "source": "direct loopback Anvil",
+    "blockNumber": 10,
+    "blockHash": "0x0637b399bc053ef4af7104337d5ccc538e228ac9e304be283684e50313bba196",
+    "blockTimestamp": 1797733071,
+    "unused": true
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "scope": "Isolated transport harness. File-backed virtual devices in Chromium. No physical capture or EVM submission.",
+  "command": "node pocket/test/audio-browser.mjs",
+  "at": "2026-12-20T02:18:25.717Z",
+  "node": "v24.22.3",
+  "sources": {
+    "src/transport.js": "b997776dab50c1eb3729c561fc1f21165aa2c5c548146919c0466ab5aaff91f9",
+    "src/listen-worker.js": "2ed1d453f01340ad139afe8cfc74a16b0f3a83aebd77e3e4cea608e228587fa4",
+    "src/input-worklet.js": "4693d92d75f9c4dd95077d1ef83a671085f8507e84971d04aa58c73f376a5aa5",
+    "src/wire.js": "2c78472f153b79a2b8c2383122a66a2d5c3a45dba1c6b6bf64d63e55567dba88",
+    "../pay/src/sound.js": "c787cd7627253e1b6b3b635873f8574d3a69aacc749d26cae5691308e5067c2d",
+    "../pay/src/listen-worker.js": "b873552c5f9ed5f6c6ab5ad767440f498b522bc3f6c0800cd1a4850920fe7166",
+    "../pay/src/input-worklet.js": "20d8f8498fa9de57e039cbf6e8f78658ee81f05d9a8b76c0b4c2092d2b5393b5",
+    "test/audio-fixture.mjs": "40f3869c417ad7c468d8b091b1d7d53a6fb7898b2524ed5bbb87753819b085ae",
+    "test/audio-browser.mjs": "55fe754df210604ad0d227b89e57767733eef605fb6ef1cc3fe3436477435c53",
+    "package-lock.json": "4a235fe5f2cff9df85a22c04306288e9370250f31c691aaedd602f67e18b4145"
+  },
+  "tests": [
+    {
+      "name": "Opt-in virtual microphone, exact bytes, bounded PCM, track release",
+      "metadata": {
+        "rate": 44100,
+        "seconds": 25,
+        "settings": {
+          "sampleRate": 44100,
+          "channelCount": 2,
+          "echoCancellation": false,
+          "autoGainControl": false,
+          "noiseSuppression": false
+        }
+      },
+      "frames": 417,
+      "elapsed": 19.365442176870747,
+      "ended": true,
+      "diagnostic": {
+        "samples": 854016,
+        "rate": 44100
+      },
+      "passed": true,
+      "wallMs": 19697
+    },
+    {
+      "name": "Virtual camera resolves a complete signed request and closes",
+      "ended": true,
+      "detached": true,
+      "passed": true,
+      "wallMs": 214
+    },
+    {
+      "name": "QR SVG rendered as PNG and JPEG reads the identical merchant report",
+      "passed": true,
+      "wallMs": 189
+    },
+    {
+      "name": "Cancel with permission in flight releases late camera stream",
+      "passed": true,
+      "wallMs": 118
+    },
+    {
+      "name": "WAV worker reads a complete file, refuses truncated audio",
+      "passed": true,
+      "wallMs": 386
+    },
+    {
+      "name": "Microphone denied",
+      "passed": true,
+      "wallMs": 28
+    },
+    {
+      "name": "Page exit while listening, then playback stopped explicitly",
+      "passed": true,
+      "wallMs": 386
+    },
+    {
+      "name": "All media tracks ended",
+      "tracks": [
+        [
+          "audio",
+          "ended"
+        ],
+        [
+          "video",
+          "ended"
+        ],
+        [
+          "video",
+          "ended"
+        ],
+        [
+          "audio",
+          "ended"
+        ]
+      ],
+      "passed": true,
+      "wallMs": 6
+    },
+    {
+      "name": "Silent virtual microphone stops and reports no recovered packet",
+      "code": "no_request",
+      "elapsed": 24.98467120181406,
+      "reportedMs": 25045.899999999907,
+      "ended": true,
+      "passed": true,
+      "wallMs": 25436
+    }
+  ],
+  "virtual": {
+    "cameraY4mSha256": "564969dde75075abf31653aa7dbfb5d1fa4d32f9d6a11edae5e6141ffc948142",
+    "micWavSha256": "ba5280e0c90ca8dfe4ccf173961e911b01179026a940d4081b8b0d95b8d66a36",
+    "leadingSec": 1,
+    "trailingSec": 2,
+    "requestId": "0xadf0eaaa15109aa836e069454967ad580c938256cb9648272970d47454c0dab6",
+    "authorizationId": "0x95572d4ed2aff2b4cbcd0cbb674daa96119607c4ce5255ad14b1288acaef9763",
+    "merchantStatus": "captured",
+    "silentWavSha256": "0cb7dfd2b06a4a6b2efdb43360eb84c536af9853f65ac5a86204f9559a59e142"
+  },
+  "chromium": "156.0.8078.79"
+}

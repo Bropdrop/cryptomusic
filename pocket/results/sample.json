@@ -1,0 +1,113 @@
+{
+  "command": "node pocket/example/checkout.mjs",
+  "node": "v24.22.3",
+  "completedUTC": "2026-12-20T02:29:06.059Z",
+  "inputsSHA256": {
+    "example/checkout.mjs": "3414b9b1f4555b3ec080e05a482d4875e1ea46812281807e787034015dfaacee",
+    "src/checkout.js": "f6c73357f3708e916d0b29f5052715cefb0dbb70e1e1441748aae9108c8fcff1",
+    "src/rail.js": "ab58c60d97b565ffeeb38cfd0e866f64bfd8875cac517f26d747d3a570c296ab",
+    "src/wallet.js": "290219a45237881b81fd21ba99429385128ed03b64fb411a35b3af6a4ae52cf8",
+    "src/wire.js": "2c78472f153b79a2b8c2383122a66a2d5c3a45dba1c6b6bf64d63e55567dba88",
+    "src/transport.js": "b997776dab50c1eb3729c561fc1f21165aa2c5c548146919c0466ab5aaff91f9",
+    "lab/start.mjs": "b91dd4e8fca65c422f286ae5e010f9ad472b526089b84eef0b3341ce9bb87955",
+    "lab/Receive.sol": "23e505ca9d3c378a0e4e529edd50fa1ecb4c891c591cd844d1b04679f1d349e4",
+    "../pay/src/sound.js": "c787cd7627253e1b6b3b635873f8574d3a69aacc749d26cae5691308e5067c2d",
+    "../pay/lab/LabUSD.sol": "e8b89f116e3de6756f031710e92166af75387b9e3c7a7f85cf7f1a74fa5f3140",
+    "package-lock.json": "4a235fe5f2cff9df85a22c04306288e9370250f31c691aaedd602f67e18b4145"
+  },
+  "scope": "Node process with local EVM, in-memory journals, digital WAV and QR text. Payer RPC disabled from before invoice creation through saved report. No physical devices, human review or public transfer.",
+  "chainId": 31337,
+  "token": "0x1000000000000000000000000000000000000001",
+  "requestId": "0xd50cf17a5369f90f90e5a314e831c411c54816706758d2afa634c85d60f4b0cd",
+  "authorizationId": "0xa78109ef90d3f6e8a078d0ccb915f3b92d0c100bc76e3ba980998136e182c16e",
+  "hash": "0xe8c4d11c5a82f8a73df1a66a853b5f52318036d47ef23ccdb8ef35af9dbd795f",
+  "before": {
+    "payer": {
+      "address": "0xf0F002899c31c58A4e3AF3C80Ef7c36AFca199Db",
+      "units": "5000000",
+      "wei": "10000000000000000",
+      "observedAt": 1797733744
+    },
+    "merchant": {
+      "address": "0xef659c2Ade97d6C571d2Af0C5858e8DeB0c1d0AD",
+      "units": "5000000",
+      "wei": "10000000000000000",
+      "observedAt": 1797733744
+    }
+  },
+  "after": {
+    "payer": {
+      "address": "0xf0F002899c31c58A4e3AF3C80Ef7c36AFca199Db",
+      "units": "4000000",
+      "wei": "10000000000000000",
+      "observedAt": 1797733746
+    },
+    "merchant": {
+      "address": "0xef659c2Ade97d6C571d2Af0C5858e8DeB0c1d0AD",
+      "units": "6000000",
+      "wei": "9904696663331665",
+      "observedAt": 1797733746
+    }
+  },
+  "deliveries": [
+    {
+      "kind": "request",
+      "route": "qr",
+      "bytes": 142,
+      "exact": true,
+      "stage": "review"
+    },
+    {
+      "kind": "authorization",
+      "route": "wav",
+      "bytes": 121,
+      "exact": true,
+      "stage": "captured"
+    },
+    {
+      "kind": "authorization",
+      "route": "qr",
+      "bytes": 121,
+      "exact": true,
+      "stage": "captured"
+    },
+    {
+      "kind": "status",
+      "route": "wav",
+      "bytes": 182,
+      "exact": true,
+      "stage": "reported"
+    },
+    {
+      "kind": "authorization",
+      "route": "wav",
+      "bytes": 121,
+      "exact": true,
+      "stage": "finalized"
+    }
+  ],
+  "merchantBeforeRecovery": "unresolved",
+  "payerOffline": {
+    "stage": "reported",
+    "source": "merchant report only",
+    "report": {
+      "id": "0xc3f0ef3566803ddd1a025516130477decb5c2e38a5c71207bacb13be6193be12",
+      "status": "finalized",
+      "hash": "0xe8c4d11c5a82f8a73df1a66a853b5f52318036d47ef23ccdb8ef35af9dbd795f",
+      "executionFeeWei": "95303336668335",
+      "observedAt": 1797733745
+    }
+  },
+  "payerReconnected": {
+    "stage": "finalized",
+    "blockHash": "0x81470053ab0e1989fadf10669182a5728c5c49363c4e213b9ef2209358734dec",
+    "executionFeeWei": "95303336668335",
+    "originalMerchantReportRetained": true
+  },
+  "counts": {
+    "payerWhileDisconnected": 0,
+    "merchantSubmissions": 1,
+    "deliberatelyLostReplies": 1
+  },
+  "passed": true
+}

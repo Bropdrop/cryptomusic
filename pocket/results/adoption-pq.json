@@ -1,0 +1,32 @@
+{
+  "scope": "Disposable local signer, software PCM and in-memory authenticated setup assumption only. No physical, network or production security claim.",
+  "command": "node adoption/pq/check.mjs",
+  "node": "v24.22.3",
+  "openssl": "3.5.9",
+  "package_sha256": "347d7435da3c79eff8745280a9abbad0e047a6f773720ed19d4e5a36d2a507c2",
+  "signed_bytes": 181,
+  "public_key_der_bytes": 1206,
+  "setup_bytes": 1088,
+  "audio_payload_bytes": 210,
+  "audio_ms": 17820,
+  "exact_recovery": true,
+  "independent_seals_differ": true,
+  "identical_capture_reopens_status": true,
+  "rejection_cases": [
+    "different trusted fingerprint",
+    "wrong recipient before encryption",
+    "valid signed input above protected capacity",
+    "clear receiver rejects protected envelope",
+    "protected receiver rejects clear sample",
+    "different encapsulation",
+    "truncated setup",
+    "different private key",
+    "changed version",
+    "changed IV",
+    "changed ciphertext",
+    "changed tag",
+    "different envelope on used receiver",
+    "closed session"
+  ],
+  "submitted": 0
+}
