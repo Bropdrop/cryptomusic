@@ -1,0 +1,54 @@
+{
+  "versions": {
+    "node": "v24.22.3",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "evidence": {
+    "scope": "Fresh local Anvil. Two separate Chromium profiles. Payer offline emulation. Real wallet signatures. File-backed virtual input. No physical devices, public transaction or participants.",
+    "sourceCommit": "1be0c2be3b1f5bc092d2ac414c1f0bd49ae9fc54",
+    "chromium": "156.0.8078.79",
+    "journeySHA256": "c746f0538516579e0d1f41d5f143bd6227b4dc9c1fd5894686f449fe9bd19488",
+    "movieSHA256": "41b3c0a6519b959f5d1bd4c275bbc660c682623392256c429d031ad1027dfd9f",
+    "durationSeconds": 87,
+    "frames": 1740,
+    "format": "1920×1080 H.264, 20 fps, mono 44100 Hz AAC",
+    "fullStreamDecode": true,
+    "audio": {
+      "startSeconds": 25,
+      "endSeconds": 42.82,
+      "samples": 785862,
+      "authorizationBytes": 121,
+      "packetSHA256": "1b3d93a82695d00f99c41532b0ffb69053fed0350d0098f640b219b6767a6cb3",
+      "matchesFilmQR": true
+    },
+    "qrFromMovie": {
+      "request": {
+        "second": 11,
+        "bytes": 142,
+        "packetSHA256": "2219189ec7a1c0b2e122f32ffe34614417e9cb3d83eb0be6a48e676621472d4a",
+        "sourceWavSHA256": "7805fd23f02d1a12ed7f70b3c173442bc177966544e85994b6599feb6df83a90"
+      },
+      "authorization": {
+        "second": 45,
+        "bytes": 121,
+        "packetSHA256": "1b3d93a82695d00f99c41532b0ffb69053fed0350d0098f640b219b6767a6cb3",
+        "sourceWavSHA256": "37f1a40c2fb3ede2c7f2b4ed069cc2a686ba41fa9444a6d9e7a68574dbde61e9"
+      },
+      "status": {
+        "second": 68,
+        "bytes": 182,
+        "packetSHA256": "4d07f3f9f96e15880b69b2573a797dfbe54fd55cac4dc9d47b6131b1f7af00aa",
+        "sourceWavSHA256": "6746f5e841314b8268abf5008dbe6fe29d7d39ab6a4b343456b91e095947714d"
+      }
+    },
+    "verifiedSignatures": [
+      "merchant request",
+      "payer authorization",
+      "merchant report"
+    ],
+    "requestId": "0x79adb600311388c5e35bdca31c52b349f08777b73bedbda50c057f4e1e3f1289",
+    "authorizationId": "0x271ffbfe58e075f2dfa164d1c37b9d86eb3317e77339717956cc7494a5259a53",
+    "localTransaction": "0x5a9921c7b31128f2834fb65ff80eec33c5a7d7804b31a6ead5be4ef9562f5cfe",
+    "comparison": "Signed report and trace agree. Network reads were made by the original local journey only."
+  }
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<title>Pocket Change • Witnessed checkout checklist</title>
+<style>
+@font-face{font-family:Body;src:url(data:font/woff2;base64,@BODY@);font-weight:100 1000}
+@font-face{font-family:Display;src:url(data:font/woff2;base64,@DISPLAY@);font-weight:200 800}
+@page{size:A4;margin:0}
+:root{--ink:#102922;--muted:#35574b;--mint:#b8f0cc;--green:#005647;--paper:#faf8ef;--gold:#ffce51;--orange:#ff764b;--line:#abc0b6}
+*{box-sizing:border-box}
+body,p,h1,h2,h3,ol,li{margin:0}
+body{font:525 15px/1.32 Body,sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+article{width:210mm;height:296.9mm;position:relative;color:var(--ink);background:#fff;padding:35px 45px}
+header,footer,.brand,.label,.legend,.info{display:flex;align-items:center;justify-content:space-between}
+.brand,h1,h2{font-family:Display,sans-serif;font-weight:800;line-height:1.04;letter-spacing:-.04em}
+header{padding-bottom:12px;border-bottom:1.5px solid var(--ink)}
+.brand{font-size:27px;gap:10px}
+.brand img{width:34px;border-radius:9px}
+.label,.minor,footer,.info{font-size:10.5px;letter-spacing:1.35px;font-weight:850;text-transform:uppercase}
+.label{gap:9px}
+.label i{display:block;width:8px;height:8px;background:var(--orange);border-radius:50%}
+h1{font-size:48px;letter-spacing:-.055em;margin:15px 0 7px}
+.lead{font-size:16px}
+.legend{background:var(--green);color:var(--paper);border-radius:12px;padding:12px 17px;margin:15px 0 7px}
+.legend span{font-weight:750}
+.legend span:nth-child(2){color:var(--gold)}
+.info{color:var(--muted);gap:9px;margin-top:16px}
+.info span{border-bottom:1px solid var(--line);flex:1;height:14px}
+h2{font-size:22px;letter-spacing:-.03em;margin:17px 0 9px}
+h2 b{margin-right:12px;color:var(--green)}
+ol,li{list-style:none;padding:0}
+li{display:flex;gap:11px;align-items:flex-start;border-top:1px solid #d4ded7;padding:7px 0;break-inside:avoid}
+li:before{content:'';display:block;flex-shrink:0;width:13px;height:13px;border:1.8px solid var(--green);border-radius:2px;margin:3px 0 0 2px}
+strong{font-weight:825}
+aside{background:var(--gold);padding:12px 17px;border-radius:12px;font-size:14.5px;line-height:1.3;margin:12px 0}
+footer{position:absolute;bottom:29px;left:45px;right:45px;letter-spacing:1.05px;font-size:10.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<article>
+<header><div class="brand"><img src="data:image/png;base64,@LOGO@" alt="">Pocket Change</div><div class="label">Witness checklist <i></i> Test only</div></header>
+<main>
+<h1>One payment, heard twice.</h1>
+<p class="lead">Motorola pays. Samsung collects. Use one test token and a fictional order. Record every attempt, even when the handoff fails. Repeat with roles reversed in the local lab.</p>
+<div class="info">Run ID<span></span>Build<span></span>Date<span></span>Observer<span></span></div>
+<h2><b>01</b>Set up both phones online</h2>
+<ol>
+<li><p>Install on trusted HTTPS. Open <strong>/pocket/lab</strong> for isolated practice or <strong>/pocket</strong> for Base Sepolia. Check an offline restart once. Restore connections and verify both accounts.</p></li>
+<li><p>Use disposable wallets. Payer needs 1 test token. Merchant needs gas. Record both full addresses independently. Never collect keys or passphrases.</p></li>
+<li><p>At 50 cm in quiet, record phone models, Android and Chrome versions, orientation and volume steps. Use built-in audio. Obtain separate consent before saving microphone audio.</p></li>
+</ol>
+<div class="legend"><span>Payer offline through receipt</span><span>Merchant online</span><span>@SINGLE@ s per phrase</span></div>
+<h2><b>02</b>Disconnect Motorola before creating the request</h2>
+<ol>
+<li><p>Enable airplane mode and turn off Wi-Fi and tethering. Witness a failed fresh network check. Record the time. Keep Samsung connected.</p></li>
+<li><p>Samsung opens <strong>Get paid</strong> and creates a fresh request. Motorola chooses <strong>Pay</strong> and listens. On every leg, wait for the receiver to start listening, then play the entire phrase.</p></li>
+<li><p>Compare the full recipient address, token, network, amount and fee terms. Motorola approves once, privately saves the WAV and plays it to Samsung’s <strong>Receive payment</strong> screen.</p></li>
+<li><p>Samsung checks the invoice, taps <strong>Check fee</strong>, reviews the estimate and chooses <strong>Sign &amp; submit</strong>. Save the transaction hash. Check the exact token movement.</p></li>
+<li><p>Samsung selects <strong>Return status</strong>. Motorola receives it, saves the merchant report as receipt JSON and reopens <strong>Activity</strong> while still offline. Record the time and network controls.</p></li>
+</ol>
+<h2><b>03</b>Reconnect, verify and replay</h2>
+<ol>
+<li><p>Reconnect Motorola. Choose <strong>Check network</strong> and save a second receipt. On Base, run the independent verifier with the exported receipt. Check finality and one matching transfer.</p></li>
+<li><p>Replay the same WAV from Motorola to Samsung. Verify the same authorization, one transfer and unchanged balances at a later finalized block. Save both logs.</p></li>
+</ol>
+<aside><strong>If interrupted</strong> &nbsp; Repeat the same signed message or scan its QR. Never approve another payment to fix a timeout. Stop on any mismatch. A recording alone cannot establish settlement.</aside>
+</main>
+<footer><span>Cryptomusic &nbsp; / &nbsp; Pocket 001</span><span>Full setup and blank log &nbsp; · &nbsp; pocket/docs/field.md</span></footer>
+</article>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<title>Pocket Change • Send by sound • Merchant and wallet brief</title>
+<style>
+@font-face{font-family:Body;src:url(data:font/woff2;base64,@BODY@);font-weight:100 1000}
+@font-face{font-family:Display;src:url(data:font/woff2;base64,@DISPLAY@);font-weight:200 800}
+@page{size:A4;margin:0}
+:root{--ink:#102922;--muted:#35574b;--mint:#b8f0cc;--green:#005647;--paper:#faf8ef;--gold:#ffce51;--orange:#ff764b;--line:#abc0b6}
+*{box-sizing:border-box}
+body,p,h1,h2,h3,ul,figure{margin:0}
+body{font:500 15.25px/1.36 Body,sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+article{width:210mm;height:296.9mm;position:relative;color:var(--ink);background:var(--paper);padding:35px 45px}
+header,footer,.brand,.label,.metric,.step,.lead,.strip{display:flex;align-items:center;justify-content:space-between}
+.brand,h1,h2,h3,.num,.metric b{font-family:Display,sans-serif;font-weight:800;line-height:1.02;letter-spacing:-.04em}
+header{padding-bottom:14px;border-bottom:1.5px solid var(--ink)}
+.brand{font-size:28px;gap:10px;letter-spacing:-.05em}
+.brand img{width:37px;border-radius:10px}
+.label,.kicker,.minor,footer{font-size:11px;letter-spacing:1.6px;font-weight:850;text-transform:uppercase}
+.label{gap:9px}
+.label i{display:block;width:8px;height:8px;background:var(--orange);border-radius:50%}
+.lead{padding:20px 0 18px}
+.lead div{width:470px}
+.lead svg{width:217px}
+.kicker,.minor{color:var(--green)}
+h1{font-size:64px;letter-spacing:-.06em;margin:5px 0 10px;line-height:.94}
+.lead p{font-size:18.3px;line-height:1.29;max-width:397px}
+.route{background:var(--green);color:var(--paper);border-radius:19px;padding:20px 23px 17px}
+.route .kicker{color:var(--mint)}
+.route .minor{color:var(--gold)}
+.step{margin-top:13px;gap:14px;align-items:baseline}
+.step + .step{padding-top:11px;border-top:1px solid #6b9687}
+.num{color:var(--gold);font-size:23px;min-width:28px}
+h3{font-size:20px;letter-spacing:-.02em}
+.step h3{width:132px;flex-shrink:0}
+.step p{flex:1;line-height:1.28}
+section{margin-top:23px}
+h2{font-size:29px;line-height:1.05;margin-bottom:10px}
+.metric{gap:16px;margin:16px 0}
+.metric b{font-size:37px;line-height:1.08}
+.metric div{flex-shrink:0;min-width:123px;white-space:nowrap}
+.metric div:nth-child(2){border-left:1px solid var(--line);padding-inline:17px 5px}
+.metric p{color:var(--muted);font-size:14px}
+.metric .minor{display:block;letter-spacing:1.2px;font-size:10px;margin-top:3px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
+.grid h3{margin:0 0 6px;font-size:21px}
+.grid p{font-size:15px;color:var(--muted)}
+.proposal{border-radius:14px;padding:16px 20px 17px;background:var(--gold);margin-top:22px}
+.proposal .kicker{color:var(--ink);font-size:11px}
+.proposal p{margin-top:6px;font-size:15.5px;line-height:1.32}
+footer{position:absolute;bottom:29px;left:45px;right:45px;letter-spacing:1.05px;font-size:10.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<article>
+<header>
+<div class="brand"><img src="data:image/png;base64,@LOGO@" alt="">Pocket Change</div>
+<div class="label">Wallet &amp; merchant brief <i></i> Test only</div>
+</header>
+<main>
+<div class="lead">
+<div><span class="kicker">Powered by Cryptomusic</span>
+<h1>Send by sound.</h1>
+<p>At a counter with patchy mobile service, the customer can approve a payment offline. The merchant’s connected phone submits it.</p></div>
+<svg viewBox="-10 0 258 205" aria-hidden="true">
+<path d="M14 136Q19 26 149 13Q238 9 238 105C238 209 26 245 14 136Z" fill="#b8f0cc"/>
+<circle cx="186" cy="70" r="55" fill="#ffce51"/>
+<g transform="translate(4,40) rotate(-11 42 73)">
+<rect x="2" y="1" width="83" height="148" rx="15" fill="#102922"/><rect x="6" y="5" width="75" height="140" rx="12" fill="#faf8ef"/>
+<path d="M34 11H52M32 138H54" stroke="#102922" stroke-width="3" stroke-linecap="round"/>
+<circle cx="43" cy="61" r="28" fill="#ff764b"/><path d="M25 59v5m9-14v23m9-30v37m9-31v25m9-19v13" stroke="#102922" stroke-width="4.4" stroke-linecap="round"/>
+<rect x="17" y="104" width="52" height="19" rx="9.5" fill="#005647"/><path d="M36 114h14m-5-5 5 5-5 5" fill="none" stroke="#faf8ef" stroke-width="2"/>
+</g>
+<g transform="translate(156,21) rotate(10 42 73)">
+<rect x="2" y="1" width="83" height="148" rx="15" fill="#102922"/><rect x="6" y="5" width="75" height="140" rx="12" fill="#005647"/>
+<path d="M34 11H52M32 138H54" stroke="#faf8ef" stroke-width="3" stroke-linecap="round"/>
+<path d="M19 31H67V107L59 102 51 107 43 102 35 107 27 102 19 107Z" fill="#faf8ef"/>
+<circle cx="43" cy="54" r="14" fill="#ffce51"/><path d="M35 54l6 6 10-12M29 79H57M29 89H49" stroke="#102922" fill="none" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<path d="M96 95q8 7 0 14M104 87q16 14 1 29M112 80q23 21 3 43" fill="none" stroke="#005647" stroke-width="4" stroke-linecap="round"/>
+<path d="M120 149c-12 7-14-9-2-8l-1-14 16-4 2 19c-14 9-13-8-2-7l-1-7-13 3zM130 62c-12 7-13-8-2-8l-2-18 12 3v5l-9-2z" fill="#102922"/>
+</svg>
+</div>
+<div class="route">
+<div class="strip"><span class="kicker">One attended checkout</span><span class="minor">1 test USDC &nbsp; / &nbsp; Base Sepolia</span></div>
+<div class="step"><span class="num">01</span><h3>Request</h3><p>The merchant sends a fresh invoice. The customer checks the amount, network and full payee address on both phones.</p></div>
+<div class="step"><span class="num">02</span><h3>Approve</h3><p>The customer signs once and plays the authorization. The merchant checks it, submits it and pays gas in test ETH.</p></div>
+<div class="step"><span class="num">03</span><h3>Check</h3><p>The customer saves the merchant’s status offline. After reconnecting, the wallet checks the transfer on the network.</p></div>
+</div>
+<section>
+<h2>When is sound worth the wait?</h2>
+<div class="metric">
+<div><b>@SINGLE@ s</b><span class="minor">One message</span></div>
+<div><b>@TOTAL@ s</b><span class="minor">Three playbacks</span></div>
+<p>These are playback times. Opening the app, allowing access, reviewing the invoice, retries and network settlement take additional time.</p>
+</div>
+<p>Try sound when the camera struggles to focus. If the room gets loud, switch to QR. Both carry the same approval. Replaying the recording should retrieve the original payment.</p>
+</section>
+<div class="grid">
+<div><h3>For a wallet team</h3><p>Try ERC-3009 offline approval with your signing and recovery controls. The web app uses disposable browser wallets. External wallets need separate testing.</p></div>
+<div><h3>For a merchant</h3><p>Check the exact token transfer before releasing goods. Hearing a payment cannot prove settlement. Use fictional orders and valueless assets in this trial.</p></div>
+</div>
+<div class="proposal">
+<div class="kicker">A proposed counter trial &nbsp; / &nbsp; two Android phones</div>
+<p>Compare sound and QR in a quiet room and with nearby speech. Measure retries, time to receipt and any duplicate debit. Phone reliability and demand still need testing.</p>
+</div>
+<p style="font-size:14px;color:#35574b;margin-top:16px"><b>Business hypothesis</b> &nbsp; Keep the payer app free. Test paid merchant software and wallet integration support with partners. Pricing is open.</p>
+</main>
+<footer><span>David Boyd &nbsp; / &nbsp; Stackbleed</span><span>Android web app &nbsp; · &nbsp; Pocket 001 &nbsp; · &nbsp; Evaluation</span></footer>
+</article>
+</body>
+</html>
