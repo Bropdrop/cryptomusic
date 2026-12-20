@@ -1,0 +1,245 @@
+TAP version 13
+# Subtest: Rebuild the invoice and authorization from a Pocket Change receipt, independently of UI status
+ok 1 - Rebuild the invoice and authorization from a Pocket Change receipt, independently of UI status
+  ---
+  duration_ms: 154.231608
+  type: 'test'
+  ...
+# Subtest: Finality needs canonical membership, exact indexed events and both signature identities
+ok 2 - Finality needs canonical membership, exact indexed events and both signature identities
+  ---
+  duration_ms: 142.591561
+  type: 'test'
+  ...
+# Subtest: CM-PC-1 messages recover from PCM16 and self-contained QR on the same order
+ok 3 - CM-PC-1 messages recover from PCM16 and self-contained QR on the same order
+  ---
+  duration_ms: 818.359017
+  type: 'test'
+  ...
+# Subtest: Strict frame size and QR syntax. No URL, trailing bytes, padding or noncanonical Base64url
+ok 4 - Strict frame size and QR syntax. No URL, trailing bytes, padding or noncanonical Base64url
+  ---
+  duration_ms: 33.951671
+  type: 'test'
+  ...
+# Subtest: Malformed, compressed, long, padded and truncated audio cannot create a partial payment
+ok 5 - Malformed, compressed, long, padded and truncated audio cannot create a partial payment
+  ---
+  duration_ms: 391.65012
+  type: 'test'
+  ...
+# Subtest: Lock, exact review, abandoned draft, interrupted approval and pending guard
+ok 6 - Lock, exact review, abandoned draft, interrupted approval and pending guard
+  ---
+  duration_ms: 632.374499
+  type: 'test'
+  ...
+# Subtest: A merchant signature alone cannot release another debit, even if it says finalized
+ok 7 - A merchant signature alone cannot release another debit, even if it says finalized
+  ---
+  duration_ms: 501.345507
+  type: 'test'
+  ...
+# Subtest: A finalized revert leaves authority unresolved until finalized non-use at expiry
+ok 8 - A finalized revert leaves authority unresolved until finalized non-use at expiry
+  ---
+  duration_ms: 279.509404
+  type: 'test'
+  ...
+# Subtest: CM-PC-AIR-2 reassembles reordered and repeat fragments, checks bounds and rejects mixed sessions
+ok 9 - CM-PC-AIR-2 reassembles reordered and repeat fragments, checks bounds and rejects mixed sessions
+  ---
+  duration_ms: 129.261414
+  type: 'test'
+  ...
+# Subtest: CM-PC-AIR-2 corrects 36 symbol errors per word and rejects a chosen pattern beyond that radius
+ok 10 - CM-PC-AIR-2 corrects 36 symbol errors per word and rejects a chosen pattern beyond that radius
+  ---
+  duration_ms: 36.414933
+  type: 'test'
+  ...
+# Subtest: CM-PC-AIR-2 bounds signal duration, sample rates and non-finite values
+ok 11 - CM-PC-AIR-2 bounds signal duration, sample rates and non-finite values
+  ---
+  duration_ms: 0.842898
+  type: 'test'
+  ...
+# Subtest: Fresh signed request and sealed EIP-3009 response both recover through actual PCM16 bytes
+ok 12 - Fresh signed request and sealed EIP-3009 response both recover through actual PCM16 bytes
+  ---
+  duration_ms: 1101.832184
+  type: 'test'
+  ...
+# Subtest: Python and Node exchange new signed CM-PC-PQ-2 handoffs in both directions
+ok 13 - Python and Node exchange new signed CM-PC-PQ-2 handoffs in both directions
+  ---
+  duration_ms: 294.850531
+  type: 'test'
+  ...
+# Subtest: Independent Python/OpenSSL and EVM parsers agree on real recovery and reject substitutions
+ok 14 - Independent Python/OpenSSL and EVM parsers agree on real recovery and reject substitutions
+  ---
+  duration_ms: 774.727333
+  type: 'test'
+  ...
+# Subtest: A valid post-quantum signature never substitutes for the EIP-3009 payer signature
+ok 15 - A valid post-quantum signature never substitutes for the EIP-3009 payer signature
+  ---
+  duration_ms: 162.840423
+  type: 'test'
+  ...
+# Subtest: Malformed streams, duplicate fields and missing OpenSSL fail closed without plaintext output
+ok 16 - Malformed streams, duplicate fields and missing OpenSSL fail closed without plaintext output
+  ---
+  duration_ms: 322.646482
+  type: 'test'
+  ...
+# Subtest: CM-PC-PQ-2 binds the complete merchant and payer messages to both pinned identities
+ok 17 - CM-PC-PQ-2 binds the complete merchant and payer messages to both pinned identities
+  ---
+  duration_ms: 214.532549
+  type: 'test'
+  ...
+# Subtest: Enrollment rejects swapped identities, malformed public material and unauthorized signers
+ok 18 - Enrollment rejects swapped identities, malformed public material and unauthorized signers
+  ---
+  duration_ms: 84.135084
+  type: 'test'
+  ...
+# Subtest: Changed request fields, invalid merchant EIP-191 and incomplete packets fail closed
+ok 19 - Changed request fields, invalid merchant EIP-191 and incomplete packets fail closed
+  ---
+  duration_ms: 79.033101
+  type: 'test'
+  ...
+# Subtest: Fresh challenge and KEM key prevent cross-session delivery for the same invoice
+ok 20 - Fresh challenge and KEM key prevent cross-session delivery for the same invoice
+  ---
+  duration_ms: 91.541825
+  type: 'test'
+  ...
+# Subtest: Every envelope field is authenticated before the pending session can be consumed
+ok 21 - Every envelope field is authenticated before the pending session can be consumed
+  ---
+  duration_ms: 65.610145
+  type: 'test'
+  ...
+# Subtest: A valid GCM tag requires both an enrolled ML-DSA signer and an exact EIP-3009 approval
+ok 22 - A valid GCM tag requires both an enrolled ML-DSA signer and an exact EIP-3009 approval
+  ---
+  duration_ms: 128.524522
+  type: 'test'
+  ...
+# Subtest: Duplicate delivery returns the same identity, with copies isolated and closure enforced
+ok 23 - Duplicate delivery returns the same identity, with copies isolated and closure enforced
+  ---
+  duration_ms: 61.350633
+  type: 'test'
+  ...
+# Subtest: Expired authority cannot pass review, creation, sealing, first open or release
+ok 24 - Expired authority cannot pass review, creation, sealing, first open or release
+  ---
+  duration_ms: 74.516812
+  type: 'test'
+  ...
+# Subtest: EIP-3009 merchant-paid authorization on a fresh EVM
+    # Subtest: local faucet and network scope stay bounded
+    ok 1 - local faucet and network scope stay bounded
+      ---
+      duration_ms: 213.757607
+      type: 'test'
+      ...
+    # Subtest: exact fee review, exact account and one preparation before any broadcast
+    ok 2 - exact fee review, exact account and one preparation before any broadcast
+      ---
+      duration_ms: 137.55842
+      type: 'test'
+      ...
+    # Subtest: drop after real commit, query saved hash, retry original without a second send
+    ok 3 - drop after real commit, query saved hash, retry original without a second send
+      ---
+      duration_ms: 147.909423
+      type: 'test'
+      ...
+    # Subtest: a different invoice for the same parties, token and value fails to match
+    ok 4 - a different invoice for the same parties, token and value fails to match
+      ---
+      duration_ms: 65.257365
+      type: 'test'
+      ...
+    # Subtest: controlled RPC inconsistencies and earlier observation stages cannot imply finality
+    ok 5 - controlled RPC inconsistencies and earlier observation stages cannot imply finality
+      ---
+      duration_ms: 455.076512
+      type: 'test'
+      ...
+    # Subtest: the EVM enforces nonce use even in a separately signed second merchant wrapper
+    ok 6 - the EVM enforces nonce use even in a separately signed second merchant wrapper
+      ---
+      duration_ms: 101.179393
+      type: 'test'
+      ...
+    # Subtest: expiry release requires unused authorization and a canonical finalized timestamp
+    ok 7 - expiry release requires unused authorization and a canonical finalized timestamp
+      ---
+      duration_ms: 132.314335
+      type: 'test'
+      ...
+    1..7
+ok 25 - EIP-3009 merchant-paid authorization on a fresh EVM
+  ---
+  duration_ms: 2418.877891
+  type: 'test'
+  ...
+# Subtest: Base domain and ReceiveWithAuthorization struct agree with independent ABI encoding and token constants
+ok 26 - Base domain and ReceiveWithAuthorization struct agree with independent ABI encoding and token constants
+  ---
+  duration_ms: 18.30746
+  type: 'test'
+  ...
+# Subtest: Each message fits one legacy frame and preserves exact JSON fields through storage
+ok 27 - Each message fits one legacy frame and preserves exact JSON fields through storage
+  ---
+  duration_ms: 22.681207
+  type: 'test'
+  ...
+# Subtest: Test domain and participants are pinned, including refusals before wallet interaction
+ok 28 - Test domain and participants are pinned, including refusals before wallet interaction
+  ---
+  duration_ms: 35.644371
+  type: 'test'
+  ...
+# Subtest: Even merchant-signed edits must meet amount, chain, token, expiration and fee limits
+ok 29 - Even merchant-signed edits must meet amount, chain, token, expiration and fee limits
+  ---
+  duration_ms: 45.849716
+  type: 'test'
+  ...
+# Subtest: Signing obeys both open EIP-3009 boundaries while historical records stay verifiable
+ok 30 - Signing obeys both open EIP-3009 boundaries while historical records stay verifiable
+  ---
+  duration_ms: 58.923468
+  type: 'test'
+  ...
+# Subtest: One approval survives retries and cannot be mixed with another account or invoice
+ok 31 - One approval survives retries and cannot be mixed with another account or invoice
+  ---
+  duration_ms: 58.666699
+  type: 'test'
+  ...
+# Subtest: Signed status reports preserve integer fees and distinguish transport from submission
+ok 32 - Signed status reports preserve integer fees and distinguish transport from submission
+  ---
+  duration_ms: 313.003312
+  type: 'test'
+  ...
+1..32
+# tests 39
+# suites 0
+# pass 39
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7592.621557

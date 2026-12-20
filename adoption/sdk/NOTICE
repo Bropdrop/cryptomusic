@@ -1,0 +1,17 @@
+Cryptomusic · SDK 0.1.1
+
+Preserve the applicable notices and licences. The evaluation licence in
+LICENSE is limited to the original Cryptomusic components listed there.
+
+The npm archive imports ethers 6.17.0 as an external dependency. Its
+code and transitive dependencies are installed separately under their
+own terms. The experimental subpath uses the Node.js crypto provider.
+The development build uses esbuild. Each tool and dependency retains
+its own licence. See the installed package metadata and licence files.
+
+The separate Soundcheck HTML embeds third-party software and fonts.
+Open Credits & licenses in that file for the bundled notices. The release
+also supplies THIRD-PARTY.txt with verbatim notices for bundled assets.
+The full source checkout preserves the pre-existing notices at their
+original paths. No licence on an upstream component is extended to
+Cryptomusic code.

@@ -1,0 +1,96 @@
+{
+  "command": "node pocket/public/preflight.mjs",
+  "started": "2026-12-20T02:17:31.119Z",
+  "node": "v24.22.3",
+  "scope": "Read-only interoperability with two empty disposable EOAs. No public payment.",
+  "publicTransactionsSent": 0,
+  "sourceSha256": {
+    "preflight.mjs": "2ba8a8c23e1dd3e16ce7b83833a4747e1837ec4d0aa4482570329dbd3d41f25d",
+    "read.mjs": "5081be45152c413cdd1f26c589c44aabecaecb6f1443381c1e25b43159774800",
+    "../src/wire.js": "2c78472f153b79a2b8c2383122a66a2d5c3a45dba1c6b6bf64d63e55567dba88"
+  },
+  "endpoint": "https://sepolia.base.org",
+  "submission": "https://sepolia-sequencer.base.org",
+  "domain": {
+    "chainId": 84532,
+    "name": "USDC",
+    "version": "2",
+    "verifyingContract": "0x036CbD53842c5426634e7929541eC2318f3dCF7e"
+  },
+  "token": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+  "amountUnits": "1000000",
+  "sources": {
+    "base": "https://docs.base.org/get-started/connect-to-base",
+    "circle": "https://developers.circle.com/stablecoins/usdc-contract-addresses",
+    "funds": "https://docs.base.org/get-started/get-funds",
+    "faucet": "https://faucet.circle.com/",
+    "standard": "https://eips.ethereum.org/EIPS/eip-3009"
+  },
+  "sourceChecks": {
+    "chainAndEndpoints": true,
+    "circleBaseSepoliaAddress": true,
+    "erc3009": true,
+    "publicFaucetListsBaseSepolia": true,
+    "recaptchaNotice": true,
+    "baseListsCDPFaucet": true
+  },
+  "options": {
+    "reads": {
+      "http": 200,
+      "allowed": "https://localhost:3443",
+      "postWithContentType": true
+    },
+    "submission": {
+      "http": 204,
+      "allowed": "*",
+      "postWithContentType": true
+    }
+  },
+  "chain": 84532,
+  "block": {
+    "number": 74055922,
+    "hash": "0x93c4e2b5ba9aa88a26af0e5dca5915d58c963f810e6bf0cc8994132fb80e74c3",
+    "utc": "2026-12-20T02:17:33.000Z"
+  },
+  "contract": {
+    "slot": "0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3",
+    "implementation": "0xd74cc5d436923b8ba2c179b4bCA2841D8A52C5B5",
+    "proxyCodeHash": "0xedc5281a85c0efecd49999a1ef668390c59b88702f2d4a07029d7f5d63059d6c",
+    "implementationCodeHash": "0x1254951e5483b882fd5def9452f58fe786eb3380c0bf9bb2744fa21a0a97a16c",
+    "symbol": "USDC",
+    "decimals": "6",
+    "name": "USDC",
+    "version": "2",
+    "DOMAIN_SEPARATOR": "0x71f17a3b2ff373b803d70a5a07c046c1a2bc8e89c09ef722fcb047abe94c9818",
+    "RECEIVE_WITH_AUTHORIZATION_TYPEHASH": "0xd099cc98ef71107a616c4f0f941f04c322d8e254fe26b3c6668db87aae413de8"
+  },
+  "oracle": {
+    "to": "0x420000000000000000000000000000000000000F",
+    "scope": "Example oracle reads only. Excludes execution gas.",
+    "getL1FeeUpperBound": {
+      "input": 500,
+      "wei": "779"
+    },
+    "getOperatorFee": {
+      "input": 120000,
+      "wei": "0"
+    }
+  },
+  "simulation": {
+    "payer": "0xe39AA69A554e6928dB147D7611d61EdaA3cdffAA",
+    "merchant": "0x626D9e4bF4F107fFE568E1E5223364cA701Ca90E",
+    "requestId": "0x166754815f92c8e4beefb3c761d64fe5ad66146b1ae5db02b63ce19939cb42ac",
+    "authorizationId": "0x2fdb65372d0d3366f93c4463bf32b9ca35b8d027607d963afaea270dc31a36b1",
+    "signedAmountUnits": "1000000",
+    "abiSelector": "0xef55bec6",
+    "payerUnits": "0",
+    "merchantETHWei": "0",
+    "oneUnitSimulation": "transfer amount exceeds balance",
+    "wrongSubmitter": "caller must be the payee",
+    "zeroValueControl": "returndata 0x, success",
+    "signatureFromDifferentOrder": "invalid signature",
+    "noncesRemainUnused": true
+  },
+  "readOnlyChecks": "passed",
+  "finished": "2026-12-20T02:17:35.891Z"
+}

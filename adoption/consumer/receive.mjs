@@ -1,7 +1,7 @@
-// Run each listening window in a separate JS isolate. Its only inputs are the
-// negotiated identities, network and mono samples. No expected payload or hash.
+// Only identities, network and mono samples enter this fresh worker. The host
+// cannot supply history until the decoder has verified a payment and derived its key.
 import {parentPort, workerData} from 'node:worker_threads'
-import {createHandoff} from '@cryptomusic/handoff'
+import {createHandoff, reviewCapture} from '@cryptomusic/handoff'
 
 function listen({terms, samples, rate}) {
   const sdk = createHandoff(terms)
@@ -9,11 +9,20 @@ function listen({terms, samples, rate}) {
   try {
     payment = sdk.receive(samples, rate)
   } catch {
-    return {state: 'rejected'}
+    return parentPort.postMessage({state: 'rejected'})
   }
-  if (payment === null) return {state: 'no_signal'}
-  const {hash, from, to, chainId, amount, nonce, token} = payment
-  return {state: 'captured', hash, from, to, chainId, amount, nonce, token, bytes: payment.signedBytes()}
+  if (payment === null) return parentPort.postMessage({state: 'no_signal'})
+
+  const initial = reviewCapture(payment)
+  parentPort.once('message', previous => {
+    // The verified object stays in this SDK instance. Only a status record crosses back.
+    const review = previous === null ? initial : reviewCapture(payment, previous)
+    const {hash, from, to, chainId, amount, nonce, token} = payment
+    parentPort.postMessage({
+      state: 'captured', review, hash, from, to, chainId, amount, nonce, token, bytes: payment.signedBytes()
+    })
+  })
+  parentPort.postMessage({state: 'lookup', key: initial.key})
 }
 
-parentPort.postMessage(listen(workerData))
+listen(workerData)

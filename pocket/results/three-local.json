@@ -1,0 +1,414 @@
+{
+  "mode": "--lab",
+  "chainId": 31337,
+  "token": "0x1000000000000000000000000000000000000001",
+  "started": "2026-12-20T02:28:56.110Z",
+  "scope": "Three separate test payments, simulated digital WAV and complete QR text handoffs. No physical microphone.",
+  "approvals": "scripted test decisions",
+  "transactions": [
+    {
+      "slot": 1,
+      "route": {
+        "request": "QR",
+        "authorization": "WAV",
+        "status": "QR"
+      },
+      "started": "2026-12-20T02:28:58.286Z",
+      "beforeRequest": {
+        "result": "EPERM",
+        "at": 1797733738851
+      },
+      "afterReport": {
+        "result": "EPERM",
+        "at": 1797733739377
+      },
+      "report": {
+        "id": "0x5666f8bedeebf848825ab528eada38b86505a83700c1f02384e218175aa2e90d",
+        "status": "finalized",
+        "hash": "0x70552efe0c327b9d3ec8b76c51bac9fb45c847a1c486fddeff83630cc35d3b71",
+        "executionFeeWei": "95303336668335",
+        "observedAt": 1797733739
+      },
+      "repeatedDeliverySameId": true,
+      "receipt": {
+        "format": "CM-PC-1 receipt",
+        "testOnly": true,
+        "stage": "finalized",
+        "direction": "out",
+        "request": {
+          "id": "0x2772b852a3f732c040211a8d69c1b339116d51458f0d1438ec241c297ade23d3",
+          "invoice": "0xeedbaf7676daea0f5f03f3c4d8817c68",
+          "chainId": 31337,
+          "token": "0x1000000000000000000000000000000000000001",
+          "recipient": "0xF5CC97398FB97C672652c8281efBF7e813f41532",
+          "amountUnits": 1000000,
+          "decimals": 6,
+          "issuedAt": 1797733738,
+          "expiresAt": 1797734638,
+          "feePayer": "merchant"
+        },
+        "authorization": {
+          "id": "0x35ef3dabb0f5c599404f3f1de04eec79ba57345ffed173b9becc0f36eb6f2881",
+          "from": "0x23187a3551861c4AE032745390606A887B8eC704",
+          "nonce": "0xec1a21741c95031f226b438ce869be7c5c39f83d7fed223668bd116607f52c1e",
+          "validAfter": 1797733678,
+          "validBefore": 1797734638
+        },
+        "transactionHash": "0x70552efe0c327b9d3ec8b76c51bac9fb45c847a1c486fddeff83630cc35d3b71",
+        "submission": null,
+        "merchantReported": [
+          {
+            "id": "0x5666f8bedeebf848825ab528eada38b86505a83700c1f02384e218175aa2e90d",
+            "status": "finalized",
+            "hash": "0x70552efe0c327b9d3ec8b76c51bac9fb45c847a1c486fddeff83630cc35d3b71",
+            "executionFeeWei": "95303336668335",
+            "observedAt": 1797733739
+          }
+        ],
+        "networkObservations": [
+          {
+            "status": "finalized",
+            "hash": "0x70552efe0c327b9d3ec8b76c51bac9fb45c847a1c486fddeff83630cc35d3b71",
+            "executionFeeWei": "95303336668335",
+            "observedAt": 1797733739,
+            "source": "http://127.0.0.1:40851/pocket/rpc",
+            "blockNumber": 7,
+            "blockHash": "0x82d8bc53400325885c8474899dfbf2f0cce222f8e9e0d6b306c18960d20f0f68",
+            "l1FeeWei": null,
+            "confirmations": 3,
+            "blockTimestamp": 1797733739
+          }
+        ],
+        "provenance": "local network check",
+        "deliveryCount": 2,
+        "transportAttempts": [
+          {
+            "id": "4024e9a0-73e5-4106-9104-4de64cf9871d",
+            "channel": "QR",
+            "message": "request",
+            "at": 1797733738863,
+            "outcome": "received",
+            "digest": "0xc453f2cbc19e668f5c50685969e5c84c1dc7c5a608ba15b526d1cb7fda7c5c98"
+          },
+          {
+            "id": "a7dd2976-35d6-4475-95a1-d75e35e0d959",
+            "channel": "QR",
+            "message": "status",
+            "at": 1797733739358,
+            "outcome": "received",
+            "digest": "0xf0339f54cca0d01a908e50e702f2eb8054b9bb3b03fb5c804d52aba61dea8749"
+          }
+        ]
+      },
+      "observer": {
+        "chainId": 31337,
+        "token": "0x1000000000000000000000000000000000000001",
+        "hash": "0x70552efe0c327b9d3ec8b76c51bac9fb45c847a1c486fddeff83630cc35d3b71",
+        "target": "0x1000000000000000000000000000000000000001",
+        "submitter": "0xF5CC97398FB97C672652c8281efBF7e813f41532",
+        "payer": "0x23187a3551861c4AE032745390606A887B8eC704",
+        "merchant": "0xF5CC97398FB97C672652c8281efBF7e813f41532",
+        "amount": "1000000",
+        "receiptStatus": 1,
+        "block": 7,
+        "blockHash": "0x82d8bc53400325885c8474899dfbf2f0cce222f8e9e0d6b306c18960d20f0f68",
+        "finalizedBlock": 7,
+        "finalizedHash": "0x82d8bc53400325885c8474899dfbf2f0cce222f8e9e0d6b306c18960d20f0f68",
+        "gasUnits": 65735,
+        "feeWei": "95303336668335",
+        "authorizationUsed": true,
+        "transferEvents": 1,
+        "calldataMatches": true,
+        "canonical": true,
+        "domain": "0x8a40728c092f8318f765a406721ad374db3bed3c21f7498036cec3e78cc55105",
+        "observedAt": "2026-12-20T02:28:59.537Z"
+      },
+      "networkVerified": true
+    },
+    {
+      "slot": 2,
+      "route": {
+        "request": "WAV",
+        "authorization": "WAV",
+        "status": "WAV"
+      },
+      "started": "2026-12-20T02:28:59.537Z",
+      "beforeRequest": {
+        "result": "EPERM",
+        "at": 1797733740134
+      },
+      "afterReport": {
+        "result": "EPERM",
+        "at": 1797733741366
+      },
+      "report": {
+        "id": "0x9a2d773260ac8c9bd2386e8f0265c634932bd5e43d17a59358b77ae24f737f06",
+        "status": "finalized",
+        "hash": "0x39167fc3612de55c64853449ae1f47fc543ade92e4e5fc247490b33243854684",
+        "executionFeeWei": "85540258298047",
+        "observedAt": 1797733741
+      },
+      "repeatedDeliverySameId": true,
+      "receipt": {
+        "format": "CM-PC-1 receipt",
+        "testOnly": true,
+        "stage": "finalized",
+        "direction": "out",
+        "request": {
+          "id": "0x379247173a2852a329d323249b741106ae205b081a9925dbb091481470480a10",
+          "invoice": "0x0b3c4e61625ab9d1e4d300b9151c61c2",
+          "chainId": 31337,
+          "token": "0x1000000000000000000000000000000000000001",
+          "recipient": "0xF5CC97398FB97C672652c8281efBF7e813f41532",
+          "amountUnits": 1000000,
+          "decimals": 6,
+          "issuedAt": 1797733740,
+          "expiresAt": 1797734640,
+          "feePayer": "merchant"
+        },
+        "authorization": {
+          "id": "0x095f3d6ec4fd72ad3d3adda867193796f2b3861891d133b5f3e7f0ae91f056cf",
+          "from": "0x23187a3551861c4AE032745390606A887B8eC704",
+          "nonce": "0x5ca7be00e3d638a69627f2943876be382d4dcda4f18c8158c4b2ef197a8d4887",
+          "validAfter": 1797733680,
+          "validBefore": 1797734640
+        },
+        "transactionHash": "0x39167fc3612de55c64853449ae1f47fc543ade92e4e5fc247490b33243854684",
+        "submission": null,
+        "merchantReported": [
+          {
+            "id": "0x9a2d773260ac8c9bd2386e8f0265c634932bd5e43d17a59358b77ae24f737f06",
+            "status": "finalized",
+            "hash": "0x39167fc3612de55c64853449ae1f47fc543ade92e4e5fc247490b33243854684",
+            "executionFeeWei": "85540258298047",
+            "observedAt": 1797733741
+          }
+        ],
+        "networkObservations": [
+          {
+            "status": "finalized",
+            "hash": "0x39167fc3612de55c64853449ae1f47fc543ade92e4e5fc247490b33243854684",
+            "executionFeeWei": "85540258298047",
+            "observedAt": 1797733741,
+            "source": "http://127.0.0.1:40851/pocket/rpc",
+            "blockNumber": 10,
+            "blockHash": "0x5a62ee0ebabe74d1c1fb185264b2353ab7e3b311a6c1d56e39411602724ff4d4",
+            "l1FeeWei": null,
+            "confirmations": 3,
+            "blockTimestamp": 1797733741
+          }
+        ],
+        "provenance": "local network check",
+        "deliveryCount": 2,
+        "transportAttempts": [
+          {
+            "id": "89caa094-feea-414e-917a-265535534aed",
+            "channel": "WAV",
+            "message": "request",
+            "at": 1797733740415,
+            "outcome": "received",
+            "digest": "0x13b59ab8975fc3783a43c218ba29cf0616553404d3e57ef0f03607de3916aff2"
+          },
+          {
+            "id": "12aea641-492f-48e0-9d55-131665cf5cfb",
+            "channel": "WAV",
+            "message": "status",
+            "at": 1797733741188,
+            "outcome": "received",
+            "digest": "0xc767a4b8d07f91ddb94e5bb083b55ffa7c0a468fd053f5506d47cee953a8a3f8"
+          }
+        ]
+      },
+      "observer": {
+        "chainId": 31337,
+        "token": "0x1000000000000000000000000000000000000001",
+        "hash": "0x39167fc3612de55c64853449ae1f47fc543ade92e4e5fc247490b33243854684",
+        "target": "0x1000000000000000000000000000000000000001",
+        "submitter": "0xF5CC97398FB97C672652c8281efBF7e813f41532",
+        "payer": "0x23187a3551861c4AE032745390606A887B8eC704",
+        "merchant": "0xF5CC97398FB97C672652c8281efBF7e813f41532",
+        "amount": "1000000",
+        "receiptStatus": 1,
+        "block": 10,
+        "blockHash": "0x5a62ee0ebabe74d1c1fb185264b2353ab7e3b311a6c1d56e39411602724ff4d4",
+        "finalizedBlock": 10,
+        "finalizedHash": "0x5a62ee0ebabe74d1c1fb185264b2353ab7e3b311a6c1d56e39411602724ff4d4",
+        "gasUnits": 65723,
+        "feeWei": "85540258298047",
+        "authorizationUsed": true,
+        "transferEvents": 1,
+        "calldataMatches": true,
+        "canonical": true,
+        "domain": "0x8a40728c092f8318f765a406721ad374db3bed3c21f7498036cec3e78cc55105",
+        "observedAt": "2026-12-20T02:29:01.525Z"
+      },
+      "networkVerified": true
+    },
+    {
+      "slot": 3,
+      "route": {
+        "request": "WAV",
+        "authorization": "interrupted WAV then QR",
+        "status": "WAV"
+      },
+      "started": "2026-12-20T02:29:01.526Z",
+      "beforeRequest": {
+        "result": "EPERM",
+        "at": 1797733741924
+      },
+      "afterReport": {
+        "result": "EPERM",
+        "at": 1797733742784
+      },
+      "report": {
+        "id": "0x416ae23a9b7a0e35b7086d5fdc303f313e5a261373ff2c9c973b0a7ccb8d679c",
+        "status": "finalized",
+        "hash": "0x2db529d48ac27a8e69e839fccbd31e9f410be55fc66ccd77503aae24b79a3991",
+        "executionFeeWei": "79021750375010",
+        "observedAt": 1797733742
+      },
+      "repeatedDeliverySameId": true,
+      "receipt": {
+        "format": "CM-PC-1 receipt",
+        "testOnly": true,
+        "stage": "finalized",
+        "direction": "out",
+        "request": {
+          "id": "0xc667368ab58bba3e406e79bae39992b035e962c784f8163a13e59bef03cc3d76",
+          "invoice": "0x4ffe3f67dce9cb299d4a2ee6e46fccb0",
+          "chainId": 31337,
+          "token": "0x1000000000000000000000000000000000000001",
+          "recipient": "0xF5CC97398FB97C672652c8281efBF7e813f41532",
+          "amountUnits": 1000000,
+          "decimals": 6,
+          "issuedAt": 1797733741,
+          "expiresAt": 1797734641,
+          "feePayer": "merchant"
+        },
+        "authorization": {
+          "id": "0xd97ff2c2f132363ec4fc63da59bef5912a1f86eeb004967dd47a75a1d3928b22",
+          "from": "0x23187a3551861c4AE032745390606A887B8eC704",
+          "nonce": "0x32a7ee88284a08523955d521394e96ae6a0e08b46e477b7972555bec610c75a5",
+          "validAfter": 1797733681,
+          "validBefore": 1797734641
+        },
+        "transactionHash": "0x2db529d48ac27a8e69e839fccbd31e9f410be55fc66ccd77503aae24b79a3991",
+        "submission": null,
+        "merchantReported": [
+          {
+            "id": "0x416ae23a9b7a0e35b7086d5fdc303f313e5a261373ff2c9c973b0a7ccb8d679c",
+            "status": "finalized",
+            "hash": "0x2db529d48ac27a8e69e839fccbd31e9f410be55fc66ccd77503aae24b79a3991",
+            "executionFeeWei": "79021750375010",
+            "observedAt": 1797733742
+          }
+        ],
+        "networkObservations": [
+          {
+            "status": "finalized",
+            "hash": "0x2db529d48ac27a8e69e839fccbd31e9f410be55fc66ccd77503aae24b79a3991",
+            "executionFeeWei": "79021750375010",
+            "observedAt": 1797733742,
+            "source": "http://127.0.0.1:40851/pocket/rpc",
+            "blockNumber": 13,
+            "blockHash": "0x2b57b976f3b2b0a0a4a920fb64c9569f1e0441cf434513f0e773050d066c4d09",
+            "l1FeeWei": null,
+            "confirmations": 3,
+            "blockTimestamp": 1797733742
+          }
+        ],
+        "provenance": "local network check",
+        "deliveryCount": 2,
+        "transportAttempts": [
+          {
+            "id": "dd4f109b-7cbd-4417-8d8e-1899b8de3600",
+            "channel": "WAV",
+            "message": "request",
+            "at": 1797733742054,
+            "outcome": "received",
+            "digest": "0x50f8ffc5596f73211ee19a59d175fb0ac73197c302f96f0e88d11538d21753e4"
+          },
+          {
+            "id": "45464f42-3388-486c-83b9-4abf363eff77",
+            "channel": "WAV",
+            "message": "status",
+            "at": 1797733742644,
+            "outcome": "received",
+            "digest": "0x905e6341806eb4db78c939acf3fb87e82b96f79ea30b93d473c9c775030eca4a"
+          }
+        ]
+      },
+      "observer": {
+        "chainId": 31337,
+        "token": "0x1000000000000000000000000000000000000001",
+        "hash": "0x2db529d48ac27a8e69e839fccbd31e9f410be55fc66ccd77503aae24b79a3991",
+        "target": "0x1000000000000000000000000000000000000001",
+        "submitter": "0xF5CC97398FB97C672652c8281efBF7e813f41532",
+        "payer": "0x23187a3551861c4AE032745390606A887B8eC704",
+        "merchant": "0xF5CC97398FB97C672652c8281efBF7e813f41532",
+        "amount": "1000000",
+        "receiptStatus": 1,
+        "block": 13,
+        "blockHash": "0x2b57b976f3b2b0a0a4a920fb64c9569f1e0441cf434513f0e773050d066c4d09",
+        "finalizedBlock": 13,
+        "finalizedHash": "0x2b57b976f3b2b0a0a4a920fb64c9569f1e0441cf434513f0e773050d066c4d09",
+        "gasUnits": 65735,
+        "feeWei": "79021750375010",
+        "authorizationUsed": true,
+        "transferEvents": 1,
+        "calldataMatches": true,
+        "canonical": true,
+        "domain": "0x8a40728c092f8318f765a406721ad374db3bed3c21f7498036cec3e78cc55105",
+        "observedAt": "2026-12-20T02:29:02.875Z"
+      },
+      "networkVerified": true
+    }
+  ],
+  "initial": {
+    "network": "Anvil",
+    "chainId": 31337,
+    "asset": "LAB-USDC",
+    "token": "0x1000000000000000000000000000000000000001",
+    "checkedUTC": "2026-12-20T02:28:58.181Z",
+    "payer": {
+      "address": "0x23187a3551861c4AE032745390606A887B8eC704",
+      "units": "5000000",
+      "wei": "10000000000000000",
+      "observedAt": 1797733738
+    },
+    "merchant": {
+      "address": "0xF5CC97398FB97C672652c8281efBF7e813f41532",
+      "units": "5000000",
+      "wei": "10000000000000000",
+      "observedAt": 1797733738
+    },
+    "confirmedPayments": 0,
+    "remaining": 3,
+    "payerHasTestTokens": true,
+    "merchantHasTestGas": true
+  },
+  "after": {
+    "network": "Anvil",
+    "chainId": 31337,
+    "asset": "LAB-USDC",
+    "token": "0x1000000000000000000000000000000000000001",
+    "checkedUTC": "2026-12-20T02:29:02.875Z",
+    "payer": {
+      "address": "0x23187a3551861c4AE032745390606A887B8eC704",
+      "units": "2000000",
+      "wei": "10000000000000000",
+      "observedAt": 1797733742
+    },
+    "merchant": {
+      "address": "0xF5CC97398FB97C672652c8281efBF7e813f41532",
+      "units": "8000000",
+      "wei": "9740134654658608",
+      "observedAt": 1797733742
+    },
+    "confirmedPayments": 3,
+    "remaining": 0,
+    "payerHasTestTokens": true,
+    "merchantHasTestGas": true
+  },
+  "passed": true
+}

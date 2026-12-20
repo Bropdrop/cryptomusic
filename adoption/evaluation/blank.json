@@ -1,0 +1,30 @@
+{
+  "sdk": "0.1.1",
+  "stage": "pending",
+  "outside_engineer": null,
+  "support_touches": null,
+  "incident": null,
+  "friction": null,
+  "setup_min": null,
+  "review_min": null,
+  "integration_min": null,
+  "reference_min": null,
+  "checks": {
+    "fresh_host": null,
+    "exact_capture": null,
+    "wrong_sender_rejected": null,
+    "wrong_recipient_rejected": null,
+    "wrong_network_rejected": null,
+    "silence_retry": null,
+    "canonical_key": null,
+    "mismatched_history_rejected": null,
+    "pending_replay": null,
+    "finalized_replay": null,
+    "approval_required": null
+  },
+  "reference": {
+    "fresh_consumer_run": null,
+    "canonical_receipt_and_event": null,
+    "one_transfer_after_replay": null
+  }
+}

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8">
+<title>Cryptomusic • A signed transfer, carried by sound • Wallet SDK 0.1.1</title>
+<style>
+@font-face{font-family:DM;src:url(data:font/woff2;base64,@DM@);font-weight:100 1000}
+@font-face{font-family:Display;src:url(data:font/woff2;base64,@DISPLAY@);font-weight:200 800}
+@page{size:A4;margin:0}
+:root{--ink:#15211b;--green:#005647;--orange:#ff7247;--paper:#f8f6ef;--sand:#f6c755;--line:#c4ccc3;--soft:#42524b}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+body{font:15.6px/1.37 DM,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{width:210mm;height:296.8mm;position:relative;background:var(--paper);padding:36px 49px 0;break-after:page}
+.sheet:last-child{break-after:auto}
+header,footer,.brand,.flex,.numrow,.flow{display:flex;align-items:center;justify-content:space-between}
+header{padding-bottom:15px;border-bottom:1px solid var(--ink)}
+.brand{font:800 27px Display;letter-spacing:-1.3px;gap:8px}
+.brand svg{width:34px;height:34px}
+.kicker,header aside,.mini,footer,.step{font:850 11.6px/1.25 DM;letter-spacing:1.6px;text-transform:uppercase}
+aside{display:flex;gap:12px;align-items:center}
+aside i{width:8px;height:8px;background:var(--orange);border-radius:100%}
+footer{position:absolute;left:49px;right:49px;bottom:27px;border-top:1px solid var(--ink);padding-top:13px;font-size:11px}
+a{color:var(--green);text-underline-offset:3px;text-decoration-thickness:1px}
+h1,h2,h3,.big{font-family:Display;line-height:1.04;font-weight:800;letter-spacing:-.037em}
+h1{font-size:60px;letter-spacing:-.047em;line-height:.95}
+h2{font-size:31px}
+h3{font-size:21.6px}
+.kicker{color:var(--green);margin-bottom:11px}
+.hero{margin:31px 0 21px;position:relative}
+.hero svg{position:absolute;top:-21px;right:-14px;width:226px;height:226px}
+.intro{margin-top:19px;font-size:18.1px;line-height:1.35;font-weight:525;max-width:486px}
+.flow{background:var(--green);border-radius:19px;color:var(--paper);padding:22px 25px 24px;align-items:flex-start;justify-content:flex-start;gap:21px}
+.flow>div{width:186px}
+.flow .center{width:233px}
+.flow h3{font-size:22px;margin:8px 0 9px;letter-spacing:-.025em}
+.flow p{font-size:15px;color:#f7fbf5}
+.flow .step{color:#fbe197}
+.flow svg{display:block;margin:0 auto 9px;height:68px}
+.flow .center svg{width:261px;margin-left:-16px}
+.sub{margin-top:25px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.split h3{margin-bottom:8px}
+.split p{color:var(--soft)}
+.split p strong{color:var(--ink)}
+.split .item{border-top:1px solid var(--line);padding-top:14px}
+.notice{border-left:5px solid var(--orange);padding:2px 0 2px 15px;margin-top:23px}
+.notice p{margin-top:6px}
+.two h1{font-size:49px}
+.two .hero{margin:24px 0 13px}
+.two .lead{font-size:17.3px;line-height:1.4;margin:10px 0 15px}
+.graph{background:#fffcf5;border:1.6px solid var(--ink);border-radius:17px;overflow:hidden}
+.rail{display:grid;grid-template-columns:repeat(4,1fr);padding:18px 24px 15px}
+.phase{position:relative;display:flex;flex-direction:column;gap:7px}
+.phase:before{content:'';position:absolute;top:14px;left:10px;right:0;border-bottom:2px solid var(--green)}
+.phase:last-of-type:before{display:none}
+.phase b{width:29px;height:29px;font:800 16px/29px Display;background:var(--orange);border-radius:100%;text-align:center;z-index:1}
+.phase h3{font-size:20.7px}
+.phase p{font-size:14.3px;line-height:1.28;color:var(--soft)}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--green);color:var(--paper);padding:14px 24px 16px}
+.metrics .mini{font-size:11px;letter-spacing:1.3px;color:#c7efdb}
+.metrics b{font:800 30px/1.12 Display;letter-spacing:-1px}
+.metrics svg{height:15px;width:33px}
+.metrics div:last-child{text-align:right}
+.metrics div:nth-child(2){text-align:center}
+.note{font-size:15.4px;margin-top:14px}
+.two .split{margin-top:18px}
+.two .split p{font-size:14.8px;line-height:1.32}
+.ask{position:relative;background:#f8ca5e;border-radius:16px;padding:21px 22px 18px;margin-top:17px}
+.ask h2{font-size:28px}
+.ask p{margin:9px 0 12px;max-width:512px;font-size:15.25px;line-height:1.34}
+#release-qr{position:absolute;right:18px;top:23px;width:112px;height:112px;padding:1px;background:white;border-radius:6px}
+#release-qr svg{display:block;width:100%;height:100%}
+.ask .link{color:var(--ink);font-weight:800;font-size:14.2px;letter-spacing:-.21px}
+.boundary{font-size:14px;line-height:1.32;margin-top:15px;color:var(--soft)}
+.rights{font-size:13.45px;line-height:1.27;margin-top:11px;color:var(--soft)}
+.rowlinks{display:flex;gap:17px;letter-spacing:1px}
+</style>
+</head><body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="mark" viewBox="0 0 36 36"><rect width="36" height="36" fill="#ff7247" rx="18"/><path d="M7 16v4m5.5-10v16M18 7v22m5.5-17v12m5.5-8v4" fill="none" stroke="#191e1b" stroke-linecap="round" stroke-width="3.4"/></symbol>
+<symbol id="arrow" viewBox="0 0 36 16"><path d="M1 8H32M26 2l7 6-7 6" fill="none" stroke="#f6c755" stroke-width="2.7" stroke-linecap="round"/></symbol>
+</defs>
+</svg>
+<section class="sheet">
+<header><div class="brand"><svg><use href="#mark"/></svg>Cryptomusic</div><aside>Wallet engineering<i></i> SDK 0.1.1</aside></header>
+<main>
+<div class="hero">
+<svg viewBox="0 0 230 230" aria-hidden="true">
+ <g transform="translate(110 117) rotate(-14)">
+  <circle r="95" cx="6" cy="6" fill="#f6c755"/>
+  <circle r="95" fill="#15211b"/>
+  <g fill="none" stroke="#547164" stroke-width=".7">@GROOVES@</g>
+  <path d="M-85 -35L85 35M-57 -71L57 71" stroke="#dcf8e9" stroke-width="13" opacity=".07"/>
+  <circle r="41" fill="#ff7247" stroke="#15211b" stroke-width="2"/>
+  <circle r="33" fill="none" stroke="#15211b"/>
+  <path d="M-28 0a28 28 0 0 1 56 0z" fill="#15211b"/>
+  <circle r="6" fill="#f8f6ef" stroke="#15211b" stroke-width="2"/>
+ </g>
+ <path fill="#f6c755" stroke="#15211b" stroke-linejoin="round" stroke-width="2.4" d="M187 6l6 22 22 6-22 6-6 22-6-22-22-6 22-6zM30 163l5 16 16 5-16 5-5 16-5-16-16-5 16-5z"/>
+</svg>
+<div class="kicker">A camera-free handoff</div>
+<h1>A signed transfer,<br>carried by sound.</h1>
+<p class="intro">A nearby wallet can review a signed test payment when a camera is unavailable. Keep QR or direct submission when those paths already work.</p>
+</div>
+<div class="flow">
+<div>
+<svg viewBox="0 0 174 78" aria-hidden="true"><g stroke="#15211b" stroke-width="2.3" stroke-linejoin="round"><path fill="#f6c755" d="M46 17l62-12 7 41-62 12z"/><rect x="39" y="18" width="93" height="53" rx="9" fill="#fffdf7"/><rect x="101" y="32" width="39" height="23" rx="7" fill="#ff7247"/><circle r="3" cx="110" cy="43"/><path d="M53 34h33M53 42h20" stroke-linecap="round"/></g></svg>
+<span class="step">01 / Sender</span><h3>Sign in the wallet.</h3><p>Confirm both addresses, network, amount and fees. The signing key stays with the host wallet.</p></div>
+<div class="center">
+<svg viewBox="0 0 320 86" aria-hidden="true"><g fill="none" stroke="#c3e9c8" stroke-width="2.6"><path d="M0 43h50m220 0h46m-10-9 10 9-10 9"/></g><g stroke="#f6c755" stroke-width="3.4" stroke-linecap="round">@WAVE@</g></svg>
+<span class="step">02 / CM-PAY-1</span><h3>Play 17.82 seconds.</h3><p>The SDK renders the complete signed transaction as mono audio. Each phrase carries up to 210 bytes at 44.1 kHz.</p></div>
+<div>
+<svg viewBox="0 0 174 78" aria-hidden="true"><g stroke="#15211b" stroke-width="2.3"><rect x="54" y="4" width="56" height="70" rx="9" fill="#f8f6ef"/><path d="M73 12h18m-25 15h31M66 35h25M66 43h13" stroke-linecap="round"/><circle r="20" cx="109" cy="50" fill="#ff7247"/><path d="M98 50l7 7 14-14" fill="none" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+<span class="step">03 / Receiver</span><h3>Review together.</h3><p>Start listening first. Check the recovered terms against an independently agreed sender and recipient.</p></div>
+</div>
+<div class="split sub">
+<div class="item"><h3>What the SDK checks</h3><p><strong>@cryptomusic/handoff</strong> checks the signature, participants, chain, token, transfer method, amount and fee bounds. A missed frame returns no payment. Reject a mismatch and offer a retry or fallback.</p></div>
+<div class="item"><h3>What the wallet owns</h3><p>Request microphone access and stop on cancel. Require separate approval to relay. Track a timeout by the original hash. Verify the canonical receipt, token event and finality before showing success.</p></div>
+</div>
+<div class="notice"><h3>Treat the recording as public.</h3><p>Anyone with the audio can relay the exact transaction to its fixed recipient. The signature has no expiry. Use disposable accounts and keep signed material out of logs.</p></div>
+<p class="boundary"><strong>Evaluation scope</strong> &nbsp;One type-2 transfer of 1.000000 LAB-USDC on local chain 31337 or test USDC on Base Sepolia 84532. No mainnet support.</p>
+<p class="boundary"><strong>Evidence limits</strong> &nbsp;Physical Base Sepolia handoff and independent developer evaluation remain pending. This prototype has no independent audit, endorsement or production approval.</p>
+</main>
+<footer><span>David Boyd &nbsp; / &nbsp; Stackbleed</span><a href="@REPO@sdk/README.md">SDK guide</a><span>01 &nbsp; / &nbsp; 02</span></footer>
+</section>
+
+<section class="sheet two">
+<header><div class="brand"><svg><use href="#mark"/></svg>Cryptomusic</div><aside>Local evidence<i></i> SDK 0.1.1</aside></header>
+<main>
+<div class="hero"><div class="kicker">Internal check &nbsp; / &nbsp; Anvil 31337</div><h1>Four captures. One transfer.</h1>
+<p class="lead">Our team installed the package in a separate npm project and decoded the same digital PCM four times. The host wallet kept one history entry.</p></div>
+<div class="graph">
+<div class="rail">
+  <div class="phase"><b>1</b><h3>Captured</h3><p>New record.<br>No broadcast.</p></div>
+  <div class="phase"><b>2</b><h3>Captured</h3><p>Reopened before<br>approval.</p></div>
+  <div class="phase"><b>3</b><h3>Submitted</h3><p>Reopened before<br>receipt check.</p></div>
+  <div class="phase"><b>4</b><h3>Finalized</h3><p>Reopened after<br>local finality.</p></div>
+</div>
+<div class="metrics">
+<div><div class="mini">Sender balance</div><b>5 <svg><use href="#arrow"/></svg> 4</b></div>
+<div><div class="mini">Recipient balance</div><b>0 <svg><use href="#arrow"/></svg> 1</b></div>
+<div><div class="mini">Wallet broadcasts</div><b>1</b></div>
+</div>
+</div>
+<p class="note"><strong>Repeat capture.</strong> The host looks up the chain ID and transaction hash. Given a matching record, <strong>reviewCapture</strong> returns its saved status. The host manages storage and checks the network.</p>
+<p class="note"><strong>Repeat submission.</strong> A test harness deliberately resubmitted the same bytes. Anvil rejected this second attempt. The chain consumed the sender’s nonce once, preventing a second canonical execution. The receipt showed one Transfer event. Replay left balances unchanged.</p>
+<div class="split">
+<div class="item"><h3>Playback takes 17.82 s</h3><p>On a Linux server, median thread CPU time was <strong>71.89 ms to encode</strong> and <strong>23.98 ms to decode</strong> over 100 calls each on one archived sample. These timings exclude playback, permission prompts and network time.</p></div>
+<div class="item"><h3>Local encryption lab</h3><p>This optional Node experiment assumes authenticated pairing. ML-KEM-768 sends a 1,206 B public key and 1,088 B ciphertext outside the audio. HKDF-SHA256 and AES-256-GCM protect the handoff (181 B + 29 B = 210 B). Signing remains classical secp256k1.</p></div>
+</div>
+<div class="ask">
+<a id="release-qr" href="@URL@" aria-label="Release 0.1.1">@QR@</a>
+<h2>Evaluate it in a test wallet.</h2>
+<p>Can one outside engineer build a fresh local host unaided from the docs in 120 minutes, setup included? Try Linux x86-64, Node&nbsp;24, npm and mock submissions. The optional 15-minute follow-up checks the sample ledger.</p>
+<a class="link" href="@URL@">@URL@</a>
+</div>
+<p class="rights">Internal evaluation, testing and modification of listed SDK files, specifications and examples only. Production use or redistribution requires separate written permission.</p>
+</main>
+<footer><div class="rowlinks"><a href="@REPO@consumer/README.md">Wallet check</a><a href="@REPO@speed/README.md">Timing</a><a href="@REPO@pq/README.md">Encryption</a><a href="@REPO@evaluation/task.md">Task card</a></div><span>02 &nbsp; / &nbsp; 02</span></footer>
+</section>
+</body></html>

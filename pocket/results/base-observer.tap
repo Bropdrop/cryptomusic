@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: Rebuild the invoice and authorization from a Pocket Change receipt, independently of UI status
+ok 1 - Rebuild the invoice and authorization from a Pocket Change receipt, independently of UI status
+  ---
+  duration_ms: 114.493929
+  type: 'test'
+  ...
+# Subtest: Finality needs canonical membership, exact indexed events and both signature identities
+ok 2 - Finality needs canonical membership, exact indexed events and both signature identities
+  ---
+  duration_ms: 133.650608
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 491.711936

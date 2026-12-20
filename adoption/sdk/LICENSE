@@ -1,0 +1,116 @@
+Cryptomusic Evaluation Licence 0.1.1
+ADOPTION-001 · 12 December 2026
+
+1. Permission for internal evaluation
+
+The copyright holders grant you a non-exclusive, royalty-free,
+non-transferable permission to download, copy, install, run, integrate,
+test and modify the Covered Components solely for your own internal,
+non-production evaluation. If you are evaluating on behalf of an
+organization, its personnel may exercise this permission within that
+organization for that purpose. You may create internal proof-of-concept
+builds and run them in isolated lab and testnet environments.
+
+2. Production and redistribution
+
+Production deployment and redistribution of any Covered Component,
+in whole or in part, in original or modified form, require separate
+prior written permission from the applicable rights holder. This
+includes providing a public service using a Covered Component,
+publishing or distributing a modified copy, embedding a Covered
+Component in a distributed application or SDK, and sublicensing it.
+Internal testing does not authorize handling assets of real value.
+
+You may report your own observations and refer others to the original
+release without distributing copies of the Covered Components.
+This evaluation licence grants no production licence and sets no
+future commercial terms.
+
+3. Notices and other rights
+
+Keep this licence, all copyright and attribution notices and all
+third-party licence notices in copies and modifications. Identify
+your modifications so they are distinguishable from the supplied
+version. All rights in the Covered Components not expressly granted
+are reserved. No trademark rights or endorsement are granted.
+Nothing here limits rights you have independently under applicable
+law, hosting terms or separate licences.
+
+The grant covers only the original Cryptomusic portions of the
+files listed in Schedule A, and only to the extent the copyright
+holders may license them. Third-party materials and dependencies
+retain their own terms, including those bundled in generated files.
+Their licence notices remain in force. This licence makes no change
+to the terms of any unlisted repository file, other branch or earlier
+release. No repository-wide licence is granted.
+
+4. Disclaimer
+
+The Covered Components are provided as is, without express or implied
+warranties, including merchantability, fitness for a particular purpose
+and non-infringement. They carry no warranty of security, confidentiality,
+payment execution or finality. To the extent permitted by law, the
+copyright holders and contributors disclaim liability for damages
+arising from their use.
+
+Schedule A · Covered Components
+
+Only the original Cryptomusic portions of the following paths at
+release cryptomusic-adoption-001-v0.1.1 are covered. Paths in the first
+three lists are relative to the repository root. There are no directory
+wildcards.
+
+SDK, build and test sources
+  adoption/sdk/package.json
+  adoption/sdk/handoff.mjs
+  adoption/sdk/index.d.ts
+  adoption/sdk/README.md
+  adoption/pack.mjs
+  adoption/pq/protected.mjs
+  adoption/pq/protected.d.ts
+  adoption/tests/sdk.test.mjs
+
+Specification, vectors and compatibility examples
+  adoption/SPEC.md
+  adoption/interop/README.md
+  adoption/interop/vectors.json
+  adoption/interop/cm_pay.py
+  adoption/interop/js_peer.mjs
+  adoption/interop/test_interop.py
+  adoption/consumer/README.md
+  adoption/consumer/package.json
+  adoption/consumer/package-lock.json
+  adoption/consumer/check.mjs
+  adoption/consumer/receive.mjs
+  adoption/consumer/wallet.mjs
+  adoption/pq/README.md
+  adoption/pq/check.mjs
+  adoption/pq/exercise.mjs
+
+Soundcheck example and tests
+  adoption/demo.mjs
+  adoption/serve.py
+  adoption/web/index.html
+  adoption/web/style.css
+  adoption/web/app.mjs
+  adoption/tests/browser.mjs
+  adoption/tests/test_serve.py
+
+Generated copies
+  Cryptomusic-Try.html
+  cryptomusic-handoff-0.1.1.tgz containing the following npm paths
+    package/package.json
+    package/index.js
+    package/index.d.ts
+    package/README.md
+    package/protected.js
+    package/protected.d.ts
+    package/PQ.md
+
+These generated copies include the original Cryptomusic portions
+compiled into them and the identical files under adoption/dist/ in
+the evaluation kit. The package also carries this licence as
+package/LICENSE and attribution information as package/NOTICE.
+The same terms follow identical copies of the listed specification,
+examples and SDK files in the release downloads. The kit is a container.
+Inclusion in the kit by itself does not confer rights in unlisted files.

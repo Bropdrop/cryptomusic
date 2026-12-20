@@ -60,6 +60,8 @@ const notices=libs.map(name=>{
   throw new Error('Missing notice '+name)
 })
 for (const font of ['bricolage-grotesque','dm-sans']) notices.push(text(join(vendor,font+'-LICENSE.txt')))
+writeFileSync(join(root,'dist/THIRD-PARTY.txt'),notices.join('\n\n'))
+notices.unshift(text(join(root,'sdk/LICENSE')),text(join(root,'sdk/NOTICE')))
 const css=text(join(root,'web/style.css')).replace(/font:([a-z-]+)\.woff2/g,(_,name)=>
   'data:font/woff2;base64,'+readFileSync(join(vendor,name+'.woff2')).toString('base64'))
 const html=text(join(root,'web/index.html')).replace('/* STYLE */',()=>css)

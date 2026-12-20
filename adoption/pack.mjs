@@ -37,9 +37,17 @@ if (/eth_sendRawTransaction|\bfetch\b|signTransaction|localStorage|createChain\(
   throw new Error('Unexpected authority in handoff artifact')
 }
 writeFileSync(join(dest, 'index.js'), code)
-for (const name of ['package.json','README.md','index.d.ts']) {
+for (const name of ['package.json','index.d.ts','LICENSE','NOTICE']) {
   copyFileSync(join(here, 'sdk', name), join(dest, name))
 }
+// Node-only encryption research stays out of the default browser entry.
+await build({
+  absWorkingDir:here,entryPoints:['pq/protected.mjs'],bundle:true,platform:'node',
+  target:'node24',format:'esm',external:['@cryptomusic/handoff'],outfile:join(dest,'protected.js')
+})
+copyFileSync(join(here,'pq/protected.d.ts'),join(dest,'protected.d.ts'))
+copyFileSync(join(here,'pq/README.md'),join(dest,'PQ.md'))
+writeFileSync(join(dest,'README.md'),readFileSync(join(here,'sdk/README.md'),'utf8').replace('(../pq/README.md)','(PQ.md)'))
 const packed = JSON.parse(execFileSync('npm',['pack','--ignore-scripts','--offline','--json',
   '--pack-destination',out], {cwd:dest,encoding:'utf8'}))[0]
 console.log(JSON.stringify({file:packed.filename,bytes:packed.size,integrity:packed.integrity}))

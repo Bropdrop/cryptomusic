@@ -1,0 +1,317 @@
+{
+  "command": "node pocket/public/trials.mjs",
+  "node": "v24.22.3",
+  "started": "2026-12-20T02:27:50.310Z",
+  "chainId": 84532,
+  "endpoint": "https://sepolia.base.org",
+  "token": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+  "amountUnits": "1000000",
+  "profile": "CM-PC-1",
+  "audio": "CM-PAY-1",
+  "scope": "Digital file and QR pixel controls, in-memory journals, scripted approval in isolated Linux payers. Empty addresses must never be funded. Read-only calls. No phone or public payment.",
+  "sourceSha256": {
+    "trials.mjs": "2b5277c15cdac40de116ec0e0c529f8c822afd7ea82f13032964bf2611b9dd47",
+    "disconnect.py": "e7d3cd9667fba87696e98e8f5f6d7ccc3a38257bdb1893cca24f037b0a02227e",
+    "read.mjs": "5081be45152c413cdd1f26c589c44aabecaecb6f1443381c1e25b43159774800",
+    "../package-lock.json": "4a235fe5f2cff9df85a22c04306288e9370250f31c691aaedd602f67e18b4145",
+    "../src/checkout.js": "f6c73357f3708e916d0b29f5052715cefb0dbb70e1e1441748aae9108c8fcff1",
+    "../src/rail.js": "ab58c60d97b565ffeeb38cfd0e866f64bfd8875cac517f26d747d3a570c296ab",
+    "../src/wallet.js": "290219a45237881b81fd21ba99429385128ed03b64fb411a35b3af6a4ae52cf8",
+    "../src/wire.js": "2c78472f153b79a2b8c2383122a66a2d5c3a45dba1c6b6bf64d63e55567dba88",
+    "../src/transport.js": "b997776dab50c1eb3729c561fc1f21165aa2c5c548146919c0466ab5aaff91f9",
+    "../../pay/src/sound.js": "c787cd7627253e1b6b3b635873f8574d3a69aacc749d26cae5691308e5067c2d"
+  },
+  "trials": [
+    {
+      "trialNumber": 1,
+      "plan": [
+        "QR",
+        "WAV",
+        "QR"
+      ],
+      "started": "2026-12-20T02:27:50.528Z",
+      "payer": "0x97340786f322139e58d825C9986f010CA3dbCbD4",
+      "merchant": "0x3D9A7a0Df93B8DdEFb1d0a54944E97462B84A137",
+      "networkDisabledBeforeInvoice": {
+        "result": "EPERM",
+        "at": "2026-12-20T02:27:50.840Z"
+      },
+      "createdAt": "2026-12-20T02:27:50.999Z",
+      "requestId": "0x3b8ee8e6ac09d588c65e0dbc780da2b8365d157cc8b28e199edc74c15b275068",
+      "expiresAt": 1797734571,
+      "request": {
+        "channel": "QR",
+        "mediaSha256": "f8d1ffa4d03f5f7ec33bc6e2c1017ac95faba560c8042f28aa277859fc784ad0",
+        "mediaBytes": 422500,
+        "pixels": 325,
+        "decodeMs": 55.53,
+        "decodedBytes": 142,
+        "messageSha256": "a6459ada395c5e85cd9b1c96d832e4a5d86f044e3e5899ef6239f6437f7f15c2"
+      },
+      "reviewedAt": "2026-12-20T02:27:51.129Z",
+      "payment": {
+        "channel": "WAV",
+        "mediaSha256": "96d7873af07137351e3d744973f94a6ffd6b0a9e4d7f9e904c6c4834c1de313d",
+        "mediaBytes": 1571768,
+        "rate": 44100,
+        "seconds": 17.82,
+        "decodeMs": 110.05,
+        "decodedBytes": 121,
+        "messageSha256": "3e59981264f88739dd3dff5362341e70eb4deac65a1a3f296dad612602f7b3ec"
+      },
+      "authorizationId": "0x7e6af0cc6a01852b742246a222934c0661c79a21d6e3f2b0e3b139938ca2dd37",
+      "nonce": "0x4d3fef22ee7ce6987b9949647528599930f4d37ee5397c60b5d6eb25ce32e5ea",
+      "replay": {
+        "sameAuthorization": true,
+        "deliveries": 2,
+        "orders": 1
+      },
+      "before": {
+        "height": 74059014,
+        "blockHash": "0x1081db71a088fdd4bcfd39a81c71ba7e98b18782bbb7c3e512d5f1303f137ed1",
+        "payerUnits": "0",
+        "merchantUnits": "0",
+        "merchantWei": "0",
+        "used": false
+      },
+      "quoteRefusal": "The payer needs 1 test token.",
+      "simulationRevert": "transfer amount exceeds balance",
+      "networkMs": 1035.56,
+      "status": {
+        "channel": "QR",
+        "mediaSha256": "f0002e01d9aeba4baf031307390e2c60f1e57b9a9f18d71915fb8552ee7963f5",
+        "mediaBytes": 476100,
+        "pixels": 345,
+        "decodeMs": 42.52,
+        "decodedBytes": 182,
+        "messageSha256": "dcf86220a01266b067a075f1d36f3bc9d3e5b91838bc79d56eed4825fbee77a6"
+      },
+      "authorizeMs": 30.3,
+      "reported": {
+        "id": "0xd1ea675c30e522d75275194fe0f1557724df321c0e21b19bedc0f6c44f3a8ed1",
+        "status": "captured",
+        "hash": null,
+        "provenance": "merchant report only",
+        "reportCountAfterRepeat": 1
+      },
+      "networkDisabledAfterStored": {
+        "result": "EPERM",
+        "at": "2026-12-20T02:27:52.735Z"
+      },
+      "after": {
+        "height": 74059020,
+        "blockHash": "0x7dd3b30468a3210ae611d52f089f3c9d2be105ddf331f04d292d2183ad78eb7d",
+        "payerUnits": "0",
+        "merchantUnits": "0",
+        "merchantWei": "0",
+        "used": false
+      },
+      "elapsedMs": 2471.4,
+      "outcome": "Captured only. No submission or settlement."
+    },
+    {
+      "trialNumber": 2,
+      "plan": [
+        "WAV",
+        "WAV",
+        "WAV"
+      ],
+      "started": "2026-12-20T02:27:52.997Z",
+      "payer": "0x74a177d3036d4F839C449003bD271505F320f7dD",
+      "merchant": "0xba36d4f6dC547087373558bF531d30ca0666B269",
+      "networkDisabledBeforeInvoice": {
+        "result": "EPERM",
+        "at": "2026-12-20T02:27:53.250Z"
+      },
+      "createdAt": "2026-12-20T02:27:53.401Z",
+      "requestId": "0x25f1d02d08aff98602978dbcd97ae338a2b836f50191cb04a814c9835118cea7",
+      "expiresAt": 1797734573,
+      "request": {
+        "channel": "WAV",
+        "mediaSha256": "567e9f94f44ecb1bbd5faafbd84db3523e03dd24f925efbd0038e4e1c3a00c8e",
+        "mediaBytes": 1571768,
+        "rate": 44100,
+        "seconds": 17.82,
+        "decodeMs": 98.45,
+        "decodedBytes": 142,
+        "messageSha256": "34a0dced93f392b6c75e24be2d5e4da710817b95b3ada1e978a399986a951ad3"
+      },
+      "reviewedAt": "2026-12-20T02:27:53.705Z",
+      "payment": {
+        "channel": "WAV",
+        "mediaSha256": "131f50c63bafe1a0347a06363fad8979b08fb1370f8479e3a907a3b14f59707a",
+        "mediaBytes": 1571768,
+        "rate": 44100,
+        "seconds": 17.82,
+        "decodeMs": 78.83,
+        "decodedBytes": 121,
+        "messageSha256": "3c150857176a800eb8ad8247832b3d3aed8c7a6eca549de6f37acae1e189ad9d"
+      },
+      "authorizationId": "0x5601e333f171c6b0232b39494bed7a7a0c4592b53f06eee6f1b0e08870e3a8e5",
+      "nonce": "0xb280e453a815d09c1c9eb6c80075e05fe7add87d23ccaa333b1afd46adc72c9e",
+      "replay": {
+        "sameAuthorization": true,
+        "deliveries": 2,
+        "orders": 1
+      },
+      "before": {
+        "height": 74059027,
+        "blockHash": "0x69f7dd412c4db1935892db44f4c67695dff1bf2529413735bb2e773325ecf3ae",
+        "payerUnits": "0",
+        "merchantUnits": "0",
+        "merchantWei": "0",
+        "used": false
+      },
+      "quoteRefusal": "The payer needs 1 test token.",
+      "simulationRevert": "transfer amount exceeds balance",
+      "networkMs": 842.7,
+      "status": {
+        "channel": "WAV",
+        "mediaSha256": "9db72754396de023ae3e910c91857f2fe8844aa2064f60c09edfc57cb0aada31",
+        "mediaBytes": 1571768,
+        "rate": 44100,
+        "seconds": 17.82,
+        "decodeMs": 92.69,
+        "decodedBytes": 182,
+        "messageSha256": "66638e50a9e84bacd8b28422702c00c10ba12294547d690e360f76fe8fb05326"
+      },
+      "authorizeMs": 24.07,
+      "reported": {
+        "id": "0xa591effe56087a14ac2b7a3c9ef455d78f96c08214e2fa2d7be3486a92630713",
+        "status": "captured",
+        "hash": null,
+        "provenance": "merchant report only",
+        "reportCountAfterRepeat": 1
+      },
+      "networkDisabledAfterStored": {
+        "result": "EPERM",
+        "at": "2026-12-20T02:27:55.203Z"
+      },
+      "after": {
+        "height": 74059032,
+        "blockHash": "0xf26e7c8d367d7fb1898fbad411d398badedec580e55b20fa4f6642615e237ba4",
+        "payerUnits": "0",
+        "merchantUnits": "0",
+        "merchantWei": "0",
+        "used": false
+      },
+      "elapsedMs": 2500.88,
+      "outcome": "Captured only. No submission or settlement."
+    },
+    {
+      "trialNumber": 3,
+      "plan": [
+        "QR",
+        "cut",
+        "QR"
+      ],
+      "started": "2026-12-20T02:27:55.500Z",
+      "payer": "0xd748d39aa6BdBF4a5897e4c8a5190714e6AE962a",
+      "merchant": "0xF2884A925d0bD2ee05b05c4Db063D96ecfA6334D",
+      "networkDisabledBeforeInvoice": {
+        "result": "EPERM",
+        "at": "2026-12-20T02:27:55.748Z"
+      },
+      "createdAt": "2026-12-20T02:27:55.918Z",
+      "requestId": "0x8a56614f382b2ae0f8fef98c8eda0eef942a01481a08d1a2e447ab05dde95052",
+      "expiresAt": 1797734575,
+      "request": {
+        "channel": "QR",
+        "mediaSha256": "afe947ecd454cc2bd661a981da7a73ed6f13f742077b488d6adc5fe22717c094",
+        "mediaBytes": 422500,
+        "pixels": 325,
+        "decodeMs": 62.24,
+        "decodedBytes": 142,
+        "messageSha256": "9b66204414cf0cfbdd867cc43da3137a577d5e41bc049ab3cc7548da30eb3e90"
+      },
+      "reviewedAt": "2026-12-20T02:27:56.025Z",
+      "interrupted": {
+        "channel": "cut",
+        "mediaSha256": "0af9a415ad81bff3dc231c8e32d11a344890f934aa60d7427520391348a27fb5",
+        "mediaBytes": 1058444,
+        "rate": 44100,
+        "seconds": 12,
+        "decodeMs": 9.06,
+        "decodedBytes": 0,
+        "messageSha256": null,
+        "matchesQrAuthorizationPrefix": true
+      },
+      "payment": {
+        "channel": "QR",
+        "mediaSha256": "936a4f48a58d521caf9f10c3c6615f2157796c54559f27a23566d9e38a89d547",
+        "mediaBytes": 372100,
+        "pixels": 305,
+        "decodeMs": 34.36,
+        "decodedBytes": 121,
+        "messageSha256": "a7d1bcaaa747d095da0809319fcc326b380a46d183f5588d051247b55a621bc8"
+      },
+      "authorizationId": "0x0839d2f78dd58909d81afca9c2e53f66fd2bec748af14de5b1c872314918626b",
+      "nonce": "0x716622fe4a7f2bacd88314b8554a4c5184e606aa4f05f925ceb9959d8940f6a7",
+      "replay": {
+        "sameAuthorization": true,
+        "deliveries": 2,
+        "orders": 1
+      },
+      "before": {
+        "height": 74059039,
+        "blockHash": "0xfa1364ab8e56fb32901d3a9662eb5e1540bfc39c324f6169e66cc8a368b17e6d",
+        "payerUnits": "0",
+        "merchantUnits": "0",
+        "merchantWei": "0",
+        "used": false
+      },
+      "quoteRefusal": "The payer needs 1 test token.",
+      "simulationRevert": "transfer amount exceeds balance",
+      "networkMs": 786.21,
+      "status": {
+        "channel": "QR",
+        "mediaSha256": "c1986ccd08b5429ad4408a245071fb77674115f2a48bbba7d634f01ebdc970f4",
+        "mediaBytes": 476100,
+        "pixels": 345,
+        "decodeMs": 34.37,
+        "decodedBytes": 182,
+        "messageSha256": "3a69d529bdfc2790b5fd22e8e28dae0272e9eea4c86d09690763db9cbf3f1458"
+      },
+      "authorizeMs": 28.84,
+      "reported": {
+        "id": "0x3c50eb1c3debfef6b9345c7a97ece0c9e66103b523f0606c209cfa901c3fcef0",
+        "status": "captured",
+        "hash": null,
+        "provenance": "merchant report only",
+        "reportCountAfterRepeat": 1
+      },
+      "networkDisabledAfterStored": {
+        "result": "EPERM",
+        "at": "2026-12-20T02:27:57.338Z"
+      },
+      "after": {
+        "height": 74059043,
+        "blockHash": "0xe8d694c966e413d4283032b177c7f210bc944b4febf94ceb1d798d869adeb936",
+        "payerUnits": "0",
+        "merchantUnits": "0",
+        "merchantWei": "0",
+        "used": false
+      },
+      "elapsedMs": 2135.63,
+      "outcome": "Captured only. No submission or settlement."
+    }
+  ],
+  "rpcMethods": {
+    "eth_chainId": 4,
+    "eth_getBlockByNumber": 9,
+    "eth_call": 36,
+    "eth_getBalance": 9,
+    "eth_getCode": 3,
+    "eth_getTransactionCount": 6
+  },
+  "transactionsBroadcast": 0,
+  "settled": 0,
+  "totals": {
+    "completeControls": 3,
+    "distinctNonces": 3,
+    "exactFullMessages": 9,
+    "deliberateInterruptions": 1,
+    "revertedSimulations": 3
+  },
+  "finished": "2026-12-20T02:27:57.630Z"
+}

@@ -1,0 +1,71 @@
+{
+  "command": "node pocket/test/install.mjs",
+  "scope": "Loopback HTTPS, temporary CA verified with curl, exact certificate public key exception in headless Chromium. No Android installation or physical microphone.",
+  "profiles": [
+    {
+      "start": "/pocket",
+      "display": "standalone",
+      "icons": [
+        [
+          192,
+          192
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "paths": [
+        "/pocket/body.woff2",
+        "/pocket/title.woff2",
+        "/pocket/style.css",
+        "/pocket/icon-192.png",
+        "/pocket/icon-512.png",
+        "/pocket/app.js",
+        "/pocket/listen-worker.js",
+        "/pocket/input-worklet.js",
+        "/pocket/pay.webmanifest",
+        "/pocket",
+        "/pocket/lab.webmanifest",
+        "/pocket/lab"
+      ],
+      "secure": true,
+      "micApi": true,
+      "offlineReload": true,
+      "installabilityErrors": []
+    },
+    {
+      "start": "/pocket/lab",
+      "display": "standalone",
+      "icons": [
+        [
+          192,
+          192
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "paths": [
+        "/pocket/body.woff2",
+        "/pocket/title.woff2",
+        "/pocket/style.css",
+        "/pocket/icon-192.png",
+        "/pocket/icon-512.png",
+        "/pocket/app.js",
+        "/pocket/listen-worker.js",
+        "/pocket/input-worklet.js",
+        "/pocket/pay.webmanifest",
+        "/pocket",
+        "/pocket/lab.webmanifest",
+        "/pocket/lab"
+      ],
+      "secure": true,
+      "micApi": true,
+      "offlineReload": true,
+      "installabilityErrors": []
+    }
+  ],
+  "chromium": "156.0.8078.79"
+}

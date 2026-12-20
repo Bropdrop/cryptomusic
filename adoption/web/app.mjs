@@ -1,4 +1,4 @@
-import {createHandoff,profile} from '../dist/sdk/index.js'
+import {createHandoff,profile,reviewCapture} from '../dist/sdk/index.js'
 import {listen} from '../../pay/src/listen.js'
 
 const id = name => document.getElementById(name)
@@ -6,6 +6,7 @@ const adapter = createHandoff({network:'local', sender:DEMO_TERMS.sender, recipi
 const frame = adapter.render(Uint8Array.from(LAB_SAMPLE))
 const duration = profile.durationMs/1000
 const attempts = []
+let sampleRecord = null
 const idleHeading = id('heading').innerHTML
 const idleIntro = id('sub').textContent
 let active = null
@@ -103,11 +104,13 @@ function fail(job,code) {
 }
 function verified(job,payment) {
   if(!payment || payment.hash!==DEMO_TERMS.hash) return fail(job,'mismatch')
-  const repeat=attempts.some(item=>item.outcome==='verified')
+  const review=reviewCapture(payment,sampleRecord)
+  const repeat=review.repeated
   if(!settle(job,'verified')) return
+  sampleRecord={chainId:payment.chainId,hash:payment.hash,status:review.status}
   const mic=job.entry.source==='mic'
   id('heading').innerHTML=repeat?'Same <br>transfer.':'Signature <br>verified.'
-  id('sub').textContent=repeat?'The same transfer ID came through again. A wallet can use it to recognize a replay.':
+  id('sub').textContent=repeat?'Same transfer ID. Its status is still captured. This demo never submits a payment.':
     (mic?'The microphone input':'The digital audio')+' matched the sender, recipient and amount of the signed test transfer.'
   id('play-label').textContent='Play again'
   label((mic?'Microphone match. ':'Digital match. ')+'No funds moved.')
@@ -121,7 +124,7 @@ function verified(job,payment) {
   id('proof').hidden=false
   id('terms').replaceChildren()
   const details = {
-    'Transfer ID':payment.hash,'Sender':payment.from,'Recipient':payment.to,
+    'Status':'Captured · no network submission','Transfer ID':payment.hash,'Sender':payment.from,'Recipient':payment.to,
     'Amount':payment.amount+' LAB-USDC', 'Chain':'Local rehearsal · '+payment.chainId,
     'Token':payment.token,'Nonce':payment.nonce,'Signed length':payment.signedBytes().length+' bytes'
   }

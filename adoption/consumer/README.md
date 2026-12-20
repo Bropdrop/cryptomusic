@@ -1,6 +1,6 @@
-# Test the packed SDK from a separate wallet
+# Test @cryptomusic/handoff 0.1.1 from a separate wallet
 
-A fresh npm project signs a local token transfer using ethers 6.17.0. It passes the signed bytes to the installed SDK, sends mono samples into a new receiver worker and checks settlement on a disposable chain. This tests the same package a wallet developer would install. Our team wrote and ran the consumer. Independent wallet adoption, live microphone performance and public settlement remain untested here.
+A fresh npm project uses ethers 6.17.0 to sign one transfer of a valueless local token. Four captures of the same 17.82-second digital recording produce one wallet entry. **The wallet submits once. A separate test deliberately resubmits the same signed bytes. The chain executes one transfer.**
 
 ## Repeat the check
 
@@ -9,18 +9,30 @@ Use Linux x86-64, Node 24 and npm. From the repository root, run
 ```sh
 npm ci --prefix pay
 node adoption/pack.mjs
-node adoption/consumer/check.mjs adoption/dist/cryptomusic-handoff-0.1.0.tgz
+node adoption/consumer/check.mjs adoption/dist/cryptomusic-handoff-0.1.1.tgz
 ```
 
-The first command installs the [local chain fixture](../../pay/lab/README.md) and populates the npm cache. The last two commands can run offline with that cache. Use the locally built archive. No RPC configuration, funded account or credentials are needed. A failing check exits nonzero. Add `--record` to the last command to replace [result.json](result.json). Fresh signers change the hashes on every run.
+The first command installs the [local chain fixture](../../pay/lab/README.md) and populates the npm cache. The remaining commands can run offline with that cache. Use the locally built archive. No RPC configuration, funded account or credentials are needed. Failures exit nonzero. Add `--record` to the last command to replace [result.json](result.json).
 
-## What crosses the wallet boundary
+## Four captures, one wallet entry
 
-1. [The launcher](check.mjs) creates an empty temporary project, copies the consumer code and its ethers lockfile and installs the supplied archive with npm offline. It checks the archive integrity and pinned dependencies. The wallet imports only the package's public ESM entry point. Its one repository dependency is the disposable ledger in `pay/lab.mjs`.
-2. [The sender](wallet.mjs) creates a throwaway ethers wallet, receives five valueless LAB-USDC plus simulated gas and signs one type-2 transfer for exactly one token on chain 31337. Only the signed bytes go into `render`. The SDK never gets the signing key.
-3. [Each receiver](receive.mjs) gets a fresh JavaScript worker, the expected network and addresses, and 17.82 seconds of digital mono PCM at 44,100 Hz. It receives no expected payload or hash. The consumer checks the recovered bytes against the original after decoding, independently parses the transaction and verifies the signature, transfer and fees. Silence returns no signal. A different signer, recipient or network must fail at both rendering and reception.
-4. The wallet simulates withholding and granting approval. Only the approved handoff triggers a payment submission. The wallet checks the canonical receipt, token event, simulated finalized block, fees, balances and nonces. Replaying the same PCM recovers the same hash. The wallet finds the receipt and skips a second submission.
+[The launcher](check.mjs) installs the archive offline in an empty temporary project and checks its integrity and pinned dependencies. [The consumer wallet](wallet.mjs) creates a throwaway signer, gets five LAB-USDC and simulated gas, and signs a type-2 transfer of one token on chain 31337. Only the signed bytes go into `render`. The SDK never receives the key.
 
-The recorded run moved balances from **5 and 0 to 4 and 1**. The sender nonce advanced from 0 to 1. The recipient nonce stayed at 0. Both balances and nonces stayed fixed on replay. The count of one payment broadcast excludes the initial fixture credit.
+[Each receiver](receive.mjs) starts in a fresh worker with the agreed network and addresses, sample rate and mono PCM. It gets no expected payload or hash. Once `receive` verifies the payment, `reviewCapture(payment)` produces a lookup key made from the decimal chain ID, a colon and the lowercase transaction hash. The host looks up that key. If a record exists, the worker passes its chain ID, hash and status to `reviewCapture` alongside the original verified payment object. The wallet owns the history and status updates.
 
-The lab mines immediately. Real wallet integrations need durable pending records, user approval and reconciliation by chain and transaction hash when status is uncertain. This example exercises sequential replay after settlement. It does not model concurrent relays, outages or reorganizations. The report omits account addresses, secret keys, recordings and signed bytes. The temporary project and local chain are discarded on completion.
+| Capture | Wallet state reflected by the SDK | Wallet submissions so far |
+| --- | --- | ---: |
+| First handoff | New, captured | 0 |
+| Before approval | Reopen captured | 0 |
+| After approval, before checking receipt | Reopen submitted | 1 |
+| After checking canonical receipt and simulated finality | Reopen finalized | 1 |
+
+The lab mines immediately. The submitted state reflects a deliberate delay in the wallet's receipt check. Each repeat reopens the saved status without another broadcast. The consumer verifies the recovered bytes, signature, transfer and fees independently. Silence gives no signal. A different signer, recipient or network must fail at both rendering and reception.
+
+## Why a copied recording cannot execute twice on this chain
+
+The SDK helps identify repeats. **The chain enforces execution safety by consuming the sender nonce.** Anyone holding the recording could relay the original signed payment. To test that separately, the harness sends the exact same envelope directly to local Anvil after settlement. Anvil rejected it in this run. The test also accepts a response with the original hash if the receipt and ledger checks still pass.
+
+The wallet and harness make two raw submission attempts in total, excluding the fixture credit. Both rechecks require the same successful canonical receipt and one matching token transfer event. Balances move from **5 and 0 to 4 and 1**, the sender nonce advances from 0 to 1 and the recipient nonce stays at 0. Balances, fees and nonces remain unchanged on both the wallet replay and the separate raw resubmission. A newly signed transaction with a fresh nonce would be a different payment.
+
+This team-run check uses digital samples and a simulated EVM. It measures neither microphone performance nor independent adoption. The wallet history lives in memory for sequential checks. Real wallets need durable records and reconciliation for uncertain outcomes, concurrent actions and reorganizations. The evidence omits account addresses, transaction hashes, keys, recordings and signed bytes. The temporary project and local chain are discarded on completion.
