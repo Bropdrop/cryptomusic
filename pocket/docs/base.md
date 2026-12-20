@@ -1,6 +1,6 @@
-# Base Sepolia · first funded checkout and independent verification
+# Base Sepolia · funding and independent verification
 
-**The new public transaction is blocked by test funding.** The [read-only preflight](../results/base-readonly.json) exercised the live USDC proxy with disposable, empty accounts. It sent **zero public transactions**. There is no new transaction hash, public receipt or finality claim. Faucet interaction and an actual disconnected checkout are the remaining actions. The RPC and transaction submission endpoints were reachable for HTTP preflight. A successful submission still needs to be demonstrated.
+**[Three distinct payments finalized](funded.md)** using the Linux operator, native test USDC and digital WAV and QR messages. Run `node pocket/public/check-funded.mjs` to verify the existing transactions without signing. The earlier [read-only preflight](../results/base-readonly.json) used separate empty accounts. A physical speaker-to-phone payment remains pending.
 
 ## Network and contract
 

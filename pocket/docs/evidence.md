@@ -2,11 +2,11 @@
 
 **20 December 2026 · Test assets only** · [Start or reset](../README.md) · [Source history](baseline.md) · [Manifest](../results/manifest.json) · [Two-phone protocol](field.md)
 
-The reproducible demonstration is an attended checkout on an isolated EVM. The payer signs a new, exact one-token transfer without a network connection. The connected terminal submits it and returns a signed report. Until the payer reconnects, that report is a merchant statement. A separate check verifies the actual transaction, receipt, canonical block, signers, contract, nonce and amount. The token enforces single use. Replaying sound reopens the same payment in the app.
+The [public testnet series](funded.md) used the Linux operator. The [browser demonstration](journey.md) used an isolated EVM. In each case the payer signed a fresh one-token transfer while disconnected. The connected merchant submitted it and returned a signed report. The payer stored that report offline and checked the network separately. The token enforces single use. Replaying sound reopens the same payment in the app.
 
 ## Tested snapshot
 
-Browser implementation and journey harness at `1be0c2be3b1f5bc092d2ac414c1f0bd49ae9fc54`. Combined application, operator tools and new PQ sources at `8415b8b0d6ee91cdbb857c318cba1b52d61bd824`. The results commit adds the index, integrity checker and documentation. Some runs preceded the source commits. Use the recorded code digests for those runs. The index covers the Pocket files other than itself. Per-run hashes also cover reused Pay and Pilot assets. Check the release checksum separately against a trusted copy.
+Browser implementation and journey harness at `1be0c2be3b1f5bc092d2ac414c1f0bd49ae9fc54`. Combined application, operator tools and new PQ sources at `8415b8b0d6ee91cdbb857c318cba1b52d61bd824`. The funded operator ran at `4677b36bef9ffcdbfc02689091f3f506e9b7ee09`. Some runs preceded the source commits. Use the recorded code digests for those runs. The index covers the Pocket files other than itself. Per-run hashes also cover reused Pay and Pilot assets.
 
 On Linux x86-64 install the [locked dependencies and test prerequisites](../README.md#verification). `node pocket/check.mjs` checks stored hashes, evidence consistency and decodes the published encrypted WAV offline. `node pocket/film/check.mjs` extracts the audio and QR frames from the movie. Neither spends funds. The recording targets an ephemeral test recipient. A fresh run generates new keys and performs a full decryption and authorization check.
 
@@ -14,6 +14,7 @@ On Linux x86-64 install the [locked dependencies and test prerequisites](../READ
 
 | Experiment | Findings and boundaries |
 |---|---|
+| [Funded Base Sepolia](funded.md) | [Three finalized transfers](../results/base-funded.json), 1 native test USDC each. Three distinct authorizations, one submission each. Two RPC providers agreed. The earlier [three simulated reverts](base-trials.md) remain negative controls. |
 | [Software](../results/software.tap) | 39 passed, zero failed or skipped. Includes message validation, invoice binding, persistence, retries, stale observations, fee and nonce handling, receipt verification and PQ interoperability. The [two observer tests](../results/base-observer.tap) are included in the 39. |
 | [HTTPS installation](../results/install.json) | Persistent Chromium profiles for both start URLs advertised standalone mode, reported no installability errors and reopened offline. The test pinned a local TLS certificate. Android installation remains unverified. |
 | [Browser journeys](journey.md) | Real encrypted test wallets, zero payer RPCs while disconnected, lost merchant reply after acceptance, reload and reconciliation, one debit per invoice. Independent reader after reconnect. Playback interruptions, QR, WAV, virtual microphone and a tab race. [First](../results/journey.json) and [QR-first](../results/journey-qr-first.json) |
@@ -26,7 +27,7 @@ The new PQ profile runs in Node. The PWA uses CM-PC-1. Participating merchant so
 
 ## Remaining gates
 
-* **Public payment blocked.** [Live read checks](../results/base-readonly.json) and [three controls](base-trials.md) used chain 84532 and native test USDC. The nine complete messages matched. Each read-only simulation reverted for insufficient test USDC. No broadcast, receipt, public settlement or measured public replay. Use the [funded procedure](series.md) with fresh private profiles. Never fund the discarded control addresses.
+* **Physical payment pending.** The [funded operator](funded.md) used digital pipes on one host. A new two-phone checkout needs separate test profiles and the [field procedure](field.md). Never fund discarded control addresses.
 * **Historical recovery blocked.** The earlier research commit and kit were unavailable. The available [Adoption exercise](../results/adoption-pq.json) is a different transport-only profile. No earlier results count toward this version.
 * **Physical and human gates blocked.** Zero phone trials and zero participants. Digital transformations share inputs and do not estimate a population success rate. The browser timings include 19.581 and 19.571 s virtual microphone steps. Neither measures a customer.
 * **External wallets not implemented.** Only the internal signer and sample adapter are exercised. Production custody, external audit and reliable acoustic range remain open.

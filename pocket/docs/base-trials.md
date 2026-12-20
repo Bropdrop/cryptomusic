@@ -29,4 +29,4 @@ For each trial a dedicated payer process starts under the [network isolation lau
 
 This is a digital software exercise. A complete waveform represents 17.82 seconds. The three sequences contain 17.82, 53.46 and 12 seconds of audio respectively, excluding the separate replay checks. The runner processes files faster than playback. Elapsed times include setup, wallet creation, computation, IPC and read RPC latency. They cannot estimate human or physical checkout time. The QR trials use synthesized pixel arrays. No physical camera, microphone or speaker participated.
 
-A new public payment remains blocked until dedicated active test accounts receive free Base Sepolia test USDC for the payer and test ETH for the merchant. Use separate funded wallets for that test and preserve the transaction hash, exact transfer event and independently observed finality.
+The later [funded operator series](funded.md) used separate wallets. All three transactions finalized. These empty-account control results remain unchanged.

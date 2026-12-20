@@ -1,6 +1,6 @@
 # Three payments with a disconnected payer
 
-Use two separate PWA installations for physical trials. These operator tools add a repeatable Linux test of the same order engine. Only test assets are supported. **No public payment was completed in the recorded build.** The [live empty-account controls](base-trials.md) and [three local payments](../results/three-local.json) answer different questions.
+The [funded Linux run](funded.md) finalized three Base Sepolia payments with test assets. Use `node pocket/public/check-funded.mjs` to recheck the existing receipts without spending. The [empty-account controls](base-trials.md) and [three local payments](../results/three-local.json) are separate runs. Physical trials require two devices and remain pending.
 
 ## Local reproduction
 

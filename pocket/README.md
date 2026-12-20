@@ -6,7 +6,7 @@
 
 A merchant signs a fresh invoice. An offline payer reviews the exact destination, one test token and the validity window, then approves an ERC-3009 authorization. The recipient accepts it through music or QR, pays the gas and returns a signed statement. The payer stores that statement without internet and checks settlement separately after reconnecting.
 
-**Local checkout passed. Public settlement and physical validation remain blocked.** The standard app uses public messages and an internal disposable Ethereum signer. A separate [new post-quantum Node profile](docs/pq.md) tests additional verification and encryption.
+**Three Base Sepolia payments finalized.** The [funded operator run](docs/funded.md) moved 3 test USDC using digital WAV and QR text. Physical validation remains pending. The standard app uses an internal disposable Ethereum signer. A [separate Node experiment](docs/pq.md) adds post-quantum verification and encryption.
 
 ## Start here
 
@@ -36,7 +36,7 @@ Open [http://127.0.0.1:3040/pocket/lab](http://127.0.0.1:3040/pocket/lab) in **t
 | Android PWA | [Private HTTPS and short-lived test CA](docs/field.md). In Chrome use **Add to Home screen → Install**. Wait for cached readiness and reopen offline. Plain HTTP on a LAN cannot provide the microphone flow. No APK was built |
 | Temporary Cloud preview | Start `HOST=0.0.0.0 PORT=3000 node pocket/server.mjs --lab` in the authorized private environment if the preview is down. Open the current authenticated port 3000 URL. Root redirects to the local lab. Lab restart creates a new simulated chain |
 | Public testnet profile only | `npm start --prefix pocket` then open `/pocket`. [Funding, direct RPC and independent verifier](docs/base.md). The payer needs test USDC and the merchant needs test ETH |
-| Three-test operator path | [Linux operator instructions](docs/series.md). Separate profiles and explicit per-order decisions. The three [empty-wallet exercises](docs/base-trials.md) broadcast nothing |
+| Three-test operator path | [Three finalized transfers](docs/funded.md) · [Linux operator instructions](docs/series.md) · [Earlier empty-wallet controls](docs/base-trials.md) |
 | Working integration | `node pocket/example/checkout.mjs` exercises the real wallet and settlement interfaces on a fresh local chain. [Adapter responsibilities](docs/integration.md) |
 | Separate PQ experiment | [CM-PC-PQ-2](docs/pq.md) and [end-to-end demo](docs/pq-demo.md). The post-quantum check takes place in the wallet and merchant software. Standard Base authorization and settlement remain classical |
 
@@ -48,11 +48,11 @@ Open [http://127.0.0.1:3040/pocket/lab](http://127.0.0.1:3040/pocket/lab) in **t
 | Wallet integration | Passed with evidence | Real disposable internal signer. No import or server recovery. **External wallet integration is not implemented** |
 | Payer-offline checkout | Passed with evidence | Separate browser profiles with payer networking disabled before request creation through saved report, zero payer RPCs, separate checks after reconnection. Linux socket-denied payer in [three local transfers](results/three-local.json) |
 | Digital acoustic transport | Passed with evidence | 15/15 canonical WAVs. 150/210 exact in the selected digital matrix with 60 misses and 0 wrong. All 15 interrupted approvals or messages recovered through QR. [Conditions](docs/audio.md) |
-| New Base Sepolia payments | Blocked | Three freshly signed [live simulations](results/base-trials.json) reverted for lack of test USDC. No broadcast, transaction hash or finality. Public payer and merchant need test assets |
+| New Base Sepolia payments | Passed with evidence | [Three distinct finalized transfers](docs/funded.md) of 1 native test USDC each. Two RPC providers agreed. One submission per order, including interrupted WAV recovery via QR text. Digital operator run only |
 | Physical speaker-to-phone | Blocked | No accessible phones. [Field tools and protocol](docs/field.md), [empty form](brief/field-template.json). No human testers |
 | Original PQ recovery | Blocked | GitHub lacked commit a6af31b and no original kit was supplied. [Baseline](docs/baseline.md) |
 | New PQ integration | Passed with evidence | [New Node proof](results/pq-demo.json), [encrypted recording](results/Pocket-PQ-2.wav), 4,626 response bytes, 22 s. [Independent parser and cross-language checks](docs/pq-observer.md). [New media sweep](docs/pq-audio.md) 52/76 exact, 24 misses, no wrong outcomes |
-| Pilot readiness | Blocked | Funding, public payment confirmation, two real devices, uncoached tasks, external wallet integration and independent security review remain open |
+| Pilot readiness | Blocked | Two real devices, uncoached tasks, external wallet integration and independent security review remain open |
 
 ## Verification
 
@@ -70,6 +70,8 @@ node pocket/public/series.mjs --lab
 node pocket/pq/demo.mjs
 node pocket/film/check.mjs
 ~~~
+
+For a read-only network check of the three existing payments, run `node pocket/public/check-funded.mjs`. [Verification scope](docs/funded.md#verify-without-spending). This needs no wallet.
 
 All fresh demonstrations use independent ephemeral or disposable keys. Expect new addresses and hashes. The [digital movie](film/README.md) contains replayable local-only test messages. Never record production credentials or live approvals.
 

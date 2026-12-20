@@ -2,6 +2,8 @@
 
 [One-page product brief](Pocket-Change-Brief.pdf) · [Printable phone checklist](Phone-Checklist.pdf) · [Field protocol](../docs/field.md) · [Blank observation form](field-template.json) · [Unsent outreach](outreach.md)
 
+**[Three Base Sepolia test payments finalized](../docs/funded.md).** The operator sent digital WAV and QR messages between processes on one host. The payer process was offline. The merchant submitted each order once, including a payment that switched from interrupted sound to QR. Physical phone testing remains pending.
+
 ## The question for a wallet team
 
 Can an Android user at an attended counter authorize an exact invoice without a data connection and leave with an intelligible receipt, even after switching channels? Test it on an existing wallet with disposable accounts. Keep key storage, account selection, explicit approval, recovery and transaction submission inside the host applications. Pocket Change currently demonstrates its **internal browser signer**. An external wallet must separately prove offline typed-data approval on the account and device under test.

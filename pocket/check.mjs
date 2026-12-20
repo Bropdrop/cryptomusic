@@ -50,10 +50,46 @@ const local = result('three-local')
 assert.ok(local.passed && result('sample').passed && result('rail').passed)
 assert.equal(local.transactions.length,3)
 assert.equal(new Set(local.transactions.map(t=>t.receipt.transactionHash)).size,3)
+// These unfunded controls are separate from the subsequent funded transfers.
 const live = result('base-trials')
 assert.equal(live.totals.revertedSimulations,3)
 assert.equal(live.transactionsBroadcast,0)
 assert.equal(live.settled,0)
+const funded = result('base-funded')
+assert.equal(funded.testedCommit,manifest.source.funded)
+assert.equal(funded.chainId,84532)
+assert.equal(funded.token,manifest.configuration.publicToken)
+assert.equal(funded.amountUnits,'1000000')
+assert.equal(funded.decimals,6)
+assert.equal(funded.payments.length,3)
+assert.equal(manifest.configuration.publicBroadcasts,funded.payments.length)
+assert.equal(manifest.gates.publicPayment,'passed with evidence')
+for (const field of ['hash','requestId','authorizationId']) {
+  const ids = funded.payments.map(p=>p[field])
+  for (const id of ids) assert.match(id,/^0x[0-9a-f]{64}$/)
+  assert.equal(new Set(ids).size,3,field)
+}
+let total = 0n
+for (const p of funded.payments) {
+  assert.equal(p.receiptStatus,'0x1')
+  assert.equal(p.payerDeltaUnits,'-1000000')
+  assert.equal(p.merchantDeltaUnits,'1000000')
+  assert.equal(BigInt(p.gasUsed)*BigInt(p.effectiveGasPriceWei),BigInt(p.executionWei))
+  assert.equal(BigInt(p.executionWei)+BigInt(p.l1Wei),BigInt(p.totalFeeWei))
+  total += BigInt(p.totalFeeWei)
+  assert.equal(p.operator.submissionAttempts,1)
+  assert.equal(p.operator.sameAuthorizationTwice,true)
+  assert.equal(p.operator.socketBefore,'EPERM')
+  assert.equal(p.operator.socketAfter,'EPERM')
+  assert.equal(p.observations.length,2)
+  assert.equal(new Set(p.observations.map(o=>o.source)).size,2)
+  for (const observation of p.observations) {
+    assert.equal(observation.status,'finalized')
+    assert.ok(observation.finalizedThrough >= p.block)
+    assert.ok(Date.parse(observation.observedUTC) >= Date.parse(p.includedUTC))
+  }
+}
+assert.equal(String(total),funded.totalFeeWei)
 const software = read('results/software.tap').toString()
 assert.match(software,/^# pass 39$/m)
 assert.match(software,/^# fail 0$/m)
@@ -67,4 +103,5 @@ const recording=JSON.parse(execFileSync(process.execPath,[
 ],{cwd:home}))
 assert.equal(recording.recoveredBytes,pq.music.envelopeBytes)
 console.log(JSON.stringify({checks,source:manifest.source.commit,recording,
+  funded:{source:funded.testedCommit,recordedFinalized:funded.payments.length,totalFeeWei:String(total)},
   scope:'Stored file integrity and evidence consistency only. No new network or physical observation.'},null,2))

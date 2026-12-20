@@ -1,0 +1,149 @@
+{
+  "release": "CRYPTOMUSIC-POCKET-001",
+  "testedCommit": "4677b36bef9ffcdbfc02689091f3f506e9b7ee09",
+  "profile": "CM-PC-1",
+  "chainId": 84532,
+  "token": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+  "amountUnits": "1000000",
+  "decimals": 6,
+  "scope": "Base Sepolia test assets. Digital WAV and QR text over pipes on one Linux host. Physical trials 0. No post-quantum layer.",
+  "feesPaidBy": "merchant",
+  "totalFeeWei": "1646982007719",
+  "payments": [
+    {
+      "hash": "0xbb66f53cef3d35982b2b7d6be9ac0166b73bf0657301a930ef484340b0ab6618",
+      "requestId": "0x6388f9cbe67f240cede87f142721b254357102c08c622ffc39f6db85c9925a83",
+      "authorizationId": "0xc345f30c194e7081b6453e373e40bef1321aa2955c4dae1302bbba04f449c45a",
+      "block": 74076475,
+      "blockHash": "0x259668a91a0dea3449bb9c8fe0dab4d74e93ff170a9065d7b1a4b9d2b3468269",
+      "includedUTC": "2026-12-20T03:26:03Z",
+      "receiptStatus": "0x1",
+      "payerDeltaUnits": "-1000000",
+      "merchantDeltaUnits": "1000000",
+      "gasUsed": 102907,
+      "effectiveGasPriceWei": "6000000",
+      "executionWei": "617442000000",
+      "l1Wei": "389",
+      "totalFeeWei": "617442000389",
+      "observations": [
+        {
+          "source": "https://sepolia.base.org",
+          "observedUTC": "2026-12-20T03:46:00.261Z",
+          "status": "finalized",
+          "finalizedThrough": 74078368,
+          "checkpointHash": "0xd9244f2441810797b4f0638dca215bc41072afffd41c4264cbabab22def1b730"
+        },
+        {
+          "source": "https://base-sepolia-rpc.publicnode.com",
+          "observedUTC": "2026-12-20T03:48:22.720Z",
+          "status": "finalized",
+          "finalizedThrough": 74078368,
+          "checkpointHash": "0xd9244f2441810797b4f0638dca215bc41072afffd41c4264cbabab22def1b730"
+        }
+      ],
+      "operator": {
+        "route": {
+          "request": "QR",
+          "authorization": "WAV",
+          "status": "QR"
+        },
+        "socketBefore": "EPERM",
+        "socketAfter": "EPERM",
+        "returnedStatus": "confirmed",
+        "firstNetworkStatus": "confirmed",
+        "sameAuthorizationTwice": true,
+        "submissionAttempts": 1
+      }
+    },
+    {
+      "hash": "0x35cf899baa4068937bb2dc30b0a9903825263434b132d4f54310ed72496c0d03",
+      "requestId": "0x6dd292008fb5eb38774a6fed26a6a8cd10407f76713b82911dc5c5cd0e4be891",
+      "authorizationId": "0xbd84c1df55cc782dd1f3abdd63b9c68268e952cfd08f98c32159e12ab9fafa02",
+      "block": 74082610,
+      "blockHash": "0xe78ecc3bb404a0359b7b5ca5757159503bf4947f629363ab0a16ec56aef8e533",
+      "includedUTC": "2026-12-20T03:46:30Z",
+      "receiptStatus": "0x1",
+      "payerDeltaUnits": "-1000000",
+      "merchantDeltaUnits": "1000000",
+      "gasUsed": 85795,
+      "effectiveGasPriceWei": "6000000",
+      "executionWei": "514770000000",
+      "l1Wei": "551",
+      "totalFeeWei": "514770000551",
+      "observations": [
+        {
+          "source": "https://sepolia.base.org",
+          "observedUTC": "2026-12-20T04:04:58.443Z",
+          "status": "finalized",
+          "finalizedThrough": 74084055,
+          "checkpointHash": "0x6ff2ffabe184761f4f9f1a409552d3fba92c0c50bc2fdeffe2a9541846baec7d"
+        },
+        {
+          "source": "https://base-sepolia-rpc.publicnode.com",
+          "observedUTC": "2026-12-20T04:11:12.398Z",
+          "status": "finalized",
+          "finalizedThrough": 74084055,
+          "checkpointHash": "0x6ff2ffabe184761f4f9f1a409552d3fba92c0c50bc2fdeffe2a9541846baec7d"
+        }
+      ],
+      "operator": {
+        "route": {
+          "request": "WAV",
+          "authorization": "WAV",
+          "status": "WAV"
+        },
+        "socketBefore": "EPERM",
+        "socketAfter": "EPERM",
+        "returnedStatus": "confirmed",
+        "firstNetworkStatus": "confirmed",
+        "sameAuthorizationTwice": true,
+        "submissionAttempts": 1
+      }
+    },
+    {
+      "hash": "0x7306ad912d637a047cbb240787d8f7eb7b22efcc1e6df67cb10719c25daaf580",
+      "requestId": "0x2e64a67c75d1c8ee929f20dce10e1ff6119fe8fc7c4ab774568f6c56045297fa",
+      "authorizationId": "0x97cf29ea21b83ae26cddaa65d4112d4b6dc1af5f8e1c2229d3a2fdbc111e93c9",
+      "block": 74088298,
+      "blockHash": "0x1cf8da9b119779c55fc0877b9d6aeded3943911768961a2095806526a1a7349a",
+      "includedUTC": "2026-12-20T04:05:28Z",
+      "receiptStatus": "0x1",
+      "payerDeltaUnits": "-1000000",
+      "merchantDeltaUnits": "1000000",
+      "gasUsed": 85795,
+      "effectiveGasPriceWei": "6000000",
+      "executionWei": "514770000000",
+      "l1Wei": "6779",
+      "totalFeeWei": "514770006779",
+      "observations": [
+        {
+          "source": "https://sepolia.base.org",
+          "observedUTC": "2026-12-20T04:25:20.710Z",
+          "status": "finalized",
+          "finalizedThrough": 74089451,
+          "checkpointHash": "0x54dab66195446818fa036d5dbfeb480fb8e77573d0c35c578fed6bc3a07e07fd"
+        },
+        {
+          "source": "https://base-sepolia-rpc.publicnode.com",
+          "observedUTC": "2026-12-20T04:27:31.731Z",
+          "status": "finalized",
+          "finalizedThrough": 74089451,
+          "checkpointHash": "0x54dab66195446818fa036d5dbfeb480fb8e77573d0c35c578fed6bc3a07e07fd"
+        }
+      ],
+      "operator": {
+        "route": {
+          "request": "WAV",
+          "authorization": "interrupted WAV then QR",
+          "status": "WAV"
+        },
+        "socketBefore": "EPERM",
+        "socketAfter": "EPERM",
+        "returnedStatus": "confirmed",
+        "firstNetworkStatus": "confirmed",
+        "sameAuthorizationTwice": true,
+        "submissionAttempts": 1
+      }
+    }
+  ]
+}
